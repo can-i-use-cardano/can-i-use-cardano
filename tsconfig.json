@@ -17,5 +17,5 @@
     "forceConsistentCasingInFileNames": true,
     "noEmit": true
   },
-  "include": ["reference/cip88/**/*.ts", "generators/**/*.ts", "test/**/*.ts", "*.config.ts"]
+  "include": ["reference/cip88/**/*.ts", "generators/**/*.ts", "runner/**/*.ts", "adapters/*/*.ts", "test/**/*.ts", "*.config.ts"]
 }
