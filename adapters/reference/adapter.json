@@ -1,0 +1,17 @@
+{
+  "formatVersion": 1,
+  "subject": "reference",
+  "role": "validator",
+  "contract": "cip88-validator/1",
+  "path": "default",
+  "command": ["node", "--import", "tsx", "run.ts"],
+  "timeoutSeconds": 60,
+  "reports": {
+    "reasonCode": "native",
+    "record": ["version", "scope", "method", "featureSet", "nonce", "oracleUri", "cipDetails", "calidus", "ignored", "dropped"],
+    "state": ["highestNonce", "activeStep", "calidus"],
+    "priorState": "seed",
+    "output": []
+  },
+  "reasonMap": null
+}

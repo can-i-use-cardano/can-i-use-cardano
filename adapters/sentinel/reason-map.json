@@ -1,0 +1,26 @@
+{
+  "formatVersion": 1,
+  "entries": [
+    { "match": "regex", "text": "^metadata must be an object(\\n|$)", "reasonCode": "REGISTRATION_NOT_MAP" },
+    { "match": "regex", "text": "^schema: root Expected object, received ", "reasonCode": "REGISTRATION_NOT_MAP" },
+    { "match": "regex", "text": "^schema: 0 ", "reasonCode": "VERSION_NOT_UINT" },
+    { "match": "regex", "text": "^schema: 1 Required(\\n|$)", "reasonCode": "PAYLOAD_MISSING" },
+    { "match": "regex", "text": "^schema: 1 Expected object, received ", "reasonCode": "PAYLOAD_NOT_MAP" },
+    { "match": "regex", "text": "^schema: 1\\.[1-4] Required(\\n|$)", "reasonCode": "PAYLOAD_KEY_MISSING" },
+    { "match": "regex", "text": "^schema: 1\\.2(\\.[0-9]+)? ", "reasonCode": "FEATURE_SET_MALFORMED" },
+    { "match": "regex", "text": "^schema: 1\\.3 ", "reasonCode": "METHOD_MALFORMED" },
+    { "match": "regex", "text": "^schema: 1\\.4 ", "reasonCode": "NONCE_NOT_UINT" },
+    { "match": "regex", "text": "^schema: 1\\.7 ", "reasonCode": "CALIDUS_KEY_MALFORMED" },
+    { "match": "regex", "text": "^schema: 2 ", "reasonCode": "WITNESSES_MALFORMED" },
+    { "match": "regex", "text": "^unsupported version ", "reasonCode": "VERSION_UNSUPPORTED" },
+    { "match": "regex", "text": "^invalid policyId in scope(\\n|$)", "reasonCode": "NATIVE_SCOPE_MALFORMED" },
+    { "match": "regex", "text": "^invalid poolId in scope(\\n|$)", "reasonCode": "POOL_SCOPE_MALFORMED" },
+    { "match": "regex", "text": "^unsupported scope id ", "reasonCode": "SCOPE_TYPE_UNSUPPORTED" },
+    { "match": "regex", "text": "^version 1 only supports native_script scope(\\n|$)", "reasonCode": "SCOPE_TYPE_UNSUPPORTED" },
+    { "match": "regex", "text": "^validation method [0-9]+ not yet supported(\\n|$)", "reasonCode": "METHOD_UNSUPPORTED" },
+    { "match": "regex", "text": "^signature verification failed for ", "reasonCode": "SIGNATURE_INVALID" },
+    { "match": "regex", "text": "^no witness signed by the pool cold key(\\n|$)", "reasonCode": "POOL_COLD_KEY_MISSING" },
+    { "match": "regex", "text": "^signing key not found in native script policy(\\n|$)", "reasonCode": "SCRIPT_NOT_SATISFIED" },
+    { "match": "regex", "text": "^nonce [0-9]+ not greater than existing max [0-9]+(\\n|$)", "reasonCode": "NONCE_NOT_INCREASING" }
+  ]
+}

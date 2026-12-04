@@ -3,7 +3,7 @@ import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   {
-    ignores: ['node_modules/**', 'cases/**', 'features/**', 'reference/cip88-py/**'],
+    ignores: ['node_modules/**', 'cases/**', 'features/**', 'reference/cip88-py/**', 'adapters/*/subject/**'],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,

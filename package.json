@@ -15,6 +15,7 @@
     "cases:build": "tsx generators/cip88/cli.ts write",
     "cases:check": "tsx generators/cip88/cli.ts check",
     "chain:import": "tsx generators/cip88/import-chain.ts",
+    "results:cip88": "tsx runner/cip88/cli.ts",
     "verify": "npm run typecheck && npm run lint && npm test && npm run cases:check"
   },
   "dependencies": {

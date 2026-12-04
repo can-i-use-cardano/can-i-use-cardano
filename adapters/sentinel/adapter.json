@@ -1,0 +1,17 @@
+{
+  "formatVersion": 1,
+  "subject": "sentinel",
+  "role": "validator",
+  "contract": "cip88-validator/1",
+  "path": "default",
+  "command": ["node", "--import", "tsx", "run.ts"],
+  "timeoutSeconds": 60,
+  "reports": {
+    "reasonCode": "mapped",
+    "record": ["version", "scope", "method", "featureSet", "nonce", "oracleUri", "cipDetails", "calidus.key"],
+    "state": ["highestNonce", "activeStep", "calidus.status", "calidus.key"],
+    "priorState": "replay",
+    "output": []
+  },
+  "reasonMap": "reason-map.json"
+}
