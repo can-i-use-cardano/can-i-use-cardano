@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/chain-preprod/tx-6aaa170a65dd97568f830fe44d6a9ed90ab38a1ded8a6d08ee1c82c57e88e913",
+  "feature": "cip88.envelope",
+  "kind": "chain",
+  "question": "What does the reference judge of the registration in transaction 6aaa170a65dd97568f830fe44d6a9ed90ab38a1ded8a6d08ee1c82c57e88e913 on preprod?",
+  "questions": [
+    "verdict",
+    "state"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 2186682,
+        "blockIndex": 0,
+        "slot": 58728879,
+        "txHash": "6aaa170a65dd97568f830fe44d6a9ed90ab38a1ded8a6d08ee1c82c57e88e913",
+        "metadatumHex": "a3000101a601820281581c11055ddaeaf31d16a15ce7b08fc1cf369966a4527a8f1975ed43a56602821844186603820182581c11055ddaeaf31d16a15ce7b08fc1cf369966a4527a8f1975ed43a5664f0006f0a000436f6c6c656374696f6e041b0000018f2aebcf9e058006a21866a2000101801844a2000101a4006f5465737420436f6c6c656374696f6e040005a00660028180"
+      }
+    ]
+  },
+  "expect": {
+    "steps": [
+      {
+        "outcome": "unsupported",
+        "reasonCode": "SCOPE_TYPE_UNSUPPORTED",
+        "rules": [
+          "SCP-002"
+        ],
+        "record": null
+      }
+    ],
+    "finalState": []
+  },
+  "derivation": null,
+  "onchain": [
+    {
+      "network": "preprod",
+      "txHash": "6aaa170a65dd97568f830fe44d6a9ed90ab38a1ded8a6d08ee1c82c57e88e913",
+      "blockHeight": 2186682,
+      "blockIndex": 0,
+      "slot": 58728879,
+      "metadatumHex": "a3000101a601820281581c11055ddaeaf31d16a15ce7b08fc1cf369966a4527a8f1975ed43a56602821844186603820182581c11055ddaeaf31d16a15ce7b08fc1cf369966a4527a8f1975ed43a5664f0006f0a000436f6c6c656374696f6e041b0000018f2aebcf9e058006a21866a2000101801844a2000101a4006f5465737420436f6c6c656374696f6e040005a00660028180",
+      "bytesFrom": "transaction",
+      "source": "cardano-db-sync tx_cbor table",
+      "collectedOn": "2026-12-04",
+      "accepted": true,
+      "nodeError": null
+    }
+  ]
+}

@@ -1,0 +1,267 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/chain-mainnet/1-e3f8a83cefed03fe4ebdc4f50f3cdd880a7c2fd0b2ce7ff9da9cdce2",
+  "feature": "cip88.pool",
+  "kind": "chain",
+  "question": "What does the reference judge of the registrations of scope 1-e3f8a83cefed03fe4ebdc4f50f3cdd880a7c2fd0b2ce7ff9da9cdce2 on mainnet, in chain order?",
+  "questions": [
+    "verdict",
+    "state"
+  ],
+  "fixture": {
+    "network": "mainnet",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 12989232,
+        "blockIndex": 2,
+        "slot": 178488738,
+        "txHash": "48347354206b36294c67b45767a43d91462dbc1644a21e1edbd05cd82ba2ec57",
+        "metadatumHex": "a3000201a5018201581ce3f8a83cefed03fe4ebdc4f50f3cdd880a7c2fd0b2ce7ff9da9cdce20280038102041a0aa38560075820c57193aace48ed1a516784d3d2210df6ac45086aa87f32ca755f813c8cd4d2180281a201a40101032720062158200a3bfba50c22c745d43d23e8a7ee04adaac5671f62948febd508d59786fe443902845829a201276761646472657373581ce3f8a83cefed03fe4ebdc4f50f3cdd880a7c2fd0b2ce7ff9da9cdce20058206324e67ee687aa0a6c4d7dbf1bc6b9dc95a68ab2eba76e6d2f8dc6b0b424dbe658403981ac565b50b2eff954bc3cfbfb1d781173f1581759bbfa4268b8f970bd26b345dbf7a84bc978f4c780a73435b82daec739581463d285225feed6be45444709"
+      },
+      {
+        "blockHeight": 13405798,
+        "blockIndex": 5,
+        "slot": 186958013,
+        "txHash": "1e2689cd5f25a94e44624a7d852a0be0c982f969479c265204566cffa6081b7e",
+        "metadatumHex": "a3000201a5018201581ce3f8a83cefed03fe4ebdc4f50f3cdd880a7c2fd0b2ce7ff9da9cdce20280038102041a0b24bfc3075820fefc16997aa80f522a0de7969045d23c5e4102839b53ad4a703ddf61069d2c6e0281a201a40101032720062158200a3bfba50c22c745d43d23e8a7ee04adaac5671f62948febd508d59786fe443902845829a201276761646472657373581ce3f8a83cefed03fe4ebdc4f50f3cdd880a7c2fd0b2ce7ff9da9cdce20058203a318fdc9dddfbe47427d935e4f8e1ebdcb09023974e35ef0e95415ec4a319a75840c543f6f2bc8240319690c4795f4c718b2377aaf6d70483d856bbf73ef74326cc70aa1b07e9975af77c73c7b162dece243f33e24ebc870f824f4f0cbc24b6d307"
+      },
+      {
+        "blockHeight": 13405803,
+        "blockIndex": 10,
+        "slot": 186958136,
+        "txHash": "733dbc196e1c611021290c2d61c8930ae849878ba7eb2657be27c8a362f7ce3f",
+        "metadatumHex": "a3000201a5018201581ce3f8a83cefed03fe4ebdc4f50f3cdd880a7c2fd0b2ce7ff9da9cdce20280038102041a0b24c0ef07582060310814e5aa8e3be01e55cd9b75c647e3dcd2158bf15764cc5f0b74096aeb5c0281a201a40101032720062158200a3bfba50c22c745d43d23e8a7ee04adaac5671f62948febd508d59786fe443902845829a201276761646472657373581ce3f8a83cefed03fe4ebdc4f50f3cdd880a7c2fd0b2ce7ff9da9cdce200582047ffdf4a6d7af8f322221125da55c66dc76e8fecbc1cae62cbf12ac50c1013ff58405de5a085713650e26baa29b7b6dd5dfca8085b320fab4631095a913776c227e51ccf73185c78b6b57a6b37bd9d7b58c844caee10f54e397887722ba00667500a"
+      },
+      {
+        "blockHeight": 13405814,
+        "blockIndex": 1,
+        "slot": 186958284,
+        "txHash": "2af40eb13b04d713edfcff03bced81474514bff0e668cd0d7becfa380ae3794c",
+        "metadatumHex": "a3000201a5018201581ce3f8a83cefed03fe4ebdc4f50f3cdd880a7c2fd0b2ce7ff9da9cdce20280038102041a0b24c18a075820721f958dbb6f80433444e2445467aec2e826629d671b9276f4d314208e15f0400281a201a40101032720062158200a3bfba50c22c745d43d23e8a7ee04adaac5671f62948febd508d59786fe443902845829a201276761646472657373581ce3f8a83cefed03fe4ebdc4f50f3cdd880a7c2fd0b2ce7ff9da9cdce200582045d8153b7d4d2361ff11efff0840c00b51bf45554b0a4403f9856fb9bf6c4f795840b0402a21df9a9ef43577160e5c8a33e679711746fe3db4a8600334e817645fdc1f560a3138ee23395f2c4c9657ab8017262cc0a43261e118bb2c5135a60b8503"
+      },
+      {
+        "blockHeight": 13405843,
+        "blockIndex": 8,
+        "slot": 186958857,
+        "txHash": "9a73172212f6e723cb44cef6ef3c37bf70f7f10c70b1ac11cb1ce74cb66bb289",
+        "metadatumHex": "a3000201a5018201581ce3f8a83cefed03fe4ebdc4f50f3cdd880a7c2fd0b2ce7ff9da9cdce20280038102041a0b24c2220758207f3b0d604d95992e7193cae3c830041c832c712d55cdbbc8b79ed376628317a60281a201a40101032720062158200a3bfba50c22c745d43d23e8a7ee04adaac5671f62948febd508d59786fe443902845829a201276761646472657373581ce3f8a83cefed03fe4ebdc4f50f3cdd880a7c2fd0b2ce7ff9da9cdce2005820db4d874b801fdf9fc2ed78a15d59040fdd9e8041a2b6f5c800cc06e2b64db6a65840c2c8bf1f838e388207650eef90c30cf53b7cb7f07471aae6d4ba449800a0e5ee4e300d56f6302721d10ec3124d77d616bb0b7b63096f40bf68ff37dfa236b10d"
+      }
+    ]
+  },
+  "expect": {
+    "steps": [
+      {
+        "outcome": "valid",
+        "reasonCode": null,
+        "rules": [],
+        "record": {
+          "version": 2,
+          "scope": {
+            "type": 1,
+            "id": "e3f8a83cefed03fe4ebdc4f50f3cdd880a7c2fd0b2ce7ff9da9cdce2"
+          },
+          "method": 2,
+          "featureSet": [],
+          "nonce": 178488672,
+          "oracleUri": null,
+          "cipDetails": null,
+          "calidus": {
+            "key": "c57193aace48ed1a516784d3d2210df6ac45086aa87f32ca755f813c8cd4d218",
+            "id": "calidus15yzu8nlfh7h2vvxlgv3v2nr0re4lrdns03xfmz8ex6xwa0chfc0h9",
+            "revokes": false
+          },
+          "ignored": [],
+          "dropped": []
+        }
+      },
+      {
+        "outcome": "valid",
+        "reasonCode": null,
+        "rules": [],
+        "record": {
+          "version": 2,
+          "scope": {
+            "type": 1,
+            "id": "e3f8a83cefed03fe4ebdc4f50f3cdd880a7c2fd0b2ce7ff9da9cdce2"
+          },
+          "method": 2,
+          "featureSet": [],
+          "nonce": 186957763,
+          "oracleUri": null,
+          "cipDetails": null,
+          "calidus": {
+            "key": "fefc16997aa80f522a0de7969045d23c5e4102839b53ad4a703ddf61069d2c6e",
+            "id": "calidus15yt4yr2ae4ke5k55te73gp6nyleq29pvc82ekuv8a2uv7lq3795r0",
+            "revokes": false
+          },
+          "ignored": [],
+          "dropped": []
+        }
+      },
+      {
+        "outcome": "valid",
+        "reasonCode": null,
+        "rules": [],
+        "record": {
+          "version": 2,
+          "scope": {
+            "type": 1,
+            "id": "e3f8a83cefed03fe4ebdc4f50f3cdd880a7c2fd0b2ce7ff9da9cdce2"
+          },
+          "method": 2,
+          "featureSet": [],
+          "nonce": 186958063,
+          "oracleUri": null,
+          "cipDetails": null,
+          "calidus": {
+            "key": "60310814e5aa8e3be01e55cd9b75c647e3dcd2158bf15764cc5f0b74096aeb5c",
+            "id": "calidus158py3s45srxx40j0gyxcdzt7xstadt65hs0p8a5mtudtdjsycll06",
+            "revokes": false
+          },
+          "ignored": [],
+          "dropped": []
+        }
+      },
+      {
+        "outcome": "valid",
+        "reasonCode": null,
+        "rules": [],
+        "record": {
+          "version": 2,
+          "scope": {
+            "type": 1,
+            "id": "e3f8a83cefed03fe4ebdc4f50f3cdd880a7c2fd0b2ce7ff9da9cdce2"
+          },
+          "method": 2,
+          "featureSet": [],
+          "nonce": 186958218,
+          "oracleUri": null,
+          "cipDetails": null,
+          "calidus": {
+            "key": "721f958dbb6f80433444e2445467aec2e826629d671b9276f4d314208e15f040",
+            "id": "calidus1587w3gh2vayrhhdvhpgj0k7gdz9s0q8adwwx4sn0esvad5q7f9khv",
+            "revokes": false
+          },
+          "ignored": [],
+          "dropped": []
+        }
+      },
+      {
+        "outcome": "valid",
+        "reasonCode": null,
+        "rules": [],
+        "record": {
+          "version": 2,
+          "scope": {
+            "type": 1,
+            "id": "e3f8a83cefed03fe4ebdc4f50f3cdd880a7c2fd0b2ce7ff9da9cdce2"
+          },
+          "method": 2,
+          "featureSet": [],
+          "nonce": 186958370,
+          "oracleUri": null,
+          "cipDetails": null,
+          "calidus": {
+            "key": "7f3b0d604d95992e7193cae3c830041c832c712d55cdbbc8b79ed376628317a6",
+            "id": "calidus158qheel5g8c5gg6sftf9k68qu5x2ytdac967u4zm90p94tq2tsnzv",
+            "revokes": false
+          },
+          "ignored": [],
+          "dropped": []
+        }
+      }
+    ],
+    "finalState": [
+      {
+        "scope": {
+          "type": 1,
+          "id": "e3f8a83cefed03fe4ebdc4f50f3cdd880a7c2fd0b2ce7ff9da9cdce2"
+        },
+        "highestNonce": 186958370,
+        "activeStep": 4,
+        "calidus": {
+          "status": "active",
+          "key": "7f3b0d604d95992e7193cae3c830041c832c712d55cdbbc8b79ed376628317a6",
+          "id": "calidus158qheel5g8c5gg6sftf9k68qu5x2ytdac967u4zm90p94tq2tsnzv"
+        }
+      }
+    ]
+  },
+  "derivation": null,
+  "onchain": [
+    {
+      "network": "mainnet",
+      "txHash": "48347354206b36294c67b45767a43d91462dbc1644a21e1edbd05cd82ba2ec57",
+      "blockHeight": 12989232,
+      "blockIndex": 2,
+      "slot": 178488738,
+      "metadatumHex": "a3000201a5018201581ce3f8a83cefed03fe4ebdc4f50f3cdd880a7c2fd0b2ce7ff9da9cdce20280038102041a0aa38560075820c57193aace48ed1a516784d3d2210df6ac45086aa87f32ca755f813c8cd4d2180281a201a40101032720062158200a3bfba50c22c745d43d23e8a7ee04adaac5671f62948febd508d59786fe443902845829a201276761646472657373581ce3f8a83cefed03fe4ebdc4f50f3cdd880a7c2fd0b2ce7ff9da9cdce20058206324e67ee687aa0a6c4d7dbf1bc6b9dc95a68ab2eba76e6d2f8dc6b0b424dbe658403981ac565b50b2eff954bc3cfbfb1d781173f1581759bbfa4268b8f970bd26b345dbf7a84bc978f4c780a73435b82daec739581463d285225feed6be45444709",
+      "bytesFrom": "transaction",
+      "source": "Koios tx_cbor",
+      "collectedOn": "2026-12-04",
+      "accepted": true,
+      "nodeError": null
+    },
+    {
+      "network": "mainnet",
+      "txHash": "1e2689cd5f25a94e44624a7d852a0be0c982f969479c265204566cffa6081b7e",
+      "blockHeight": 13405798,
+      "blockIndex": 5,
+      "slot": 186958013,
+      "metadatumHex": "a3000201a5018201581ce3f8a83cefed03fe4ebdc4f50f3cdd880a7c2fd0b2ce7ff9da9cdce20280038102041a0b24bfc3075820fefc16997aa80f522a0de7969045d23c5e4102839b53ad4a703ddf61069d2c6e0281a201a40101032720062158200a3bfba50c22c745d43d23e8a7ee04adaac5671f62948febd508d59786fe443902845829a201276761646472657373581ce3f8a83cefed03fe4ebdc4f50f3cdd880a7c2fd0b2ce7ff9da9cdce20058203a318fdc9dddfbe47427d935e4f8e1ebdcb09023974e35ef0e95415ec4a319a75840c543f6f2bc8240319690c4795f4c718b2377aaf6d70483d856bbf73ef74326cc70aa1b07e9975af77c73c7b162dece243f33e24ebc870f824f4f0cbc24b6d307",
+      "bytesFrom": "transaction",
+      "source": "Koios tx_cbor",
+      "collectedOn": "2026-12-04",
+      "accepted": true,
+      "nodeError": null
+    },
+    {
+      "network": "mainnet",
+      "txHash": "733dbc196e1c611021290c2d61c8930ae849878ba7eb2657be27c8a362f7ce3f",
+      "blockHeight": 13405803,
+      "blockIndex": 10,
+      "slot": 186958136,
+      "metadatumHex": "a3000201a5018201581ce3f8a83cefed03fe4ebdc4f50f3cdd880a7c2fd0b2ce7ff9da9cdce20280038102041a0b24c0ef07582060310814e5aa8e3be01e55cd9b75c647e3dcd2158bf15764cc5f0b74096aeb5c0281a201a40101032720062158200a3bfba50c22c745d43d23e8a7ee04adaac5671f62948febd508d59786fe443902845829a201276761646472657373581ce3f8a83cefed03fe4ebdc4f50f3cdd880a7c2fd0b2ce7ff9da9cdce200582047ffdf4a6d7af8f322221125da55c66dc76e8fecbc1cae62cbf12ac50c1013ff58405de5a085713650e26baa29b7b6dd5dfca8085b320fab4631095a913776c227e51ccf73185c78b6b57a6b37bd9d7b58c844caee10f54e397887722ba00667500a",
+      "bytesFrom": "transaction",
+      "source": "Koios tx_cbor",
+      "collectedOn": "2026-12-04",
+      "accepted": true,
+      "nodeError": null
+    },
+    {
+      "network": "mainnet",
+      "txHash": "2af40eb13b04d713edfcff03bced81474514bff0e668cd0d7becfa380ae3794c",
+      "blockHeight": 13405814,
+      "blockIndex": 1,
+      "slot": 186958284,
+      "metadatumHex": "a3000201a5018201581ce3f8a83cefed03fe4ebdc4f50f3cdd880a7c2fd0b2ce7ff9da9cdce20280038102041a0b24c18a075820721f958dbb6f80433444e2445467aec2e826629d671b9276f4d314208e15f0400281a201a40101032720062158200a3bfba50c22c745d43d23e8a7ee04adaac5671f62948febd508d59786fe443902845829a201276761646472657373581ce3f8a83cefed03fe4ebdc4f50f3cdd880a7c2fd0b2ce7ff9da9cdce200582045d8153b7d4d2361ff11efff0840c00b51bf45554b0a4403f9856fb9bf6c4f795840b0402a21df9a9ef43577160e5c8a33e679711746fe3db4a8600334e817645fdc1f560a3138ee23395f2c4c9657ab8017262cc0a43261e118bb2c5135a60b8503",
+      "bytesFrom": "transaction",
+      "source": "Koios tx_cbor",
+      "collectedOn": "2026-12-04",
+      "accepted": true,
+      "nodeError": null
+    },
+    {
+      "network": "mainnet",
+      "txHash": "9a73172212f6e723cb44cef6ef3c37bf70f7f10c70b1ac11cb1ce74cb66bb289",
+      "blockHeight": 13405843,
+      "blockIndex": 8,
+      "slot": 186958857,
+      "metadatumHex": "a3000201a5018201581ce3f8a83cefed03fe4ebdc4f50f3cdd880a7c2fd0b2ce7ff9da9cdce20280038102041a0b24c2220758207f3b0d604d95992e7193cae3c830041c832c712d55cdbbc8b79ed376628317a60281a201a40101032720062158200a3bfba50c22c745d43d23e8a7ee04adaac5671f62948febd508d59786fe443902845829a201276761646472657373581ce3f8a83cefed03fe4ebdc4f50f3cdd880a7c2fd0b2ce7ff9da9cdce2005820db4d874b801fdf9fc2ed78a15d59040fdd9e8041a2b6f5c800cc06e2b64db6a65840c2c8bf1f838e388207650eef90c30cf53b7cb7f07471aae6d4ba449800a0e5ee4e300d56f6302721d10ec3124d77d616bb0b7b63096f40bf68ff37dfa236b10d",
+      "bytesFrom": "transaction",
+      "source": "Koios tx_cbor",
+      "collectedOn": "2026-12-04",
+      "accepted": true,
+      "nodeError": null
+    }
+  ]
+}

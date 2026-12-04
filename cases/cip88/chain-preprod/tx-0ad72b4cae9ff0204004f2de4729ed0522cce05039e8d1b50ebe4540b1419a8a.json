@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/chain-preprod/tx-0ad72b4cae9ff0204004f2de4729ed0522cce05039e8d1b50ebe4540b1419a8a",
+  "feature": "cip88.envelope",
+  "kind": "chain",
+  "question": "What does the reference judge of the registration in transaction 0ad72b4cae9ff0204004f2de4729ed0522cce05039e8d1b50ebe4540b1419a8a on preprod?",
+  "questions": [
+    "verdict",
+    "state"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 2426406,
+        "blockIndex": 1,
+        "slot": 64265599,
+        "txHash": "0ad72b4cae9ff0204004f2de4729ed0522cce05039e8d1b50ebe4540b1419a8a",
+        "metadatumHex": "a3000101a601820281581c8f409fde3bea4c0112e7ee98fdac07e4ddd766ece4e92205a54ac3d702821844186603820182581c8f409fde3bea4c0112e7ee98fdac07e4ddd766ece4e92205a54ac3d74f0006f0a000436f6c6c656374696f6e041b0000019074eed39f058006a21866a2000101801844a2000101a40066736164666173040005a00660028180"
+      }
+    ]
+  },
+  "expect": {
+    "steps": [
+      {
+        "outcome": "unsupported",
+        "reasonCode": "SCOPE_TYPE_UNSUPPORTED",
+        "rules": [
+          "SCP-002"
+        ],
+        "record": null
+      }
+    ],
+    "finalState": []
+  },
+  "derivation": null,
+  "onchain": [
+    {
+      "network": "preprod",
+      "txHash": "0ad72b4cae9ff0204004f2de4729ed0522cce05039e8d1b50ebe4540b1419a8a",
+      "blockHeight": 2426406,
+      "blockIndex": 1,
+      "slot": 64265599,
+      "metadatumHex": "a3000101a601820281581c8f409fde3bea4c0112e7ee98fdac07e4ddd766ece4e92205a54ac3d702821844186603820182581c8f409fde3bea4c0112e7ee98fdac07e4ddd766ece4e92205a54ac3d74f0006f0a000436f6c6c656374696f6e041b0000019074eed39f058006a21866a2000101801844a2000101a40066736164666173040005a00660028180",
+      "bytesFrom": "transaction",
+      "source": "cardano-db-sync tx_cbor table",
+      "collectedOn": "2026-12-04",
+      "accepted": true,
+      "nodeError": null
+    }
+  ]
+}

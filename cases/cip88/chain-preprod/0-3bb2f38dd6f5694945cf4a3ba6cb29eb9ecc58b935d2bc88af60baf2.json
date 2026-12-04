@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/chain-preprod/0-3bb2f38dd6f5694945cf4a3ba6cb29eb9ecc58b935d2bc88af60baf2",
+  "feature": "cip88.native-script",
+  "kind": "chain",
+  "question": "What does the reference judge of the registrations of scope 0-3bb2f38dd6f5694945cf4a3ba6cb29eb9ecc58b935d2bc88af60baf2 on preprod, in chain order?",
+  "questions": [
+    "verdict",
+    "state"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 3793546,
+        "blockIndex": 1,
+        "slot": 99618757,
+        "txHash": "2a3cbc6d98be168658c47d5c295fc609d7971e67ca54d29d72ac720a5a48d86c",
+        "metadatumHex": "a3000101a5018300581c3bb2f38dd6f5694945cf4a3ba6cb29eb9ecc58b935d2bc88af60baf28158208200581c421d2150828730433df35f93088bfc223f9ab3b74ad8333c160625f702811819038100040106a11819a2000101a7006a5370616365447564657a018178334120636f6c6c656374696f6e206f6620537061636520447564657a2e2e2e20706f776572656420627920596f7572204d6f6d2102781d68747470733a2f2f70696373756d2e70686f746f732f3235362f32353603781f68747470733a2f2f70696373756d2e70686f746f732f313932302f3130383004000581826178826868747470733a2f2f6f782e636f6d2f6164616d6b6465616e0669596f7572204d6f6d210281825820d25ee869f7c34a5c6d68140469f2f8da83b1c0f0a81b6f5b09b5e1012d6c20305840bc98054572f6b9764115a680e9dfc10c2adc926212b43125ce53f06072822f1c9771a3c2ffae757fa93f8757aa2d89602ec096d6ab81b25317d7e757ea994507"
+      }
+    ]
+  },
+  "expect": {
+    "steps": [
+      {
+        "outcome": "invalid",
+        "reasonCode": "SIGNATURE_INVALID",
+        "rules": [
+          "SIG-002"
+        ],
+        "record": null
+      }
+    ],
+    "finalState": []
+  },
+  "derivation": null,
+  "onchain": [
+    {
+      "network": "preprod",
+      "txHash": "2a3cbc6d98be168658c47d5c295fc609d7971e67ca54d29d72ac720a5a48d86c",
+      "blockHeight": 3793546,
+      "blockIndex": 1,
+      "slot": 99618757,
+      "metadatumHex": "a3000101a5018300581c3bb2f38dd6f5694945cf4a3ba6cb29eb9ecc58b935d2bc88af60baf28158208200581c421d2150828730433df35f93088bfc223f9ab3b74ad8333c160625f702811819038100040106a11819a2000101a7006a5370616365447564657a018178334120636f6c6c656374696f6e206f6620537061636520447564657a2e2e2e20706f776572656420627920596f7572204d6f6d2102781d68747470733a2f2f70696373756d2e70686f746f732f3235362f32353603781f68747470733a2f2f70696373756d2e70686f746f732f313932302f3130383004000581826178826868747470733a2f2f6f782e636f6d2f6164616d6b6465616e0669596f7572204d6f6d210281825820d25ee869f7c34a5c6d68140469f2f8da83b1c0f0a81b6f5b09b5e1012d6c20305840bc98054572f6b9764115a680e9dfc10c2adc926212b43125ce53f06072822f1c9771a3c2ffae757fa93f8757aa2d89602ec096d6ab81b25317d7e757ea994507",
+      "bytesFrom": "transaction",
+      "source": "cardano-db-sync tx_cbor table",
+      "collectedOn": "2026-12-04",
+      "accepted": true,
+      "nodeError": null
+    }
+  ]
+}

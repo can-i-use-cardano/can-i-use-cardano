@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/chain-preprod/tx-59fe3233f474b825a2e1b1c6f1cab94771e7f0210bc2096e4f533305033fc339",
+  "feature": "cip88.envelope",
+  "kind": "chain",
+  "question": "What does the reference judge of the registration in transaction 59fe3233f474b825a2e1b1c6f1cab94771e7f0210bc2096e4f533305033fc339 on preprod?",
+  "questions": [
+    "verdict",
+    "state"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 5451888,
+        "blockIndex": 2,
+        "slot": 139875815,
+        "txHash": "59fe3233f474b825a2e1b1c6f1cab94771e7f0210bc2096e4f533305033fc339",
+        "metadatumHex": "a36665786f67656e70646174612d66696e6765727072696e7464646174656a323032362d31312d32346a62617463685f68617368784034396137666636303638656436623231363861326463663464386639386330643036663865363932353764393264333639303236333032333832636565643030"
+      }
+    ]
+  },
+  "expect": {
+    "steps": [
+      {
+        "outcome": "invalid",
+        "reasonCode": "PAYLOAD_MISSING",
+        "rules": [
+          "PAY-001"
+        ],
+        "record": null
+      }
+    ],
+    "finalState": []
+  },
+  "derivation": null,
+  "onchain": [
+    {
+      "network": "preprod",
+      "txHash": "59fe3233f474b825a2e1b1c6f1cab94771e7f0210bc2096e4f533305033fc339",
+      "blockHeight": 5451888,
+      "blockIndex": 2,
+      "slot": 139875815,
+      "metadatumHex": "a36665786f67656e70646174612d66696e6765727072696e7464646174656a323032362d31312d32346a62617463685f68617368784034396137666636303638656436623231363861326463663464386639386330643036663865363932353764393264333639303236333032333832636565643030",
+      "bytesFrom": "transaction",
+      "source": "cardano-db-sync tx_cbor table",
+      "collectedOn": "2026-12-04",
+      "accepted": true,
+      "nodeError": null
+    }
+  ]
+}
