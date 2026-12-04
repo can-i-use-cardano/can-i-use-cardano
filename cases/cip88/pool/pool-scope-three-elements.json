@@ -1,0 +1,58 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/pool/pool-scope-three-elements",
+  "feature": "cip88.pool",
+  "kind": "validate",
+  "question": "Does the validator refuse a stake-pool scope with a third element?",
+  "questions": [
+    "verdict"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "calidus-0",
+        "publicKeyHex": "1924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf605",
+        "keyHashHex": "a07abba81ce8bf543d30e230d975e2c64cc54e2ad91e11068edb53c3"
+      },
+      {
+        "label": "pool-cold-0",
+        "publicKeyHex": "3281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a0",
+        "keyHashHex": "27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000201a5018301581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96800280038102041a05f5e1000758201924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf6050281a201a40101032720062158203281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a002845829a201276761646472657373581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96005820b4f8a35fabb1f62423efcaa2569a94f2dd21ade0ff11a73cd3ea7b900e4b053958400f357e0f351e07ac60e30f7787d189c2f81d77683b6aa64550a304137d14b599fb906186a199b924f00c6d8a15e58f5a7d4f1ef641f1331933b49636e18ef007"
+      }
+    ]
+  },
+  "expect": {
+    "outcome": "invalid",
+    "reasonCode": "POOL_SCOPE_MALFORMED",
+    "rules": [
+      "SCP-008"
+    ],
+    "record": null
+  },
+  "derivation": {
+    "base": "cip88/base/v2-pool-cose",
+    "mutation": "Append an empty array to the scope.",
+    "target": "SCP-008",
+    "resigned": true,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

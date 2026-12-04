@@ -1,0 +1,47 @@
+{
+  "formatVersion": 1,
+  "id": "cip88.signature",
+  "title": "CIP-88 and CIP-151 signed message",
+  "description": "Signatures verified over the payload bytes as received: the bytes in version 1, their blake2b-256 hash in version 2, and the Sig_structure for COSE witnesses.",
+  "spec": "https://github.com/cardano-foundation/CIPs/blob/5674581/CIP-0088/README.md",
+  "status": "Active",
+  "links": [
+    {
+      "url": "https://github.com/cardano-foundation/CIPs/blob/5674581/CIP-0151/README.md",
+      "title": "CIP-151"
+    },
+    {
+      "url": "https://github.com/cardano-foundation/CIPs/blob/5674581/CIP-0008/README.md",
+      "title": "CIP-8"
+    }
+  ],
+  "categories": [
+    "Metadata"
+  ],
+  "notes": "",
+  "questions": [
+    "verdict"
+  ],
+  "network": [
+    "preprod"
+  ],
+  "rules": [
+    "SIG-002"
+  ],
+  "cases": [
+    "cip88/signature/cose-bit-flipped",
+    "cip88/signature/cose-protected-reencoded",
+    "cip88/signature/cose-signed-over-payload-bytes",
+    "cip88/signature/cose-signed-over-payload-hash",
+    "cip88/signature/payload-changed-after-signing",
+    "cip88/signature/second-witness-bad",
+    "cip88/signature/signed-by-another-key",
+    "cip88/signature/v1-bit-flipped",
+    "cip88/signature/v1-signed-over-hash",
+    "cip88/signature/v1-signed-over-hex-text",
+    "cip88/signature/v2-pool-signed-over-payload-bytes",
+    "cip88/signature/v2-signed-over-hash-of-hex-text",
+    "cip88/signature/v2-signed-over-hex-text",
+    "cip88/signature/v2-signed-over-payload-bytes"
+  ]
+}

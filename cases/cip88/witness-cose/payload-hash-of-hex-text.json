@@ -1,0 +1,58 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/witness-cose/payload-hash-of-hex-text",
+  "feature": "cip88.witness-cose",
+  "kind": "validate",
+  "question": "Does the validator refuse a COSE payload that is the hash of the payload's hexadecimal text, not of its bytes?",
+  "questions": [
+    "verdict"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "calidus-0",
+        "publicKeyHex": "1924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf605",
+        "keyHashHex": "a07abba81ce8bf543d30e230d975e2c64cc54e2ad91e11068edb53c3"
+      },
+      {
+        "label": "pool-cold-0",
+        "publicKeyHex": "3281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a0",
+        "keyHashHex": "27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000201a5018201581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e960280038102041a05f5e1000758201924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf6050281a201a40101032720062158203281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a002845829a201276761646472657373581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96005820539ec2a93f977a9ed621fc4c6b9d5cc0b8f9bb0617c1815a9c06a1274392c32558407251a427fe8c7f417b1ea5a70e051fe270e2ba89fd68d38e3c6e71b7ed5a5bcaed2c064f9399a42ee9d042aff52812806123fbaf64eb284139db272bc8ca7204"
+      }
+    ]
+  },
+  "expect": {
+    "outcome": "invalid",
+    "reasonCode": "COSE_PAYLOAD_MISMATCH",
+    "rules": [
+      "SIG-001"
+    ],
+    "record": null
+  },
+  "derivation": {
+    "base": "cip88/base/v2-pool-cose",
+    "mutation": "Set the COSE payload of witness 0 to blake2b-256 of the hexadecimal text of the payload bytes.",
+    "target": "SIG-001",
+    "resigned": true,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

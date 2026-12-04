@@ -1,0 +1,58 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/witness-cose/method-two-with-context",
+  "feature": "cip88.envelope",
+  "kind": "validate",
+  "question": "Does the validator refuse method 2 carrying a context entry?",
+  "questions": [
+    "verdict"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "calidus-0",
+        "publicKeyHex": "1924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf605",
+        "keyHashHex": "a07abba81ce8bf543d30e230d975e2c64cc54e2ad91e11068edb53c3"
+      },
+      {
+        "label": "pool-cold-0",
+        "publicKeyHex": "3281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a0",
+        "keyHashHex": "27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000201a5018201581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e9602800382024100041a05f5e1000758201924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf6050281a201a40101032720062158203281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a002845829a201276761646472657373581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e9600582078ec1f53b940e62e7614be7d0eede83c9a8a727209c75d1fe022f2fb0033aff95840ffceec17eda4e682e179cbf19ba0a824582e44ea05e077db2fbde368506ef542aa0b5db190dab1f35309448f38a9f0232333d6a2d8cf09a4a8556406ad3f570c"
+      }
+    ]
+  },
+  "expect": {
+    "outcome": "invalid",
+    "reasonCode": "METHOD_CONTEXT_UNEXPECTED",
+    "rules": [
+      "MTH-003"
+    ],
+    "record": null
+  },
+  "derivation": {
+    "base": "cip88/base/v2-pool-cose",
+    "mutation": "Set the validation method to [2, h'00'].",
+    "target": "MTH-003",
+    "resigned": true,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

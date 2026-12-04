@@ -1,0 +1,53 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/native-script/at-least-zero",
+  "feature": "cip88.native-script",
+  "kind": "validate",
+  "question": "Does the validator refuse a 0-of-1 script, which needs no signature?",
+  "questions": [
+    "verdict"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "policy-0",
+        "publicKeyHex": "e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f41",
+        "keyHashHex": "44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df398"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000101a4018300581c57865495f4750f3dc6ee5f44c6e528bff357732d397fff76b97675eb815824830300818200581c44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df39802811819038100041a05f5e1000281825820e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f415840e3d75d01c0a74b2e2327855dc863007cd8450a589f04651cd747db43876a75205805b5b9f36f34f7e8118db0dc6da17eaf2fc83aa7e79ff9c982d9ad3258c108"
+      }
+    ]
+  },
+  "expect": {
+    "outcome": "invalid",
+    "reasonCode": "SCRIPT_NEEDS_NO_SIGNATURE",
+    "rules": [
+      "AUT-002"
+    ],
+    "record": null
+  },
+  "derivation": {
+    "base": "cip88/base/v1-native-sig",
+    "mutation": "Replace the script with atLeast 0 [sig policy-0].",
+    "target": "AUT-002",
+    "resigned": true,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

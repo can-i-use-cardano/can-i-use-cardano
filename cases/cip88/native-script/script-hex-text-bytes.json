@@ -1,0 +1,53 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/native-script/script-hex-text-bytes",
+  "feature": "cip88.native-script",
+  "kind": "validate",
+  "question": "Does the validator refuse chunks holding the ASCII bytes of the script's hexadecimal text rather than the script itself?",
+  "questions": [
+    "verdict"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "policy-0",
+        "publicKeyHex": "e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f41",
+        "keyHashHex": "44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df398"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000101a4018300581c283bdb5da82a3a8c771fd0d1152ba60d0a77cf42a30ce85f8b3251ff8158403832303035383163343466366331613164663830633564353636376233316366323739613331636465376537363531666134353636656431353736646633393802811819038100041a05f5e1000281825820e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f415840ecfbcaac3f8b77338af0d6060d3b3ee4b36fa027370c2e80a896679025738a4721e61ce39e52660320a7afed98a9ca25204ca40e94ae1e581f5ca98b8e780601"
+      }
+    ]
+  },
+  "expect": {
+    "outcome": "invalid",
+    "reasonCode": "SCRIPT_UNDECODABLE",
+    "rules": [
+      "SCP-006"
+    ],
+    "record": null
+  },
+  "derivation": {
+    "base": "cip88/base/v1-native-sig",
+    "mutation": "Replace the chunks with the ASCII bytes of the script's hexadecimal text and set the policy id to their hash.",
+    "target": "SCP-006",
+    "resigned": true,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

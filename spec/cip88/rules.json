@@ -1,0 +1,1946 @@
+{
+  "formatVersion": 1,
+  "rulesVersion": 1,
+  "date": "2026-12-04",
+  "document": "spec/cip88/rules.md",
+  "sources": {
+    "cips": {
+      "repository": "cardano-foundation/CIPs",
+      "commit": "5674581",
+      "date": "2026-11-28"
+    },
+    "ledgerCddl": {
+      "repository": "IntersectMBO/cardano-ledger",
+      "commit": "085b8cc",
+      "date": "2026-11-26",
+      "path": "eras/conway/impl/cddl/data/conway.cddl"
+    }
+  },
+  "outcomes": {
+    "invalid": "Not honored; the verdict is invalid and the reason code is the rule's; no state change.",
+    "unsupported": "Not honored; the registration claims a version, scope type, method or witness type this suite does not define for the version it claims; the verdict is unsupported and the reason code is the rule's; no state change.",
+    "ignored": "The part is left out of the extracted record and reported under ignored or dropped with the rule's reason code; the verdict is unaffected.",
+    "permitted": "Something a validator must accept; nothing violates it; no reason code.",
+    "derive": "Defines a value of the extracted record or of a scope's state; nothing violates it; no reason code."
+  },
+  "conditions": {
+    "version": "The rule applies only when the registration's version is listed.",
+    "scopeType": "The rule applies only when the scope type is listed.",
+    "method": "The rule applies only when the method at payload key 3 is listed."
+  },
+  "evaluationOrder": [
+    {
+      "step": "decode",
+      "rules": [
+        "DEC-001",
+        "DEC-002",
+        "DEC-003",
+        "DEC-004"
+      ]
+    },
+    {
+      "step": "envelope",
+      "rules": [
+        "ENV-001",
+        "ENV-002",
+        "ENV-003",
+        "ENV-004"
+      ]
+    },
+    {
+      "step": "version",
+      "rules": [
+        "VER-001"
+      ]
+    },
+    {
+      "step": "payload",
+      "rules": [
+        "PAY-001",
+        "PAY-002",
+        "PAY-003",
+        "PAY-004",
+        "PAY-005",
+        "PAY-006",
+        "PAY-007",
+        "PAY-008",
+        "PAY-009",
+        "PAY-010",
+        "PAY-011",
+        "PAY-012"
+      ]
+    },
+    {
+      "step": "scope",
+      "rules": [
+        "SCP-001",
+        "SCP-002",
+        "SCP-003",
+        "SCP-004",
+        "SCP-005",
+        "SCP-006",
+        "SCP-007",
+        "SCP-008"
+      ]
+    },
+    {
+      "step": "method",
+      "rules": [
+        "MTH-001",
+        "MTH-002",
+        "MTH-003"
+      ]
+    },
+    {
+      "step": "witness",
+      "rules": [
+        "WIT-001",
+        "WIT-002",
+        "WIT-003",
+        "WIT-004",
+        "WIT-005",
+        "WIT-006",
+        "WIT-007",
+        "WIT-008",
+        "WIT-009",
+        "WIT-010",
+        "WIT-011",
+        "WIT-012",
+        "WIT-013"
+      ]
+    },
+    {
+      "step": "signature",
+      "rules": [
+        "SIG-001",
+        "SIG-002"
+      ]
+    },
+    {
+      "step": "authority",
+      "rules": [
+        "AUT-001",
+        "AUT-002",
+        "AUT-003"
+      ]
+    },
+    {
+      "step": "nonce",
+      "rules": [
+        "NON-001"
+      ]
+    }
+  ],
+  "stateRules": [
+    "STA-001",
+    "STA-002",
+    "STA-003",
+    "STA-004",
+    "STA-005",
+    "STA-006",
+    "STA-007",
+    "STA-008"
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "date": "2026-12-03",
+      "decision": "A native-script scope carries its script as an array of byte-string chunks. A bare byte string in that position is invalid."
+    },
+    {
+      "id": "D2",
+      "date": "2026-12-04",
+      "decision": "Strict core, lenient extras. Top-level keys 0 to 2, payload keys 1 to 4 and 7, and the witnesses must match the CDDL, or the registration is not valid. Unknown payload keys and unknown top-level keys are ignored. Non-conforming content of payload key 5 or key 6 is dropped and reported; authority, nonce and Calidus are unaffected by it."
+    },
+    {
+      "id": "D3",
+      "date": "2026-12-04",
+      "decision": "A registration without version key 0 is version 1 (the CDDL's reading). The three mainnet pool registrations without key 0 stay not valid, because version 1 defines neither the pool scope nor method 2."
+    },
+    {
+      "id": "D4",
+      "date": "2026-12-04",
+      "decision": "Key order is constrained only where it changes a hash. Top-level key order is free. In version 2, every map inside the payload, at any depth, has its keys in ascending order. Version 1 has no ordering rule: an out-of-order version-1 payload is valid if its signatures verify over the original bytes. The decision gave mainnet transaction `048d402d...` as an example of free top-level order; D9 judges that transaction invalid, because its keys are text. D10 limits the order rule to integer keys."
+    },
+    {
+      "id": "D5",
+      "date": "2026-12-04",
+      "decision": "The Calidus key carries forward. A later valid registration without key 7 leaves the active key unchanged. Only a new key replaces it, and only the all-zero key revokes it."
+    },
+    {
+      "id": "D6",
+      "date": "2026-12-04",
+      "decision": "Witnesses fail closed. Every witness must be well formed and verify, or the registration is invalid, even if the other witnesses satisfy the authority. Extra valid witnesses from unrelated keys are allowed."
+    },
+    {
+      "id": "D7",
+      "date": "2026-12-04",
+      "decision": "A native script that is satisfied with no signature at all, with time locks counted as satisfied, is invalid for every validator, with its own reason code."
+    },
+    {
+      "id": "D8",
+      "date": "2026-12-04",
+      "decision": "Time locks (`after`, `before`) in a native script count as satisfied, the rule the Cardano Token Registry applies; the verified witness keys must satisfy the rest of the script."
+    },
+    {
+      "id": "D9",
+      "date": "2026-12-04",
+      "decision": "Text keys are not integer keys. A text key that spells an integer, such as `\"0\"`, `\"1\"` or `\"7\"`, is an unknown key, ignored wherever unknown keys are ignored. Signatures are verified over the bytes on chain only. Mainnet transactions `048d402d...` and `ee24a287...`, keyed with text throughout, are invalid with `PAYLOAD_MISSING`: neither has the integer key 1 at the top level."
+    },
+    {
+      "id": "D10",
+      "date": "2026-12-04",
+      "decision": "Key order constrains integer keys only. In a version-2 payload, the integer keys of each map are in ascending numeric order; every other key is skipped by the order check, wherever it sits."
+    },
+    {
+      "id": "D11",
+      "date": "2026-12-04",
+      "decision": "A negative nonce is invalid with `NONCE_NOT_UINT`: both master CDDLs type the nonce `4 : uint`."
+    }
+  ],
+  "readings": [
+    {
+      "id": "R1",
+      "date": "2026-12-04",
+      "reading": "Verdicts are `valid`, `invalid` and `unsupported`. `unsupported` means the registration cannot be judged under the version it claims: an unknown version (0, or 3 and above), a scope type the version does not define, validation method 1 (described, never specified), any other unknown method, or a witness type other than 0. Neither `invalid` nor `unsupported` is honored, and neither affects nonce or state."
+    },
+    {
+      "id": "R2",
+      "date": "2026-12-04",
+      "reading": "The signed message is, in version 1, the payload's CBOR bytes as they appear in the registration; in version 2, the blake2b-256 hash of those bytes, for every scope and witness form. Validators verify over the bytes as received, never over a re-encoding. Encoding variations other than version-2 map order, such as indefinite lengths, are valid when the signatures verify."
+    },
+    {
+      "id": "R3",
+      "date": "2026-12-04",
+      "reading": "The witness form follows the method. Method 0 takes version-1 witness arrays, in version 1 and version 2. Method 2 takes COSE witness maps, in version 2 only. A mismatch is invalid. Methods 0 and 2 take no context entries."
+    },
+    {
+      "id": "R4",
+      "date": "2026-12-04",
+      "reading": "A COSE witness has exactly the key parameters key type 1, algorithm -8, curve 6 and a 32-byte public key at -2. Its protected header decodes to `{1: -8, \"address\": bytes(28)}`, and the address is blake2b-224 of the public key. The hashed flag is 0. The COSE payload is blake2b-256 of the payload bytes. The signature is over `[\"Signature1\", the protected header's content bytes as received, h'', COSE payload]`."
+    },
+    {
+      "id": "R5",
+      "date": "2026-12-04",
+      "reading": "A stake-pool scope needs a verified witness whose public key hashes (blake2b-224) to the pool id. A native-script scope needs chunks of 1 to 64 bytes that, concatenated, decode as exactly one native script with no trailing bytes, hash as blake2b-224 of `0x00` followed by those bytes to the policy id, and are satisfied by the verified key hashes through `all`, `any` and `atLeast` recursively, with time locks satisfied. A key that appears in several witnesses counts once."
+    },
+    {
+      "id": "R6",
+      "date": "2026-12-04",
+      "reading": "A nonce must be strictly greater than the highest nonce of any earlier valid registration of the same scope. A scope is its type and id together, so a policy and a pool with the same 28 bytes are different scopes. Chain order is block, then position in the block. Version-1 and version-2 registrations of one scope share one sequence. An equal nonce is invalid. Every nonce up to 2^64-1 is valid, and a registration with nonce 2^64-1 can never be followed."
+    },
+    {
+      "id": "R7",
+      "date": "2026-12-04",
+      "reading": "Payload key 7 is a byte string of exactly 32 bytes, or the registration is invalid. It is a version-2 field: in version 1 it is an unknown key and ignored. It is allowed on either scope. The bech32 Calidus id is defined for the stake-pool scope only."
+    },
+    {
+      "id": "R8",
+      "date": "2026-12-04",
+      "reading": "Duplicate keys in a map the core of the registration reads are invalid (DEC-003). A missing or empty witness array is invalid. Text where an unsigned integer is required (a version of `\"1.0.0\"`) is invalid. Label-867 data that is not a CIP-88 map is invalid."
+    },
+    {
+      "id": "R9",
+      "date": "2026-12-04",
+      "reading": "A non-empty feature set in a stake-pool registration is valid."
+    },
+    {
+      "id": "R10",
+      "date": "2026-12-04",
+      "reading": "The conflicts inside the per-CIP detail extensions are deferred. Until these rules cover payload key 6 content, no case expectation depends on them."
+    },
+    {
+      "id": "R11",
+      "date": "2026-12-04",
+      "reading": "Ed25519 signatures are verified strictly as RFC 8032, section 5.1.7, specifies, not under the relaxed rules of ZIP-215: a signature whose S is not below the group order, or whose R or public key is not a canonical point encoding, fails. No case yet distinguishes the two, and the ledger does not check CIP-88 signatures, so no node behavior settles the question."
+    }
+  ],
+  "openQuestions": [],
+  "rules": [
+    {
+      "id": "DEC-001",
+      "step": "decode",
+      "feature": "cip88.envelope",
+      "appliesTo": {},
+      "statement": "The metadatum bytes are exactly one well-formed CBOR data item, with no bytes after it.",
+      "basis": [
+        {
+          "kind": "rfc",
+          "rfc": 8949,
+          "section": "3"
+        },
+        {
+          "kind": "suite-reading",
+          "id": "R8"
+        }
+      ],
+      "basisText": "RFC 8949, section 3; R8",
+      "outcome": "invalid",
+      "reasonCode": "CBOR_MALFORMED",
+      "open": []
+    },
+    {
+      "id": "DEC-002",
+      "step": "decode",
+      "feature": "cip88.envelope",
+      "appliesTo": {},
+      "statement": "The metadatum is a value of the ledger's `metadatum` type: it is built only from maps, arrays, integers of major type 0 or 1, byte strings of at most 64 bytes and text strings of at most 64 bytes of valid UTF-8, with no tags, floating-point numbers or simple values. The length of an indefinite-length string is the total of its chunks, and an indefinite-length text string is valid UTF-8 only when each chunk is valid UTF-8 on its own.",
+      "basis": [
+        {
+          "kind": "ledger-cddl",
+          "file": "conway.cddl",
+          "lines": "814-819",
+          "rule": "metadatum"
+        },
+        {
+          "kind": "cip",
+          "cip": 88,
+          "section": "Registration Payload Object"
+        },
+        {
+          "kind": "rfc",
+          "rfc": 8949,
+          "section": "3.2.3"
+        }
+      ],
+      "basisText": "`conway.cddl:814-819`, `metadatum`; CIP-88, Registration Payload Object (label 867); RFC 8949, section 3.2.3",
+      "outcome": "invalid",
+      "reasonCode": "NOT_METADATUM",
+      "open": []
+    },
+    {
+      "id": "DEC-003",
+      "step": "decode",
+      "feature": "cip88.envelope",
+      "appliesTo": {},
+      "statement": "No map in the core of the metadatum has two keys that are equal under \"Value equality\". The core is every map except one that is, or lies within, the value of a registration entry whose key is not the integer 0, 1 or 2, or the value of a payload entry whose key is not the integer 1, 2, 3, 4 or 7. Only values are excluded: the key of every registration entry and of every payload entry is in the core, with every map within it. When the metadatum is not a map, nothing is excluded.",
+      "basis": [
+        {
+          "kind": "rfc",
+          "rfc": 8949,
+          "section": "3.1"
+        },
+        {
+          "kind": "rfc",
+          "rfc": 8949,
+          "section": "5.6"
+        },
+        {
+          "kind": "rfc",
+          "rfc": 8949,
+          "section": "5.6.1"
+        },
+        {
+          "kind": "owner-decision",
+          "id": "D2"
+        },
+        {
+          "kind": "suite-reading",
+          "id": "R8"
+        }
+      ],
+      "basisText": "RFC 8949, section 3.1 (a map with duplicate keys is not valid), section 5.6 and section 5.6.1; D2; R8",
+      "outcome": "invalid",
+      "reasonCode": "DUPLICATE_MAP_KEY",
+      "open": []
+    },
+    {
+      "id": "DEC-004",
+      "step": "decode",
+      "feature": "cip88.envelope",
+      "appliesTo": {},
+      "statement": "Any well-formed encoding of the metadatum is accepted: definite or indefinite lengths, and any argument width. Only PAY-004 constrains the encoding.",
+      "basis": [
+        {
+          "kind": "suite-reading",
+          "id": "R2"
+        },
+        {
+          "kind": "owner-decision",
+          "id": "D4"
+        }
+      ],
+      "basisText": "R2; D4",
+      "outcome": "permitted",
+      "reasonCode": null,
+      "open": []
+    },
+    {
+      "id": "ENV-001",
+      "step": "envelope",
+      "feature": "cip88.envelope",
+      "appliesTo": {},
+      "statement": "The metadatum is a map.",
+      "basis": [
+        {
+          "kind": "cip",
+          "cip": 88,
+          "section": "Registration Metadata Format"
+        },
+        {
+          "kind": "cddl",
+          "file": "CIP-0088/CIPs/common/CIP88_Master_v1.cddl",
+          "rule": "cip88-registration"
+        },
+        {
+          "kind": "cddl",
+          "file": "CIP-0088/CIPs/common/CIP88_Master_v2.cddl",
+          "rule": "cip88-registration"
+        },
+        {
+          "kind": "suite-reading",
+          "id": "R8"
+        }
+      ],
+      "basisText": "CIP-88, Registration Metadata Format; v1 and v2 CDDL, `cip88-registration`; R8",
+      "outcome": "invalid",
+      "reasonCode": "REGISTRATION_NOT_MAP",
+      "open": []
+    },
+    {
+      "id": "ENV-002",
+      "step": "envelope",
+      "feature": "cip88.envelope",
+      "appliesTo": {},
+      "statement": "If the registration has key 0, its value is an unsigned integer.",
+      "basis": [
+        {
+          "kind": "cip",
+          "cip": 88,
+          "section": "Registration Metadata Format"
+        },
+        {
+          "kind": "cddl",
+          "file": "CIP-0088/CIPs/common/CIP88_Master_v1.cddl",
+          "rule": "cip88-registration"
+        },
+        {
+          "kind": "cddl",
+          "file": "CIP-0088/CIPs/common/CIP88_Master_v2.cddl",
+          "rule": "cip88-registration"
+        },
+        {
+          "kind": "suite-reading",
+          "id": "R8"
+        }
+      ],
+      "basisText": "CIP-88, Registration Metadata Format (Version, UInt); v1 and v2 CDDL, `cip88-registration` (`? 0 : uint`); R8",
+      "outcome": "invalid",
+      "reasonCode": "VERSION_NOT_UINT",
+      "open": []
+    },
+    {
+      "id": "ENV-003",
+      "step": "envelope",
+      "feature": "cip88.envelope",
+      "appliesTo": {},
+      "statement": "Each entry of the registration whose key is not the integer 0, 1 or 2, a text key such as `\"1\"` included, is ignored and reported under `ignored`.",
+      "basis": [
+        {
+          "kind": "owner-decision",
+          "id": "D2"
+        },
+        {
+          "kind": "owner-decision",
+          "id": "D9"
+        },
+        {
+          "kind": "cip",
+          "cip": 88,
+          "section": "Motivation: Why is this CIP necessary? / Correctness, item 1"
+        }
+      ],
+      "basisText": "D2; D9; CIP-88, Motivation, Correctness, item 1",
+      "outcome": "ignored",
+      "reasonCode": "UNKNOWN_REGISTRATION_KEY",
+      "open": []
+    },
+    {
+      "id": "ENV-004",
+      "step": "envelope",
+      "feature": "cip88.envelope",
+      "appliesTo": {},
+      "statement": "The entries of the registration may appear in any order.",
+      "basis": [
+        {
+          "kind": "owner-decision",
+          "id": "D4"
+        }
+      ],
+      "basisText": "D4",
+      "outcome": "permitted",
+      "reasonCode": null,
+      "open": []
+    },
+    {
+      "id": "VER-001",
+      "step": "version",
+      "feature": "cip88.envelope",
+      "appliesTo": {},
+      "statement": "The version is 1 or 2. The version is the value of key 0, or 1 when the registration has no key 0; a text key `\"0\"` is not key 0.",
+      "basis": [
+        {
+          "kind": "cip",
+          "cip": 88,
+          "section": "Registration Metadata Format"
+        },
+        {
+          "kind": "cip",
+          "cip": 151,
+          "section": "Registration Metadata Format"
+        },
+        {
+          "kind": "owner-decision",
+          "id": "D3"
+        },
+        {
+          "kind": "owner-decision",
+          "id": "D9"
+        },
+        {
+          "kind": "suite-reading",
+          "id": "R1"
+        }
+      ],
+      "basisText": "CIP-88, Registration Metadata Format (`Version: 1`); CIP-151, Registration Metadata Format (`Version: 2`); D3; D9; R1",
+      "outcome": "unsupported",
+      "reasonCode": "VERSION_UNSUPPORTED",
+      "open": []
+    },
+    {
+      "id": "PAY-001",
+      "step": "payload",
+      "feature": "cip88.envelope",
+      "appliesTo": {},
+      "statement": "The registration has key 1.",
+      "basis": [
+        {
+          "kind": "cip",
+          "cip": 88,
+          "section": "Registration Metadata Format"
+        },
+        {
+          "kind": "cip",
+          "cip": 151,
+          "section": "Registration Metadata Format"
+        },
+        {
+          "kind": "cddl",
+          "file": "CIP-0088/CIPs/common/CIP88_Master_v1.cddl",
+          "rule": "cip88-registration"
+        },
+        {
+          "kind": "cddl",
+          "file": "CIP-0088/CIPs/common/CIP88_Master_v2.cddl",
+          "rule": "cip88-registration"
+        },
+        {
+          "kind": "owner-decision",
+          "id": "D9"
+        }
+      ],
+      "basisText": "CIP-88 and CIP-151, Registration Metadata Format (index 1 required); v1 and v2 CDDL, `cip88-registration`; D9",
+      "outcome": "invalid",
+      "reasonCode": "PAYLOAD_MISSING",
+      "open": []
+    },
+    {
+      "id": "PAY-002",
+      "step": "payload",
+      "feature": "cip88.envelope",
+      "appliesTo": {},
+      "statement": "The value of key 1 is a map.",
+      "basis": [
+        {
+          "kind": "cip",
+          "cip": 88,
+          "section": "Registration Metadata Format"
+        },
+        {
+          "kind": "cip",
+          "cip": 151,
+          "section": "Registration Metadata Format"
+        },
+        {
+          "kind": "cddl",
+          "file": "CIP-0088/CIPs/common/CIP88_Master_v1.cddl",
+          "rule": "scope-details"
+        },
+        {
+          "kind": "cddl",
+          "file": "CIP-0088/CIPs/common/CIP88_Master_v2.cddl",
+          "rule": "scope-details"
+        }
+      ],
+      "basisText": "CIP-88 and CIP-151, Registration Metadata Format (Map); v1 and v2 CDDL, `scope-details`",
+      "outcome": "invalid",
+      "reasonCode": "PAYLOAD_NOT_MAP",
+      "open": []
+    },
+    {
+      "id": "PAY-003",
+      "step": "payload",
+      "feature": "cip88.envelope",
+      "appliesTo": {},
+      "statement": "The payload has keys 1, 2, 3 and 4.",
+      "basis": [
+        {
+          "kind": "cip",
+          "cip": 88,
+          "section": "Registration Payload Object / Fields"
+        },
+        {
+          "kind": "cip",
+          "cip": 151,
+          "section": "Registration Payload Object / Fields"
+        },
+        {
+          "kind": "cddl",
+          "file": "CIP-0088/CIPs/common/CIP88_Master_v1.cddl",
+          "rule": "scope-details"
+        },
+        {
+          "kind": "cddl",
+          "file": "CIP-0088/CIPs/common/CIP88_Master_v2.cddl",
+          "rule": "scope-details"
+        }
+      ],
+      "basisText": "CIP-88, Registration Payload Object, Fields; CIP-151, Registration Payload Object, Fields; v1 and v2 CDDL, `scope-details`",
+      "outcome": "invalid",
+      "reasonCode": "PAYLOAD_KEY_MISSING",
+      "open": []
+    },
+    {
+      "id": "PAY-004",
+      "step": "payload",
+      "feature": "cip88.envelope",
+      "appliesTo": {
+        "version": [
+          2
+        ]
+      },
+      "statement": "(v2) Every map within the payload's value, at any depth, including the payload map itself and every map that is, or lies within, a key, meets \"Key order in version 2\". This holds inside the values of keys 5 and 6 and of unknown payload keys as well: for key order D4 takes precedence over D2, so an ordering fault in content that D2 would drop or ignore still makes the registration invalid.",
+      "basis": [
+        {
+          "kind": "cip",
+          "cip": 151,
+          "section": "Registration Witness Array / Change #1, item 3"
+        },
+        {
+          "kind": "owner-decision",
+          "id": "D4"
+        },
+        {
+          "kind": "owner-decision",
+          "id": "D10"
+        }
+      ],
+      "basisText": "CIP-151, Registration Witness Array, Change #1, item 3; D4; D10",
+      "outcome": "invalid",
+      "reasonCode": "PAYLOAD_KEY_ORDER",
+      "open": []
+    },
+    {
+      "id": "PAY-005",
+      "step": "payload",
+      "feature": "cip88.envelope",
+      "appliesTo": {},
+      "statement": "The feature set, payload key 2, is an array of unsigned integers. It may be empty and may repeat a value.",
+      "basis": [
+        {
+          "kind": "cip",
+          "cip": 88,
+          "section": "2. Feature Set"
+        },
+        {
+          "kind": "cddl",
+          "file": "CIP-0088/CIPs/common/CIP88_Master_v1.cddl",
+          "rule": "scope-details"
+        },
+        {
+          "kind": "cddl",
+          "file": "CIP-0088/CIPs/common/CIP88_Master_v2.cddl",
+          "rule": "scope-details"
+        }
+      ],
+      "basisText": "CIP-88, 2. Feature Set; v1 and v2 CDDL, `scope-details` (`2 : [* uint]`)",
+      "outcome": "invalid",
+      "reasonCode": "FEATURE_SET_MALFORMED",
+      "open": []
+    },
+    {
+      "id": "PAY-006",
+      "step": "payload",
+      "feature": "cip88.envelope",
+      "appliesTo": {},
+      "statement": "The nonce, payload key 4, is an unsigned integer. A negative integer is not.",
+      "basis": [
+        {
+          "kind": "cip",
+          "cip": 88,
+          "section": "4. Nonce"
+        },
+        {
+          "kind": "cddl",
+          "file": "CIP-0088/CIPs/common/CIP88_Master_v1.cddl",
+          "rule": "scope-details"
+        },
+        {
+          "kind": "cddl",
+          "file": "CIP-0088/CIPs/common/CIP88_Master_v2.cddl",
+          "rule": "scope-details"
+        },
+        {
+          "kind": "owner-decision",
+          "id": "D11"
+        }
+      ],
+      "basisText": "CIP-88, 4. Nonce; v1 and v2 CDDL, `scope-details` (`4 : uint`); D11",
+      "outcome": "invalid",
+      "reasonCode": "NONCE_NOT_UINT",
+      "open": []
+    },
+    {
+      "id": "PAY-007",
+      "step": "payload",
+      "feature": "cip88.calidus",
+      "appliesTo": {
+        "version": [
+          2
+        ]
+      },
+      "statement": "(v2) If the payload has key 7, its value is a byte string of exactly 32 bytes.",
+      "basis": [
+        {
+          "kind": "cip",
+          "cip": 151,
+          "section": "7. Calidus Key"
+        },
+        {
+          "kind": "cddl",
+          "file": "CIP-0088/CIPs/common/CIP88_Master_v2.cddl",
+          "rule": "calidus-key"
+        },
+        {
+          "kind": "suite-reading",
+          "id": "R7"
+        }
+      ],
+      "basisText": "CIP-151, 7. Calidus Key; v2 CDDL, `calidus-key`; R7",
+      "outcome": "invalid",
+      "reasonCode": "CALIDUS_KEY_MALFORMED",
+      "open": []
+    },
+    {
+      "id": "PAY-008",
+      "step": "payload",
+      "feature": "cip88.envelope",
+      "appliesTo": {},
+      "statement": "Each payload entry whose key is not an integer the version defines (1 to 6 in version 1, 1 to 7 in version 2), a text key such as `\"7\"` included, is ignored and reported under `ignored`. In version 1, key 7 is such an entry and has no Calidus meaning.",
+      "basis": [
+        {
+          "kind": "owner-decision",
+          "id": "D2"
+        },
+        {
+          "kind": "owner-decision",
+          "id": "D9"
+        },
+        {
+          "kind": "suite-reading",
+          "id": "R7"
+        }
+      ],
+      "basisText": "D2; D9; R7",
+      "outcome": "ignored",
+      "reasonCode": "UNKNOWN_PAYLOAD_KEY",
+      "open": []
+    },
+    {
+      "id": "PAY-009",
+      "step": "payload",
+      "feature": "cip88.envelope",
+      "appliesTo": {},
+      "statement": "If the payload has key 5 and its value is not a `uri`, which is an array of at least two text strings whose first is 5 to 64 bytes long and whose others are 1 to 64 bytes long, each length counted in bytes of UTF-8 as the CDDL's `.size` counts it, not in characters, key 5 is dropped and reported under `dropped`.",
+      "basis": [
+        {
+          "kind": "cip",
+          "cip": 88,
+          "section": "5. Data Oracle URI"
+        },
+        {
+          "kind": "cddl",
+          "file": "CIP-0088/CIPs/common/CIP88_Master_v2.cddl",
+          "rule": "uri"
+        },
+        {
+          "kind": "owner-decision",
+          "id": "D2"
+        }
+      ],
+      "basisText": "CIP-88, 5. Data Oracle URI; v2 CDDL, `uri`; D2",
+      "outcome": "ignored",
+      "reasonCode": "ORACLE_URI_DROPPED",
+      "open": []
+    },
+    {
+      "id": "PAY-010",
+      "step": "payload",
+      "feature": "cip88.envelope",
+      "appliesTo": {},
+      "statement": "If the payload has key 6 and its value is not a map whose keys are all unsigned integers, or if any map within that value, at any depth and including the map at key 6 itself, has two keys equal under \"Value equality\", key 6 is dropped and reported under `dropped`. The content of each entry is not otherwise checked by this version of the rules.",
+      "basis": [
+        {
+          "kind": "cip",
+          "cip": 88,
+          "section": "6. CIP-Specific Information"
+        },
+        {
+          "kind": "cddl",
+          "file": "CIP-0088/CIPs/common/CIP88_Master_v2.cddl",
+          "rule": "cip-details"
+        },
+        {
+          "kind": "owner-decision",
+          "id": "D2"
+        },
+        {
+          "kind": "suite-reading",
+          "id": "R10"
+        }
+      ],
+      "basisText": "CIP-88, 6. CIP-Specific Information; v2 CDDL, `cip-details`; D2; R10",
+      "outcome": "ignored",
+      "reasonCode": "CIP_DETAILS_DROPPED",
+      "open": []
+    },
+    {
+      "id": "PAY-011",
+      "step": "payload",
+      "feature": "cip88.envelope",
+      "appliesTo": {
+        "version": [
+          1
+        ]
+      },
+      "statement": "(v1) The maps of a version-1 payload may have their keys in any order.",
+      "basis": [
+        {
+          "kind": "owner-decision",
+          "id": "D4"
+        }
+      ],
+      "basisText": "D4",
+      "outcome": "permitted",
+      "reasonCode": null,
+      "open": []
+    },
+    {
+      "id": "PAY-012",
+      "step": "payload",
+      "feature": "cip88.pool",
+      "appliesTo": {
+        "scopeType": [
+          1
+        ]
+      },
+      "statement": "(stake pool) The feature set may be non-empty.",
+      "basis": [
+        {
+          "kind": "cip",
+          "cip": 151,
+          "section": "2. Feature Set"
+        },
+        {
+          "kind": "suite-reading",
+          "id": "R9"
+        }
+      ],
+      "basisText": "CIP-151, 2. Feature Set (\"should be an empty array\"); R9",
+      "outcome": "permitted",
+      "reasonCode": null,
+      "open": []
+    },
+    {
+      "id": "SCP-001",
+      "step": "scope",
+      "feature": "cip88.envelope",
+      "appliesTo": {},
+      "statement": "The scope, payload key 1, is an array whose first element is an unsigned integer.",
+      "basis": [
+        {
+          "kind": "cip",
+          "cip": 88,
+          "section": "1. Scope"
+        },
+        {
+          "kind": "cip",
+          "cip": 151,
+          "section": "1. Scope"
+        }
+      ],
+      "basisText": "CIP-88, 1. Scope; CIP-151, 1. Scope",
+      "outcome": "invalid",
+      "reasonCode": "SCOPE_MALFORMED",
+      "open": []
+    },
+    {
+      "id": "SCP-002",
+      "step": "scope",
+      "feature": "cip88.envelope",
+      "appliesTo": {},
+      "statement": "The scope type is defined for the version: 0 in version 1, 0 or 1 in version 2.",
+      "basis": [
+        {
+          "kind": "cip",
+          "cip": 88,
+          "section": "1. Scope"
+        },
+        {
+          "kind": "cip",
+          "cip": 151,
+          "section": "1. Scope"
+        },
+        {
+          "kind": "cddl",
+          "file": "CIP-0088/CIPs/common/CIP88_Master_v1.cddl",
+          "rule": "token-scope"
+        },
+        {
+          "kind": "cddl",
+          "file": "CIP-0088/CIPs/common/CIP88_Master_v2.cddl",
+          "rule": "registration-scope"
+        },
+        {
+          "kind": "suite-reading",
+          "id": "R1"
+        }
+      ],
+      "basisText": "CIP-88, 1. Scope (Scopes table); CIP-151, 1. Scope (Scopes table); v1 CDDL, `token-scope`; v2 CDDL, `registration-scope`; R1",
+      "outcome": "unsupported",
+      "reasonCode": "SCOPE_TYPE_UNSUPPORTED",
+      "open": []
+    },
+    {
+      "id": "SCP-003",
+      "step": "scope",
+      "feature": "cip88.native-script",
+      "appliesTo": {
+        "scopeType": [
+          0
+        ]
+      },
+      "statement": "(native script) The scope has exactly three elements, and the second is a byte string of 28 bytes, the policy id.",
+      "basis": [
+        {
+          "kind": "cip",
+          "cip": 88,
+          "section": "1. Scope"
+        },
+        {
+          "kind": "cddl",
+          "file": "CIP-0088/CIPs/common/CIP88_Master_v2.cddl",
+          "rule": "token-scope"
+        }
+      ],
+      "basisText": "CIP-88, 1. Scope; v2 CDDL, `token-scope`",
+      "outcome": "invalid",
+      "reasonCode": "NATIVE_SCOPE_MALFORMED",
+      "open": []
+    },
+    {
+      "id": "SCP-004",
+      "step": "scope",
+      "feature": "cip88.native-script",
+      "appliesTo": {
+        "scopeType": [
+          0
+        ]
+      },
+      "statement": "(native script) The third element of the scope is an array. A bare byte string is not accepted.",
+      "basis": [
+        {
+          "kind": "cip",
+          "cip": 88,
+          "section": "1. Scope"
+        },
+        {
+          "kind": "cddl",
+          "file": "CIP-0088/CIPs/common/CIP88_Master_v1.cddl",
+          "rule": "token-scope"
+        },
+        {
+          "kind": "cddl",
+          "file": "CIP-0088/CIPs/common/CIP88_Master_v2.cddl",
+          "rule": "token-scope"
+        },
+        {
+          "kind": "owner-decision",
+          "id": "D1"
+        }
+      ],
+      "basisText": "CIP-88, 1. Scope (text); v1 and v2 CDDL, `token-scope`; D1",
+      "outcome": "invalid",
+      "reasonCode": "SCRIPT_CHUNKS_NOT_ARRAY",
+      "open": []
+    },
+    {
+      "id": "SCP-005",
+      "step": "scope",
+      "feature": "cip88.native-script",
+      "appliesTo": {
+        "scopeType": [
+          0
+        ]
+      },
+      "statement": "(native script) The chunk array has at least one element, and every element is a byte string of 1 to 64 bytes.",
+      "basis": [
+        {
+          "kind": "cddl",
+          "file": "CIP-0088/CIPs/common/CIP88_Master_v1.cddl",
+          "rule": "token-scope"
+        },
+        {
+          "kind": "cddl",
+          "file": "CIP-0088/CIPs/common/CIP88_Master_v2.cddl",
+          "rule": "token-scope"
+        }
+      ],
+      "basisText": "v1 and v2 CDDL, `token-scope` (`[+ bytes .size (1..64)]`)",
+      "outcome": "invalid",
+      "reasonCode": "SCRIPT_CHUNK_MALFORMED",
+      "open": []
+    },
+    {
+      "id": "SCP-006",
+      "step": "scope",
+      "feature": "cip88.native-script",
+      "appliesTo": {
+        "scopeType": [
+          0
+        ]
+      },
+      "statement": "(native script) The chunks, concatenated in order, decode as exactly one native script with no bytes after it, as \"Chunks, decoding and hash\" defines.",
+      "basis": [
+        {
+          "kind": "cip",
+          "cip": 88,
+          "section": "1. Scope"
+        },
+        {
+          "kind": "ledger-cddl",
+          "file": "conway.cddl",
+          "lines": "385-416",
+          "rule": "native_script"
+        },
+        {
+          "kind": "suite-reading",
+          "id": "R5"
+        }
+      ],
+      "basisText": "CIP-88, 1. Scope; `conway.cddl:385-416`, `native_script`; R5",
+      "outcome": "invalid",
+      "reasonCode": "SCRIPT_UNDECODABLE",
+      "open": []
+    },
+    {
+      "id": "SCP-007",
+      "step": "scope",
+      "feature": "cip88.native-script",
+      "appliesTo": {
+        "scopeType": [
+          0
+        ]
+      },
+      "statement": "(native script) blake2b-224 of the byte `0x00` followed by the concatenated chunks equals the policy id.",
+      "basis": [
+        {
+          "kind": "cip",
+          "cip": 88,
+          "section": "1. Scope"
+        },
+        {
+          "kind": "cip",
+          "cip": 29,
+          "section": "Specification / CBOR"
+        },
+        {
+          "kind": "suite-reading",
+          "id": "R5"
+        }
+      ],
+      "basisText": "CIP-88, 1. Scope (\"the script hash (Policy ID)\"); CIP-29, Specification, CBOR; R5",
+      "outcome": "invalid",
+      "reasonCode": "SCRIPT_HASH_MISMATCH",
+      "open": []
+    },
+    {
+      "id": "SCP-008",
+      "step": "scope",
+      "feature": "cip88.pool",
+      "appliesTo": {
+        "scopeType": [
+          1
+        ]
+      },
+      "statement": "(stake pool) The scope has exactly two elements, and the second is a byte string of 28 bytes, the pool id.",
+      "basis": [
+        {
+          "kind": "cip",
+          "cip": 151,
+          "section": "1. Scope"
+        },
+        {
+          "kind": "cddl",
+          "file": "CIP-0088/CIPs/common/CIP88_Master_v2.cddl",
+          "rule": "pool-scope"
+        }
+      ],
+      "basisText": "CIP-151, 1. Scope; v2 CDDL, `pool-scope`",
+      "outcome": "invalid",
+      "reasonCode": "POOL_SCOPE_MALFORMED",
+      "open": []
+    },
+    {
+      "id": "MTH-001",
+      "step": "method",
+      "feature": "cip88.envelope",
+      "appliesTo": {},
+      "statement": "The validation method, payload key 3, is an array whose first element is an unsigned integer.",
+      "basis": [
+        {
+          "kind": "cip",
+          "cip": 88,
+          "section": "3. Validation Method"
+        },
+        {
+          "kind": "cddl",
+          "file": "CIP-0088/CIPs/common/CIP88_Master_v1.cddl",
+          "rule": "validation-details"
+        },
+        {
+          "kind": "cddl",
+          "file": "CIP-0088/CIPs/common/CIP88_Master_v2.cddl",
+          "rule": "validation-details"
+        }
+      ],
+      "basisText": "CIP-88, 3. Validation Method; v1 and v2 CDDL, `validation-details`",
+      "outcome": "invalid",
+      "reasonCode": "METHOD_MALFORMED",
+      "open": []
+    },
+    {
+      "id": "MTH-002",
+      "step": "method",
+      "feature": "cip88.envelope",
+      "appliesTo": {},
+      "statement": "The method is one this suite defines for the version: 0 in version 1, 0 or 2 in version 2. Method 1 and every other value are not.",
+      "basis": [
+        {
+          "kind": "cip",
+          "cip": 88,
+          "section": "3. Validation Method"
+        },
+        {
+          "kind": "cip",
+          "cip": 151,
+          "section": "3. Validation Method"
+        },
+        {
+          "kind": "suite-reading",
+          "id": "R1"
+        }
+      ],
+      "basisText": "CIP-88, 3. Validation Method; CIP-151, 3. Validation Method; R1",
+      "outcome": "unsupported",
+      "reasonCode": "METHOD_UNSUPPORTED",
+      "open": []
+    },
+    {
+      "id": "MTH-003",
+      "step": "method",
+      "feature": "cip88.envelope",
+      "appliesTo": {},
+      "statement": "The method array has exactly one element: methods 0 and 2 take no context.",
+      "basis": [
+        {
+          "kind": "cip",
+          "cip": 88,
+          "section": "3. Validation Method"
+        },
+        {
+          "kind": "cip",
+          "cip": 151,
+          "section": "3. Validation Method"
+        },
+        {
+          "kind": "suite-reading",
+          "id": "R3"
+        }
+      ],
+      "basisText": "CIP-88, 3. Validation Method (format `[0]`); CIP-151, 3. Validation Method (format `[2]`); R3",
+      "outcome": "invalid",
+      "reasonCode": "METHOD_CONTEXT_UNEXPECTED",
+      "open": []
+    },
+    {
+      "id": "WIT-001",
+      "step": "witness",
+      "feature": "cip88.envelope",
+      "appliesTo": {},
+      "statement": "The registration has key 2.",
+      "basis": [
+        {
+          "kind": "cip",
+          "cip": 88,
+          "section": "Registration Metadata Format"
+        },
+        {
+          "kind": "cip",
+          "cip": 151,
+          "section": "Registration Metadata Format"
+        },
+        {
+          "kind": "suite-reading",
+          "id": "R8"
+        }
+      ],
+      "basisText": "CIP-88 and CIP-151, Registration Metadata Format (index 2 required); R8",
+      "outcome": "invalid",
+      "reasonCode": "WITNESSES_MISSING",
+      "open": []
+    },
+    {
+      "id": "WIT-002",
+      "step": "witness",
+      "feature": "cip88.envelope",
+      "appliesTo": {},
+      "statement": "The value of key 2 is an array with at least one element.",
+      "basis": [
+        {
+          "kind": "cddl",
+          "file": "CIP-0088/CIPs/common/CIP88_Master_v1.cddl",
+          "rule": "witnesses"
+        },
+        {
+          "kind": "cddl",
+          "file": "CIP-0088/CIPs/common/CIP88_Master_v2.cddl",
+          "rule": "witnesses"
+        },
+        {
+          "kind": "suite-reading",
+          "id": "R8"
+        }
+      ],
+      "basisText": "v1 and v2 CDDL, `witnesses` (`[+ witness]`); R8",
+      "outcome": "invalid",
+      "reasonCode": "WITNESSES_MALFORMED",
+      "open": []
+    },
+    {
+      "id": "WIT-003",
+      "step": "witness",
+      "feature": "cip88.envelope",
+      "appliesTo": {},
+      "statement": "Every witness has the form its method takes: an array under method 0, a map under method 2.",
+      "basis": [
+        {
+          "kind": "cip",
+          "cip": 151,
+          "section": "Registration Witness Array / Change #2"
+        },
+        {
+          "kind": "cddl",
+          "file": "CIP-0088/CIPs/common/CIP88_Master_v2.cddl",
+          "rule": "witness"
+        },
+        {
+          "kind": "suite-reading",
+          "id": "R3"
+        }
+      ],
+      "basisText": "CIP-151, Registration Witness Array, Change #2; v2 CDDL, `witness`; R3",
+      "outcome": "invalid",
+      "reasonCode": "WITNESS_FORM_MISMATCH",
+      "open": []
+    },
+    {
+      "id": "WIT-004",
+      "step": "witness",
+      "feature": "cip88.witness-ed25519",
+      "appliesTo": {
+        "method": [
+          0
+        ]
+      },
+      "statement": "(method 0) Every witness is an array of exactly two byte strings, the first 32 bytes long (the public key) and the second 64 bytes long (the signature).",
+      "basis": [
+        {
+          "kind": "cip",
+          "cip": 88,
+          "section": "Registration Witness Array"
+        },
+        {
+          "kind": "cip",
+          "cip": 151,
+          "section": "Registration Witness Array / Version 1 Witness"
+        },
+        {
+          "kind": "cddl",
+          "file": "CIP-0088/CIPs/common/CIP88_Master_v1.cddl",
+          "rule": "witness"
+        },
+        {
+          "kind": "cddl",
+          "file": "CIP-0088/CIPs/common/CIP88_Master_v2.cddl",
+          "rule": "v1_witness"
+        },
+        {
+          "kind": "owner-decision",
+          "id": "D2"
+        }
+      ],
+      "basisText": "CIP-88, Registration Witness Array; CIP-151, Version 1 Witness; v1 CDDL, `witness`; v2 CDDL, `v1_witness`; D2",
+      "outcome": "invalid",
+      "reasonCode": "V1_WITNESS_MALFORMED",
+      "open": []
+    },
+    {
+      "id": "WIT-005",
+      "step": "witness",
+      "feature": "cip88.witness-cose",
+      "appliesTo": {
+        "method": [
+          2
+        ]
+      },
+      "statement": "(method 2) In every witness, key 0, when present, is an unsigned integer.",
+      "basis": [
+        {
+          "kind": "cddl",
+          "file": "CIP-0088/CIPs/common/CIP88_Master_v2.cddl",
+          "rule": "COSE_Witness"
+        },
+        {
+          "kind": "cddl",
+          "file": "CIP-0088/CIPs/common/CIP88_Master_v2.cddl",
+          "rule": "v2_witness"
+        }
+      ],
+      "basisText": "v2 CDDL, `COSE_Witness` and `v2_witness`",
+      "outcome": "invalid",
+      "reasonCode": "WITNESS_TYPE_MALFORMED",
+      "open": []
+    },
+    {
+      "id": "WIT-006",
+      "step": "witness",
+      "feature": "cip88.witness-cose",
+      "appliesTo": {
+        "method": [
+          2
+        ]
+      },
+      "statement": "(method 2) Every witness's type is 0. A witness's type is the value of its key 0, or 0 when it has no key 0.",
+      "basis": [
+        {
+          "kind": "cip",
+          "cip": 151,
+          "section": "Registration Witness Array / Version 2 Witness"
+        },
+        {
+          "kind": "cddl",
+          "file": "CIP-0088/CIPs/common/CIP88_Master_v2.cddl",
+          "rule": "COSE_Witness"
+        },
+        {
+          "kind": "suite-reading",
+          "id": "R1"
+        }
+      ],
+      "basisText": "CIP-151, Version 2 Witness (0: Witness Type Identifier); v2 CDDL, `COSE_Witness`; R1",
+      "outcome": "unsupported",
+      "reasonCode": "WITNESS_TYPE_UNSUPPORTED",
+      "open": []
+    },
+    {
+      "id": "WIT-007",
+      "step": "witness",
+      "feature": "cip88.witness-cose",
+      "appliesTo": {
+        "method": [
+          2
+        ]
+      },
+      "statement": "(method 2) Every witness has key 1 holding a map and key 2 holding an array, and its keys are distinct integers drawn from 0, 1 and 2.",
+      "basis": [
+        {
+          "kind": "cip",
+          "cip": 151,
+          "section": "Registration Witness Array / Version 2 Witness"
+        },
+        {
+          "kind": "cddl",
+          "file": "CIP-0088/CIPs/common/CIP88_Master_v2.cddl",
+          "rule": "COSE_Witness"
+        },
+        {
+          "kind": "owner-decision",
+          "id": "D2"
+        },
+        {
+          "kind": "owner-decision",
+          "id": "D9"
+        }
+      ],
+      "basisText": "CIP-151, Version 2 Witness; v2 CDDL, `COSE_Witness`; D2; D9",
+      "outcome": "invalid",
+      "reasonCode": "COSE_WITNESS_MALFORMED",
+      "open": []
+    },
+    {
+      "id": "WIT-008",
+      "step": "witness",
+      "feature": "cip88.witness-cose",
+      "appliesTo": {
+        "method": [
+          2
+        ]
+      },
+      "statement": "(method 2) In every witness, the map at key 1 has exactly four entries, whose keys are the four distinct integers 1, 3, -1 and -2: key 1 (key type) with value 1, key 3 (algorithm) with value -8, key -1 (curve) with value 6, and key -2 with a byte string of 32 bytes, the public key.",
+      "basis": [
+        {
+          "kind": "cip",
+          "cip": 151,
+          "section": "Registration Witness Array / Version 2 Witness"
+        },
+        {
+          "kind": "cddl",
+          "file": "CIP-0088/CIPs/common/CIP88_Master_v2.cddl",
+          "rule": "COSE_Headers"
+        },
+        {
+          "kind": "rfc",
+          "rfc": 8152,
+          "section": "8.2"
+        },
+        {
+          "kind": "rfc",
+          "rfc": 8152,
+          "section": "13"
+        },
+        {
+          "kind": "rfc",
+          "rfc": 8152,
+          "section": "13.2"
+        },
+        {
+          "kind": "suite-reading",
+          "id": "R4"
+        }
+      ],
+      "basisText": "CIP-151, Version 2 Witness (`COSE_Key`); v2 CDDL, `COSE_Headers`; RFC 8152, sections 8.2, 13 and 13.2; R4",
+      "outcome": "invalid",
+      "reasonCode": "COSE_KEY_MALFORMED",
+      "open": []
+    },
+    {
+      "id": "WIT-009",
+      "step": "witness",
+      "feature": "cip88.witness-cose",
+      "appliesTo": {
+        "method": [
+          2
+        ]
+      },
+      "statement": "(method 2) In every witness, the array at key 2 has exactly four elements: a byte string of 41 bytes (the protected header), an unsigned integer (the hashed flag), a byte string of 32 bytes (the COSE payload) and a byte string of 64 bytes (the signature).",
+      "basis": [
+        {
+          "kind": "cip",
+          "cip": 151,
+          "section": "Registration Witness Array / Version 2 Witness"
+        },
+        {
+          "kind": "cddl",
+          "file": "CIP-0088/CIPs/common/CIP88_Master_v2.cddl",
+          "rule": "COSE_Payload"
+        }
+      ],
+      "basisText": "CIP-151, Version 2 Witness (`COSE_Sign1_Payload`); v2 CDDL, `COSE_Payload`",
+      "outcome": "invalid",
+      "reasonCode": "COSE_SIGN1_MALFORMED",
+      "open": []
+    },
+    {
+      "id": "WIT-010",
+      "step": "witness",
+      "feature": "cip88.witness-cose",
+      "appliesTo": {
+        "method": [
+          2
+        ]
+      },
+      "statement": "(method 2) The content of every protected header decodes, under \"Decoding\", to a map with exactly two entries: the integer key 1 with value -8, and the text key `\"address\"` with a byte string of 28 bytes.",
+      "basis": [
+        {
+          "kind": "cip",
+          "cip": 8,
+          "section": "Signing and Verification process"
+        },
+        {
+          "kind": "rfc",
+          "rfc": 8152,
+          "section": "3.1"
+        },
+        {
+          "kind": "suite-reading",
+          "id": "R4"
+        }
+      ],
+      "basisText": "CIP-8, Signing and Verification process (the `address` header); RFC 8152, section 3.1 (`alg`); R4",
+      "outcome": "invalid",
+      "reasonCode": "COSE_PROTECTED_MALFORMED",
+      "open": []
+    },
+    {
+      "id": "WIT-011",
+      "step": "witness",
+      "feature": "cip88.witness-cose",
+      "appliesTo": {
+        "method": [
+          2
+        ]
+      },
+      "statement": "(method 2) Every hashed flag is 0.",
+      "basis": [
+        {
+          "kind": "cip",
+          "cip": 151,
+          "section": "Registration Witness Array / Version 2 Witness"
+        },
+        {
+          "kind": "cip",
+          "cip": 8,
+          "section": "Payload encoding"
+        },
+        {
+          "kind": "suite-reading",
+          "id": "R4"
+        }
+      ],
+      "basisText": "CIP-151, Version 2 Witness (note on `hashed`); CIP-8, Payload encoding; R4",
+      "outcome": "invalid",
+      "reasonCode": "COSE_HASHED_NOT_ZERO",
+      "open": []
+    },
+    {
+      "id": "WIT-012",
+      "step": "witness",
+      "feature": "cip88.witness-cose",
+      "appliesTo": {
+        "method": [
+          2
+        ]
+      },
+      "statement": "(method 2) In every witness, the protected header's address equals blake2b-224 of the public key.",
+      "basis": [
+        {
+          "kind": "suite-reading",
+          "id": "R4"
+        },
+        {
+          "kind": "cip",
+          "cip": 8,
+          "section": "Signing and Verification process"
+        },
+        {
+          "kind": "cip",
+          "cip": 151,
+          "section": "Registration Witness Array / Version 2 Witness"
+        }
+      ],
+      "basisText": "R4, a suite reading: CIP-8, Signing and Verification process, puts a full address in the `address` header, while the 41-byte protected header of CIP-151, Version 2 Witness, holds 28 bytes, read as a key hash",
+      "outcome": "invalid",
+      "reasonCode": "COSE_ADDRESS_MISMATCH",
+      "open": []
+    },
+    {
+      "id": "WIT-013",
+      "step": "witness",
+      "feature": "cip88.envelope",
+      "appliesTo": {},
+      "statement": "A registration may carry witnesses from keys the scope does not name, and the same key in more than one witness.",
+      "basis": [
+        {
+          "kind": "owner-decision",
+          "id": "D6"
+        }
+      ],
+      "basisText": "D6",
+      "outcome": "permitted",
+      "reasonCode": null,
+      "open": []
+    },
+    {
+      "id": "SIG-001",
+      "step": "signature",
+      "feature": "cip88.witness-cose",
+      "appliesTo": {
+        "method": [
+          2
+        ]
+      },
+      "statement": "(method 2) Every witness's COSE payload equals blake2b-256 of the payload bytes.",
+      "basis": [
+        {
+          "kind": "cip",
+          "cip": 151,
+          "section": "Registration Witness Array / Change #1, item 2"
+        },
+        {
+          "kind": "cip",
+          "cip": 151,
+          "section": "Registration Witness Array / (Stake Pools)"
+        },
+        {
+          "kind": "suite-reading",
+          "id": "R2"
+        },
+        {
+          "kind": "suite-reading",
+          "id": "R4"
+        }
+      ],
+      "basisText": "CIP-151, Registration Witness Array, Change #1, item 2, and (Stake Pools); R2; R4",
+      "outcome": "invalid",
+      "reasonCode": "COSE_PAYLOAD_MISMATCH",
+      "open": []
+    },
+    {
+      "id": "SIG-002",
+      "step": "signature",
+      "feature": "cip88.signature",
+      "appliesTo": {},
+      "statement": "Every witness's signature verifies under its public key over its signed message, as \"The signed message\" defines it from the payload bytes as received.",
+      "basis": [
+        {
+          "kind": "cip",
+          "cip": 88,
+          "section": "Registration Witness Array"
+        },
+        {
+          "kind": "cip",
+          "cip": 151,
+          "section": "Registration Witness Array / Change #1"
+        },
+        {
+          "kind": "cip",
+          "cip": 8,
+          "section": "Signing and Verification target format"
+        },
+        {
+          "kind": "rfc",
+          "rfc": 8032,
+          "section": "5.1.7"
+        },
+        {
+          "kind": "suite-reading",
+          "id": "R2"
+        },
+        {
+          "kind": "suite-reading",
+          "id": "R11"
+        },
+        {
+          "kind": "owner-decision",
+          "id": "D6"
+        }
+      ],
+      "basisText": "CIP-88, Registration Witness Array; CIP-151, Registration Witness Array, Change #1; CIP-8, Signing and Verification target format; RFC 8032, section 5.1.7; R2; R11; D6",
+      "outcome": "invalid",
+      "reasonCode": "SIGNATURE_INVALID",
+      "open": []
+    },
+    {
+      "id": "AUT-001",
+      "step": "authority",
+      "feature": "cip88.pool",
+      "appliesTo": {
+        "scopeType": [
+          1
+        ]
+      },
+      "statement": "(stake pool) At least one witness's public key has a blake2b-224 hash equal to the pool id.",
+      "basis": [
+        {
+          "kind": "cip",
+          "cip": 151,
+          "section": "1. Scope"
+        },
+        {
+          "kind": "cip",
+          "cip": 151,
+          "section": "Registration Witness Array / (Stake Pools)"
+        },
+        {
+          "kind": "suite-reading",
+          "id": "R5"
+        }
+      ],
+      "basisText": "CIP-151, 1. Scope (the pool id is the blake2b-224 hash of the cold key); CIP-151, Registration Witness Array, (Stake Pools); R5",
+      "outcome": "invalid",
+      "reasonCode": "POOL_COLD_KEY_MISSING",
+      "open": []
+    },
+    {
+      "id": "AUT-002",
+      "step": "authority",
+      "feature": "cip88.native-script",
+      "appliesTo": {
+        "scopeType": [
+          0
+        ]
+      },
+      "statement": "(native script) The script is not satisfied by the empty key set, as \"Evaluation\" defines satisfaction.",
+      "basis": [
+        {
+          "kind": "owner-decision",
+          "id": "D7"
+        },
+        {
+          "kind": "owner-decision",
+          "id": "D8"
+        }
+      ],
+      "basisText": "D7; D8",
+      "outcome": "invalid",
+      "reasonCode": "SCRIPT_NEEDS_NO_SIGNATURE",
+      "open": []
+    },
+    {
+      "id": "AUT-003",
+      "step": "authority",
+      "feature": "cip88.native-script",
+      "appliesTo": {
+        "scopeType": [
+          0
+        ]
+      },
+      "statement": "(native script) The script is satisfied by the registration's key set, as \"Evaluation\" defines satisfaction.",
+      "basis": [
+        {
+          "kind": "cip",
+          "cip": 88,
+          "section": "Registration Witness Array / (Native Scripts)"
+        },
+        {
+          "kind": "owner-decision",
+          "id": "D8"
+        },
+        {
+          "kind": "suite-reading",
+          "id": "R5"
+        }
+      ],
+      "basisText": "CIP-88, Registration Witness Array, (Native Scripts); D8; R5",
+      "outcome": "invalid",
+      "reasonCode": "SCRIPT_NOT_SATISFIED",
+      "open": []
+    },
+    {
+      "id": "NON-001",
+      "step": "nonce",
+      "feature": "cip88.nonce",
+      "appliesTo": {},
+      "statement": "The nonce is greater than the nonce of every earlier valid registration of the same scope.",
+      "basis": [
+        {
+          "kind": "cip",
+          "cip": 88,
+          "section": "4. Nonce"
+        },
+        {
+          "kind": "cip",
+          "cip": 151,
+          "section": "4. Nonce"
+        },
+        {
+          "kind": "suite-reading",
+          "id": "R6"
+        }
+      ],
+      "basisText": "CIP-88, 4. Nonce; CIP-151, 4. Nonce; R6",
+      "outcome": "invalid",
+      "reasonCode": "NONCE_NOT_INCREASING",
+      "open": []
+    },
+    {
+      "id": "STA-001",
+      "step": "state",
+      "feature": "cip88.nonce",
+      "appliesTo": {},
+      "statement": "A scope is identified by its scope type and its 28-byte id together.",
+      "basis": [
+        {
+          "kind": "suite-reading",
+          "id": "R6"
+        }
+      ],
+      "basisText": "R6",
+      "outcome": "derive",
+      "reasonCode": null,
+      "open": []
+    },
+    {
+      "id": "STA-002",
+      "step": "state",
+      "feature": "cip88.nonce",
+      "appliesTo": {},
+      "statement": "Registrations are ordered by the height of their block, then by the position of their transaction in the block.",
+      "basis": [
+        {
+          "kind": "suite-reading",
+          "id": "R6"
+        }
+      ],
+      "basisText": "R6",
+      "outcome": "derive",
+      "reasonCode": null,
+      "open": []
+    },
+    {
+      "id": "STA-003",
+      "step": "state",
+      "feature": "cip88.nonce",
+      "appliesTo": {},
+      "statement": "Only a valid registration changes the state of its scope.",
+      "basis": [
+        {
+          "kind": "suite-reading",
+          "id": "R1"
+        }
+      ],
+      "basisText": "R1",
+      "outcome": "derive",
+      "reasonCode": null,
+      "open": []
+    },
+    {
+      "id": "STA-004",
+      "step": "state",
+      "feature": "cip88.nonce",
+      "appliesTo": {},
+      "statement": "A scope's active registration is its latest valid registration, and the scope's highest nonce is that registration's nonce.",
+      "basis": [
+        {
+          "kind": "cip",
+          "cip": 88,
+          "section": "Registration Payload Object / Fields"
+        },
+        {
+          "kind": "suite-reading",
+          "id": "R6"
+        }
+      ],
+      "basisText": "CIP-88, Registration Payload Object, Fields (Nonce: \"Only the highest observed nonce value should be honored\"); R6",
+      "outcome": "derive",
+      "reasonCode": null,
+      "open": []
+    },
+    {
+      "id": "STA-005",
+      "step": "state",
+      "feature": "cip88.calidus",
+      "appliesTo": {
+        "version": [
+          2
+        ]
+      },
+      "statement": "A valid version-2 registration whose key 7 is not 32 zero bytes makes that key the scope's active Calidus key.",
+      "basis": [
+        {
+          "kind": "cip",
+          "cip": 151,
+          "section": "7. Calidus Key"
+        }
+      ],
+      "basisText": "CIP-151, 7. Calidus Key",
+      "outcome": "derive",
+      "reasonCode": null,
+      "open": []
+    },
+    {
+      "id": "STA-006",
+      "step": "state",
+      "feature": "cip88.calidus",
+      "appliesTo": {},
+      "statement": "A valid registration without key 7, and every valid version-1 registration, leaves the scope's Calidus state unchanged.",
+      "basis": [
+        {
+          "kind": "owner-decision",
+          "id": "D5"
+        },
+        {
+          "kind": "suite-reading",
+          "id": "R7"
+        }
+      ],
+      "basisText": "D5; R7",
+      "outcome": "derive",
+      "reasonCode": null,
+      "open": []
+    },
+    {
+      "id": "STA-007",
+      "step": "state",
+      "feature": "cip88.calidus",
+      "appliesTo": {
+        "version": [
+          2
+        ]
+      },
+      "statement": "A valid version-2 registration whose key 7 is 32 zero bytes revokes: the scope then has no active Calidus key, and its Calidus status is revoked until a later valid registration sets a key.",
+      "basis": [
+        {
+          "kind": "cip",
+          "cip": 151,
+          "section": "7. Calidus Key"
+        },
+        {
+          "kind": "owner-decision",
+          "id": "D5"
+        }
+      ],
+      "basisText": "CIP-151, 7. Calidus Key (the IMPORTANT NOTE); D5",
+      "outcome": "derive",
+      "reasonCode": null,
+      "open": []
+    },
+    {
+      "id": "STA-008",
+      "step": "state",
+      "feature": "cip88.calidus",
+      "appliesTo": {
+        "scopeType": [
+          1
+        ]
+      },
+      "statement": "The Calidus id of a key is defined, as \"The Calidus id\" gives it, for a stake-pool scope and a key that is not 32 zero bytes. A native-script scope's key, and the zero key, have no id.",
+      "basis": [
+        {
+          "kind": "cip",
+          "cip": 151,
+          "section": "7. Calidus Key / Bech32 Encoding"
+        },
+        {
+          "kind": "suite-reading",
+          "id": "R7"
+        }
+      ],
+      "basisText": "CIP-151, 7. Calidus Key, Bech32 Encoding; R7",
+      "outcome": "derive",
+      "reasonCode": null,
+      "open": []
+    }
+  ]
+}

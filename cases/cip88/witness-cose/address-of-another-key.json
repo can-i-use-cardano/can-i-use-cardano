@@ -1,0 +1,63 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/witness-cose/address-of-another-key",
+  "feature": "cip88.witness-cose",
+  "kind": "validate",
+  "question": "Does the validator refuse a COSE witness whose protected header names the key hash of another key?",
+  "questions": [
+    "verdict"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "calidus-0",
+        "publicKeyHex": "1924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf605",
+        "keyHashHex": "a07abba81ce8bf543d30e230d975e2c64cc54e2ad91e11068edb53c3"
+      },
+      {
+        "label": "pool-cold-0",
+        "publicKeyHex": "3281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a0",
+        "keyHashHex": "27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96"
+      },
+      {
+        "label": "pool-cold-1",
+        "publicKeyHex": "9dd7e84505a83d9e642eeef283eb0d8e36564c3aed6688d8b18ce322194b186e",
+        "keyHashHex": "83b61ed5426892216f86faa070085ed63e21225dcd928109978c3712"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000201a5018201581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e960280038102041a05f5e1000758201924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf6050281a201a40101032720062158203281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a002845829a201276761646472657373581c83b61ed5426892216f86faa070085ed63e21225dcd928109978c371200582002c28d522a1c6db6e1d6893edd3e46aaae497238d9435443f95b9639b81d07d35840338a8c75545d45727c411687c2d6bbc377513a9afd6f0a9ed68fac10deea57d3ef528ac7a13c26132507123dc05ca330862a4d463d5f7dbe9a77f03d6d0c3403"
+      }
+    ]
+  },
+  "expect": {
+    "outcome": "invalid",
+    "reasonCode": "COSE_ADDRESS_MISMATCH",
+    "rules": [
+      "WIT-012"
+    ],
+    "record": null
+  },
+  "derivation": {
+    "base": "cip88/base/v2-pool-cose",
+    "mutation": "Set the address in the protected header of witness 0 to the key hash of pool-cold-1.",
+    "target": "WIT-012",
+    "resigned": true,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

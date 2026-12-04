@@ -1,0 +1,53 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/envelope/v2-duplicate-key-in-cip-details",
+  "feature": "cip88.envelope",
+  "kind": "validate",
+  "question": "Does the validator refuse a version-2 payload with a duplicate integer key inside the CIP details, which breaks the key order?",
+  "questions": [
+    "verdict"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "policy-0",
+        "publicKeyHex": "e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f41",
+        "keyHashHex": "44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df398"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000201a5018300581cb631d15150f976a53e20a3b74a9bfe0e9c5e8befc08441279ed5aa908158208200581c44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df39802811819038102041a05f5e10006a11819a2000101a20061610061620281a201a4010103272006215820e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f4102845829a201276761646472657373581c44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df398005820893e5012e9a0561c056676dd700b68fad02f5a23045e520c9da199510e615ff958404b5b239c9fd5ed6e133c6c61386c119036904e71dbcd52eb0cb862fa2208d2b6153ef67c2b18e1d355add1f4860939b302f891e0fb9e9a4c4eb38ac1e2a21408"
+      }
+    ]
+  },
+  "expect": {
+    "outcome": "invalid",
+    "reasonCode": "PAYLOAD_KEY_ORDER",
+    "rules": [
+      "PAY-004"
+    ],
+    "record": null
+  },
+  "derivation": {
+    "base": "cip88/base/v2-native-cose",
+    "mutation": "Add CIP details whose detail map has key 0 twice.",
+    "target": "PAY-004",
+    "resigned": true,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

@@ -1,0 +1,58 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/signature/cose-protected-reencoded",
+  "feature": "cip88.signature",
+  "kind": "validate",
+  "question": "Does the validator build the Sig_structure from the protected header as received, refusing a signature over a re-encoded header?",
+  "questions": [
+    "verdict"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "calidus-0",
+        "publicKeyHex": "1924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf605",
+        "keyHashHex": "a07abba81ce8bf543d30e230d975e2c64cc54e2ad91e11068edb53c3"
+      },
+      {
+        "label": "pool-cold-0",
+        "publicKeyHex": "3281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a0",
+        "keyHashHex": "27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000201a5018201581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e960280038102041a05f5e1000758201924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf6050281a201a40101032720062158203281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a002845829a201276761646472657373581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e9600582002c28d522a1c6db6e1d6893edd3e46aaae497238d9435443f95b9639b81d07d3584072260bb46c3e735fe33f32faaac3092245e8163de7209f931b68124ec172b9df08f8f6b5ca2f13604933dbe3bc057e8e5804694570863e53baa7827c89644e08"
+      }
+    ]
+  },
+  "expect": {
+    "outcome": "invalid",
+    "reasonCode": "SIGNATURE_INVALID",
+    "rules": [
+      "SIG-002"
+    ],
+    "record": null
+  },
+  "derivation": {
+    "base": "cip88/base/v2-pool-cose",
+    "mutation": "Sign witness 0 over a Sig_structure whose protected header has its two entries in the other order.",
+    "target": "SIG-002",
+    "resigned": false,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

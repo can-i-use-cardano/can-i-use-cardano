@@ -1,0 +1,72 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/base/v2-native-cose-hex-text",
+  "feature": "cip88.native-script",
+  "kind": "validate",
+  "question": "Does the validator keep the hex-looking text \"BEEF\" in an oracle URI and in the CIP details as text, so the COSE payload and signature verify?",
+  "questions": [
+    "verdict"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "policy-0",
+        "publicKeyHex": "e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f41",
+        "keyHashHex": "44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df398"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000201a6018300581cb631d15150f976a53e20a3b74a9bfe0e9c5e8befc08441279ed5aa908158208200581c44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df39802811819038102041a05f5e10005826868747470733a2f2f644245454606a11819a2000101a10064424545460281a201a4010103272006215820e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f4102845829a201276761646472657373581c44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df39800582059f029654c813440a1cefe864453e102e8425385f8953409ed50c70648bb25915840e16480ca9a5ddb9672b66f96ec459f048893253e25a95d8f9fc50d4f8b8f6ed711c03b96a000845c8e5bd09e03ea2164e97792346ad0c8a0902f7a3430efcb05"
+      }
+    ]
+  },
+  "expect": {
+    "outcome": "valid",
+    "reasonCode": null,
+    "rules": [],
+    "record": {
+      "version": 2,
+      "scope": {
+        "type": 0,
+        "id": "b631d15150f976a53e20a3b74a9bfe0e9c5e8befc08441279ed5aa90"
+      },
+      "method": 2,
+      "featureSet": [
+        25
+      ],
+      "nonce": 100000000,
+      "oracleUri": [
+        "https://",
+        "BEEF"
+      ],
+      "cipDetails": [
+        25
+      ],
+      "calidus": null,
+      "ignored": [],
+      "dropped": []
+    }
+  },
+  "derivation": {
+    "base": null,
+    "mutation": null,
+    "target": null,
+    "resigned": true,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

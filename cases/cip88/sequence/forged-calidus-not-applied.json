@@ -1,0 +1,119 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/sequence/forged-calidus-not-applied",
+  "feature": "cip88.nonce",
+  "kind": "sequence",
+  "question": "Does the validator keep a pool's Calidus key when a later registration naming a new key is not signed by the cold key?",
+  "questions": [
+    "verdict",
+    "state"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "calidus-0",
+        "publicKeyHex": "1924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf605",
+        "keyHashHex": "a07abba81ce8bf543d30e230d975e2c64cc54e2ad91e11068edb53c3"
+      },
+      {
+        "label": "calidus-1",
+        "publicKeyHex": "f585ae6b4d497fc550370014a055baad8839884780b18816606d1d6655d431ec",
+        "keyHashHex": "820f90929d41cc5b75a93f5b1c52cbc979856b1a08a653827fb04009"
+      },
+      {
+        "label": "outsider-0",
+        "publicKeyHex": "3d2d70d095955e1163d12fd279c9c2e8ec54d946dfc86928a01ef4d78ac60dce",
+        "keyHashHex": "fb1eb1e49436b0a3c1e59411341935a802934e0950df0aabf69b5701"
+      },
+      {
+        "label": "pool-cold-0",
+        "publicKeyHex": "3281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a0",
+        "keyHashHex": "27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000201a5018201581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e960280038102041a05f5e1000758201924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf6050281a201a40101032720062158203281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a002845829a201276761646472657373581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e9600582002c28d522a1c6db6e1d6893edd3e46aaae497238d9435443f95b9639b81d07d358409b4f081a4a7b2d533345d8f69298de9bd0f5e154c1dcf87583fcd7ca95cdec0f0e22dad55d2a3ef3c3ee58941e11e603a782d8745ddecc842f6ed1cab3ef3804"
+      },
+      {
+        "blockHeight": 1001,
+        "blockIndex": 0,
+        "slot": 100000020,
+        "txHash": null,
+        "metadatumHex": "a3000201a5018201581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e960280038102041a05f5e114075820f585ae6b4d497fc550370014a055baad8839884780b18816606d1d6655d431ec0281a201a40101032720062158203d2d70d095955e1163d12fd279c9c2e8ec54d946dfc86928a01ef4d78ac60dce02845829a201276761646472657373581cfb1eb1e49436b0a3c1e59411341935a802934e0950df0aabf69b5701005820dec2ea1d25e1f11935bf5f308ddb45feaf78226cd24915ef0f490777f67a7e2f584080983327f7eeed764d1329273c9719ef4375c48354497ae4ee03eb8ab266e944f33de5e67bba9fc5de861a8b6727edb35002b347fe1207ef78b5e01aa4c8bc01"
+      }
+    ]
+  },
+  "expect": {
+    "steps": [
+      {
+        "outcome": "valid",
+        "reasonCode": null,
+        "rules": [],
+        "record": {
+          "version": 2,
+          "scope": {
+            "type": 1,
+            "id": "27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96"
+          },
+          "method": 2,
+          "featureSet": [],
+          "nonce": 100000000,
+          "oracleUri": null,
+          "cipDetails": null,
+          "calidus": {
+            "key": "1924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf605",
+            "id": "calidus15xs84wagrn5t74paxr3rpkt4utrye32w9tv3uygx3md48sc6ae7gc",
+            "revokes": false
+          },
+          "ignored": [],
+          "dropped": []
+        }
+      },
+      {
+        "outcome": "invalid",
+        "reasonCode": "POOL_COLD_KEY_MISSING",
+        "rules": [
+          "AUT-001"
+        ],
+        "record": null
+      }
+    ],
+    "finalState": [
+      {
+        "scope": {
+          "type": 1,
+          "id": "27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96"
+        },
+        "highestNonce": 100000000,
+        "activeStep": 0,
+        "calidus": {
+          "status": "active",
+          "key": "1924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf605",
+          "id": "calidus15xs84wagrn5t74paxr3rpkt4utrye32w9tv3uygx3md48sc6ae7gc"
+        }
+      }
+    ]
+  },
+  "derivation": {
+    "base": null,
+    "mutation": null,
+    "target": "STA-003",
+    "resigned": true,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

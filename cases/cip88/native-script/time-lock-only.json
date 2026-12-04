@@ -1,0 +1,53 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/native-script/time-lock-only",
+  "feature": "cip88.native-script",
+  "kind": "validate",
+  "question": "Does the validator refuse a script that is only a time lock?",
+  "questions": [
+    "verdict"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "policy-0",
+        "publicKeyHex": "e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f41",
+        "keyHashHex": "44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df398"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000101a4018300581c592fb0f9d8ed15c06858118d134d5c4b7c77320507810fee9ac2ddf9814582041903e802811819038100041a05f5e1000281825820e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f4158404eb8fb40c6eaa47832e8dff96ce1a059a13e16b70426f16f8dde451016197fc86e647bb4c4bdb843b76d2352a3e6aba8573e182ebdd18c8da78745f55d08db02"
+      }
+    ]
+  },
+  "expect": {
+    "outcome": "invalid",
+    "reasonCode": "SCRIPT_NEEDS_NO_SIGNATURE",
+    "rules": [
+      "AUT-002"
+    ],
+    "record": null
+  },
+  "derivation": {
+    "base": "cip88/base/v1-native-sig",
+    "mutation": "Replace the script with after 1000.",
+    "target": "AUT-002",
+    "resigned": true,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

@@ -1,0 +1,53 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/native-script/script-key-hash-27-bytes",
+  "feature": "cip88.native-script",
+  "kind": "validate",
+  "question": "Does the validator refuse a signature script whose key hash is 27 bytes?",
+  "questions": [
+    "verdict"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "policy-0",
+        "publicKeyHex": "e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f41",
+        "keyHashHex": "44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df398"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000101a4018300581c47454a61ac910f6363bcb97a09dd95ca62de4f69cc0fda033ec4e6c681581f8200581b44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df302811819038100041a05f5e1000281825820e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f415840c629b8f623d87a7c1cea571568373e5003fc0eed94bc3497505a1d1161184b64a1d66fa4ecdb16e7bc046041d49e7c64b01d261f58871cfd0f74d22e6ce5010c"
+      }
+    ]
+  },
+  "expect": {
+    "outcome": "invalid",
+    "reasonCode": "SCRIPT_UNDECODABLE",
+    "rules": [
+      "SCP-006"
+    ],
+    "record": null
+  },
+  "derivation": {
+    "base": "cip88/base/v1-native-sig",
+    "mutation": "Replace the script with [0, the first 27 bytes of the key hash] and set the policy id to its hash.",
+    "target": "SCP-006",
+    "resigned": true,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

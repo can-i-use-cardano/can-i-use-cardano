@@ -1,0 +1,55 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/envelope/duplicate-key-different-widths",
+  "feature": "cip88.envelope",
+  "kind": "validate",
+  "question": "Does the validator treat key 2 and key 2 written with a one-byte argument as the same key?",
+  "questions": [
+    "verdict"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "policy-0",
+        "publicKeyHex": "e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f41",
+        "keyHashHex": "44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df398"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000101a5018300581cb631d15150f976a53e20a3b74a9bfe0e9c5e8befc08441279ed5aa908158208200581c44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df39802811819038100041a05f5e10018028118190281825820e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f415840345e03f767ffa61ba5b16c64bcd2c26e60027e99eb967975b8a3d1c7f9a0aba4891c034bc3399c2495615e3ea716c46ccb0e086562724c687dbab902673e2007"
+      }
+    ]
+  },
+  "expect": {
+    "outcome": "invalid",
+    "reasonCode": "DUPLICATE_MAP_KEY",
+    "rules": [
+      "DEC-003"
+    ],
+    "record": null
+  },
+  "derivation": {
+    "base": "cip88/base/v1-native-sig",
+    "mutation": "Append a second feature-set entry whose key 2 is written with a one-byte argument.",
+    "target": "DEC-003",
+    "resigned": true,
+    "encodingVariants": [
+      "non-shortest-head"
+    ]
+  },
+  "onchain": []
+}

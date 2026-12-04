@@ -1,0 +1,77 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/envelope/cip-details-text-key",
+  "feature": "cip88.envelope",
+  "kind": "validate",
+  "question": "Does the validator drop CIP details keyed by the text \"25\"?",
+  "questions": [
+    "verdict"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "policy-0",
+        "publicKeyHex": "e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f41",
+        "keyHashHex": "44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df398"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000101a5018300581cb631d15150f976a53e20a3b74a9bfe0e9c5e8befc08441279ed5aa908158208200581c44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df39802811819038100041a05f5e10006a1623235a2000101a1006750726f6a6563740281825820e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f415840966d63820e4268a57994c64adbe52e4268a13e9b6f7a7c967d0f55d96b7279ed59476cee6e65b820341647ea207e297e9d4f8c3038662985078786fd40f99900"
+      }
+    ]
+  },
+  "expect": {
+    "outcome": "valid",
+    "reasonCode": null,
+    "rules": [
+      "PAY-010"
+    ],
+    "record": {
+      "version": 1,
+      "scope": {
+        "type": 0,
+        "id": "b631d15150f976a53e20a3b74a9bfe0e9c5e8befc08441279ed5aa90"
+      },
+      "method": 0,
+      "featureSet": [
+        25
+      ],
+      "nonce": 100000000,
+      "oracleUri": null,
+      "cipDetails": null,
+      "calidus": null,
+      "ignored": [],
+      "dropped": [
+        {
+          "path": [
+            1,
+            6
+          ],
+          "reasonCode": "CIP_DETAILS_DROPPED"
+        }
+      ]
+    }
+  },
+  "derivation": {
+    "base": "cip88/base/v1-native-sig",
+    "mutation": "Add payload key 6 holding {\"25\": {0: 1, 1: {0: \"Project\"}}}.",
+    "target": "PAY-010",
+    "resigned": true,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

@@ -1,0 +1,58 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/native-script/policy-of-another-script",
+  "feature": "cip88.native-script",
+  "kind": "validate",
+  "question": "Does the validator refuse a registration that carries its own script under the policy id of another script?",
+  "questions": [
+    "verdict"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "policy-0",
+        "publicKeyHex": "e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f41",
+        "keyHashHex": "44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df398"
+      },
+      {
+        "label": "policy-1",
+        "publicKeyHex": "84b906ccb729f1bfbd86bcce385de7449b0ee12989302a08d99aa882006378fe",
+        "keyHashHex": "946f8c9af63a2d51552b0c899e8bb810049a1b1e4d57f591e6b3c85b"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000101a4018300581c3d3ce6d528eefcda921111c3f0ad69aa5c3b06453b8b591368f7c11b8158208200581c44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df39802811819038100041a05f5e1000281825820e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f4158400e5a6b62bfac6f3b73bcf12b7403df69735b5cf9ea282543cfe2292d2f395cc8cb8b04340dd2728f1108063861228e61acab9616f0e11e446c4c537121a11805"
+      }
+    ]
+  },
+  "expect": {
+    "outcome": "invalid",
+    "reasonCode": "SCRIPT_HASH_MISMATCH",
+    "rules": [
+      "SCP-007"
+    ],
+    "record": null
+  },
+  "derivation": {
+    "base": "cip88/base/v1-native-sig",
+    "mutation": "Replace the policy id with the policy id of the script sig policy-1.",
+    "target": "SCP-007",
+    "resigned": true,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

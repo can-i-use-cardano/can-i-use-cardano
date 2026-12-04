@@ -1,0 +1,53 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/witness-cose/type-negative",
+  "feature": "cip88.witness-cose",
+  "kind": "validate",
+  "question": "Does the validator refuse a COSE witness whose type at key 0 is -1?",
+  "questions": [
+    "verdict"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "policy-0",
+        "publicKeyHex": "e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f41",
+        "keyHashHex": "44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df398"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000201a4018300581cb631d15150f976a53e20a3b74a9bfe0e9c5e8befc08441279ed5aa908158208200581c44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df39802811819038102041a05f5e1000281a3002001a4010103272006215820e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f4102845829a201276761646472657373581c44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df39800582046c3c4a5aef62513e9c5faa6dd38468ea58011129144a39f34114b546ba1db3d58405d6f9021625c2dd509d5634e68a96ddabca81682829913878e212199d0628f71e634c790ee9764100bdf6744a0dd89b9874c4f7067b8363629701d1fb9d60905"
+      }
+    ]
+  },
+  "expect": {
+    "outcome": "invalid",
+    "reasonCode": "WITNESS_TYPE_MALFORMED",
+    "rules": [
+      "WIT-005"
+    ],
+    "record": null
+  },
+  "derivation": {
+    "base": "cip88/base/v2-native-cose",
+    "mutation": "Insert witness key 0 holding -1.",
+    "target": "WIT-005",
+    "resigned": true,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

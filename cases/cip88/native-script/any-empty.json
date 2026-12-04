@@ -1,0 +1,53 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/native-script/any-empty",
+  "feature": "cip88.native-script",
+  "kind": "validate",
+  "question": "Does the validator refuse the script any [], which no key set satisfies?",
+  "questions": [
+    "verdict"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "policy-0",
+        "publicKeyHex": "e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f41",
+        "keyHashHex": "44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df398"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000101a4018300581c52dc3d43b6d2465e96109ce75ab61abe5e9c1d8a3c9ce6ff8a3af528814382028002811819038100041a05f5e1000281825820e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f41584049eef1c2ba73eabb5a19b6bd0f81706ba05e8c9ee779248df2ae8a704d027af4483f139df5deb5a311515b9cfdcf7c977cde1034892f2e8375a55553a6596b06"
+      }
+    ]
+  },
+  "expect": {
+    "outcome": "invalid",
+    "reasonCode": "SCRIPT_NOT_SATISFIED",
+    "rules": [
+      "AUT-003"
+    ],
+    "record": null
+  },
+  "derivation": {
+    "base": "cip88/base/v1-native-sig",
+    "mutation": "Replace the script with any [].",
+    "target": "AUT-003",
+    "resigned": true,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

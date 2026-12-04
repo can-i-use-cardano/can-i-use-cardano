@@ -1,0 +1,53 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/native-script/at-least-beyond-int64",
+  "feature": "cip88.native-script",
+  "kind": "validate",
+  "question": "Does the validator refuse an at-least script whose threshold 2^63 is outside int64?",
+  "questions": [
+    "verdict"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "policy-0",
+        "publicKeyHex": "e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f41",
+        "keyHashHex": "44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df398"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000101a4018300581caf05d5ea7d3b22a31936ec9cac4e9dab09f4519b4f7322fbefa7c08981582c83031b8000000000000000818200581c44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df39802811819038100041a05f5e1000281825820e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f415840b5a7f643b633e03e1f9609f1a5933663ca16ae24749a234082e075cd3113d0ffb8754386687b160341d32b4f2f2f21c89517aa2d8e2b29541cba56ed8e9a860b"
+      }
+    ]
+  },
+  "expect": {
+    "outcome": "invalid",
+    "reasonCode": "SCRIPT_UNDECODABLE",
+    "rules": [
+      "SCP-006"
+    ],
+    "record": null
+  },
+  "derivation": {
+    "base": "cip88/base/v1-native-sig",
+    "mutation": "Replace the script with [3, 2^63, [sig policy-0]] and set the policy id to its hash.",
+    "target": "SCP-006",
+    "resigned": true,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

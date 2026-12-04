@@ -1,0 +1,114 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/sequence/same-block-order",
+  "feature": "cip88.nonce",
+  "kind": "sequence",
+  "question": "Does the validator order two registrations in one block by their position in the block, not by their nonces?",
+  "questions": [
+    "verdict",
+    "state"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "calidus-0",
+        "publicKeyHex": "1924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf605",
+        "keyHashHex": "a07abba81ce8bf543d30e230d975e2c64cc54e2ad91e11068edb53c3"
+      },
+      {
+        "label": "calidus-1",
+        "publicKeyHex": "f585ae6b4d497fc550370014a055baad8839884780b18816606d1d6655d431ec",
+        "keyHashHex": "820f90929d41cc5b75a93f5b1c52cbc979856b1a08a653827fb04009"
+      },
+      {
+        "label": "pool-cold-0",
+        "publicKeyHex": "3281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a0",
+        "keyHashHex": "27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 2,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000201a5018201581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e960280038102041a05f5e1140758201924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf6050281a201a40101032720062158203281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a002845829a201276761646472657373581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96005820d4ef611ae1acb67501c083e8bf129fc679513d25f9868f5cae0abf0d55f3c399584085f7c464f8283866dc03a01576975b4fb72b3ff0099f8eac7387d20ad9b6437f9d2be21eed433daaa16b4fec57d49e170f9ee86ad276b25456ac2b32bb4a8002"
+      },
+      {
+        "blockHeight": 1000,
+        "blockIndex": 5,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000201a5018201581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e960280038102041a05f5e100075820f585ae6b4d497fc550370014a055baad8839884780b18816606d1d6655d431ec0281a201a40101032720062158203281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a002845829a201276761646472657373581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96005820eddab73bc1cd80fee9562481fac1b811e15f73d949f022cbf69c17c77b635a6a5840165e788b05dc3ff90a1c6c991ce8e170982c54ed864dee91ac29516c11c91ac55bb07751478b6c9247e5084f7ea3a3b97391dfe0398cf74a14938cdf5d49af05"
+      }
+    ]
+  },
+  "expect": {
+    "steps": [
+      {
+        "outcome": "valid",
+        "reasonCode": null,
+        "rules": [],
+        "record": {
+          "version": 2,
+          "scope": {
+            "type": 1,
+            "id": "27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96"
+          },
+          "method": 2,
+          "featureSet": [],
+          "nonce": 100000020,
+          "oracleUri": null,
+          "cipDetails": null,
+          "calidus": {
+            "key": "1924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf605",
+            "id": "calidus15xs84wagrn5t74paxr3rpkt4utrye32w9tv3uygx3md48sc6ae7gc",
+            "revokes": false
+          },
+          "ignored": [],
+          "dropped": []
+        }
+      },
+      {
+        "outcome": "invalid",
+        "reasonCode": "NONCE_NOT_INCREASING",
+        "rules": [
+          "NON-001"
+        ],
+        "record": null
+      }
+    ],
+    "finalState": [
+      {
+        "scope": {
+          "type": 1,
+          "id": "27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96"
+        },
+        "highestNonce": 100000020,
+        "activeStep": 0,
+        "calidus": {
+          "status": "active",
+          "key": "1924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf605",
+          "id": "calidus15xs84wagrn5t74paxr3rpkt4utrye32w9tv3uygx3md48sc6ae7gc"
+        }
+      }
+    ]
+  },
+  "derivation": {
+    "base": null,
+    "mutation": null,
+    "target": "STA-002",
+    "resigned": true,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

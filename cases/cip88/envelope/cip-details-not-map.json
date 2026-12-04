@@ -1,0 +1,77 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/envelope/cip-details-not-map",
+  "feature": "cip88.envelope",
+  "kind": "validate",
+  "question": "Does the validator drop CIP details that are an array?",
+  "questions": [
+    "verdict"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "policy-0",
+        "publicKeyHex": "e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f41",
+        "keyHashHex": "44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df398"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000101a5018300581cb631d15150f976a53e20a3b74a9bfe0e9c5e8befc08441279ed5aa908158208200581c44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df39802811819038100041a05f5e100068118190281825820e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f415840195b49b4f40e543015a1d834fb4f862709bd5299c4499a3e6a366dce311e685dab2ddbd9eda62106fb278b01867277e1d43950ca5fd4f89c55c33f59851be90d"
+      }
+    ]
+  },
+  "expect": {
+    "outcome": "valid",
+    "reasonCode": null,
+    "rules": [
+      "PAY-010"
+    ],
+    "record": {
+      "version": 1,
+      "scope": {
+        "type": 0,
+        "id": "b631d15150f976a53e20a3b74a9bfe0e9c5e8befc08441279ed5aa90"
+      },
+      "method": 0,
+      "featureSet": [
+        25
+      ],
+      "nonce": 100000000,
+      "oracleUri": null,
+      "cipDetails": null,
+      "calidus": null,
+      "ignored": [],
+      "dropped": [
+        {
+          "path": [
+            1,
+            6
+          ],
+          "reasonCode": "CIP_DETAILS_DROPPED"
+        }
+      ]
+    }
+  },
+  "derivation": {
+    "base": "cip88/base/v1-native-sig",
+    "mutation": "Add payload key 6 holding [25].",
+    "target": "PAY-010",
+    "resigned": true,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

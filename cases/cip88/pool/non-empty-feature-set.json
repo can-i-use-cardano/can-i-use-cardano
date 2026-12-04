@@ -1,0 +1,78 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/pool/non-empty-feature-set",
+  "feature": "cip88.pool",
+  "kind": "validate",
+  "question": "Does the validator accept a stake-pool registration with a non-empty feature set?",
+  "questions": [
+    "verdict"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "calidus-0",
+        "publicKeyHex": "1924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf605",
+        "keyHashHex": "a07abba81ce8bf543d30e230d975e2c64cc54e2ad91e11068edb53c3"
+      },
+      {
+        "label": "pool-cold-0",
+        "publicKeyHex": "3281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a0",
+        "keyHashHex": "27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000201a5018201581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e9602811819038102041a05f5e1000758201924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf6050281a201a40101032720062158203281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a002845829a201276761646472657373581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96005820b2d5d7387d210278ed50d8d671c9e91db53489a6a7f84a2f8b790527e4a826b15840cbef0e8e7d01449fa0dbe8acb8ccc6538859cb832e4df65fdbf6fce43f278b62f15c99c36bb8de7344988e957a152741361e79191db9c025c45d24c7a5682f02"
+      }
+    ]
+  },
+  "expect": {
+    "outcome": "valid",
+    "reasonCode": null,
+    "rules": [
+      "PAY-012"
+    ],
+    "record": {
+      "version": 2,
+      "scope": {
+        "type": 1,
+        "id": "27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96"
+      },
+      "method": 2,
+      "featureSet": [
+        25
+      ],
+      "nonce": 100000000,
+      "oracleUri": null,
+      "cipDetails": null,
+      "calidus": {
+        "key": "1924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf605",
+        "id": "calidus15xs84wagrn5t74paxr3rpkt4utrye32w9tv3uygx3md48sc6ae7gc",
+        "revokes": false
+      },
+      "ignored": [],
+      "dropped": []
+    }
+  },
+  "derivation": {
+    "base": "cip88/base/v2-pool-cose",
+    "mutation": "Set the feature set to [25].",
+    "target": "PAY-012",
+    "resigned": true,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

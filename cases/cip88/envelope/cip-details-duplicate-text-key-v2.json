@@ -1,0 +1,77 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/envelope/cip-details-duplicate-text-key-v2",
+  "feature": "cip88.envelope",
+  "kind": "validate",
+  "question": "Does the validator drop version-2 CIP details holding a map with a duplicate text key, which the key order does not constrain?",
+  "questions": [
+    "verdict"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "policy-0",
+        "publicKeyHex": "e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f41",
+        "keyHashHex": "44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df398"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000201a5018300581cb631d15150f976a53e20a3b74a9bfe0e9c5e8befc08441279ed5aa908158208200581c44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df39802811819038102041a05f5e10006a11819a2000101a2646e616d656161646e616d6561620281a201a4010103272006215820e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f4102845829a201276761646472657373581c44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df3980058203150c5bc5f36da4631ff2474cfd63af72e63875d4bb65a8ebd0d4afe33d534b358405f82e3d06686fc0233ebbdcb62c6e817b84f8b06e6d71af7ecefb1d0e63eff3be8fb990a2cfb995a7738ead059ec3fb4dfa4872d2a732369a0eb7b0bde15e604"
+      }
+    ]
+  },
+  "expect": {
+    "outcome": "valid",
+    "reasonCode": null,
+    "rules": [
+      "PAY-010"
+    ],
+    "record": {
+      "version": 2,
+      "scope": {
+        "type": 0,
+        "id": "b631d15150f976a53e20a3b74a9bfe0e9c5e8befc08441279ed5aa90"
+      },
+      "method": 2,
+      "featureSet": [
+        25
+      ],
+      "nonce": 100000000,
+      "oracleUri": null,
+      "cipDetails": null,
+      "calidus": null,
+      "ignored": [],
+      "dropped": [
+        {
+          "path": [
+            1,
+            6
+          ],
+          "reasonCode": "CIP_DETAILS_DROPPED"
+        }
+      ]
+    }
+  },
+  "derivation": {
+    "base": "cip88/base/v2-native-cose",
+    "mutation": "Add CIP details whose detail map has the text key \"name\" twice.",
+    "target": "PAY-010",
+    "resigned": true,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

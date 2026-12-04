@@ -1,0 +1,34 @@
+{
+  "formatVersion": 1,
+  "id": "cip88.witness-ed25519",
+  "title": "CIP-88 Ed25519 array witnesses",
+  "description": "Method-0 witnesses, `[publicKey, signature]`, in version 1 and version 2.",
+  "spec": "https://github.com/cardano-foundation/CIPs/blob/5674581/CIP-0088/README.md",
+  "status": "Active",
+  "links": [
+    {
+      "url": "https://github.com/cardano-foundation/CIPs/blob/5674581/CIP-0151/README.md",
+      "title": "CIP-151"
+    }
+  ],
+  "categories": [
+    "Metadata"
+  ],
+  "notes": "",
+  "questions": [
+    "verdict"
+  ],
+  "network": [
+    "preprod"
+  ],
+  "rules": [
+    "WIT-004"
+  ],
+  "cases": [
+    "cip88/witness-ed25519/extended-key",
+    "cip88/witness-ed25519/key-28-bytes",
+    "cip88/witness-ed25519/key-hex-text",
+    "cip88/witness-ed25519/signature-63-bytes",
+    "cip88/witness-ed25519/three-elements"
+  ]
+}

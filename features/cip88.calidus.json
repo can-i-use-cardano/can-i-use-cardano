@@ -1,0 +1,43 @@
+{
+  "formatVersion": 1,
+  "id": "cip88.calidus",
+  "title": "CIP-151 Calidus keys",
+  "description": "The Calidus key at payload key 7: its shape, rotation, revocation with the zero key, carry-forward, and the bech32 Calidus id.",
+  "spec": "https://github.com/cardano-foundation/CIPs/blob/5674581/CIP-0151/README.md",
+  "status": "Active",
+  "links": [
+    {
+      "url": "https://github.com/cardano-foundation/CIPs/blob/5674581/CIP-0088/README.md",
+      "title": "CIP-88"
+    }
+  ],
+  "categories": [
+    "Metadata"
+  ],
+  "notes": "",
+  "questions": [
+    "verdict",
+    "state"
+  ],
+  "network": [
+    "preprod"
+  ],
+  "rules": [
+    "PAY-007",
+    "STA-005",
+    "STA-006",
+    "STA-007",
+    "STA-008"
+  ],
+  "cases": [
+    "cip88/calidus/key-31-bytes",
+    "cip88/calidus/key-64-bytes",
+    "cip88/calidus/key-hex-text",
+    "cip88/sequence/calidus-carry-forward",
+    "cip88/sequence/calidus-id-pool-only",
+    "cip88/sequence/calidus-revocation",
+    "cip88/sequence/calidus-revoke-then-set",
+    "cip88/sequence/calidus-rotation",
+    "cip88/sequence/calidus-v1-leaves-unchanged"
+  ]
+}

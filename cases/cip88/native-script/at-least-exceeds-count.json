@@ -1,0 +1,58 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/native-script/at-least-exceeds-count",
+  "feature": "cip88.native-script",
+  "kind": "validate",
+  "question": "Does the validator refuse a 3-of-2 script even when both of its keys have signed?",
+  "questions": [
+    "verdict"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "policy-0",
+        "publicKeyHex": "e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f41",
+        "keyHashHex": "44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df398"
+      },
+      {
+        "label": "policy-1",
+        "publicKeyHex": "84b906ccb729f1bfbd86bcce385de7449b0ee12989302a08d99aa882006378fe",
+        "keyHashHex": "946f8c9af63a2d51552b0c899e8bb810049a1b1e4d57f591e6b3c85b"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000101a4018300581c83244de2a649b8cffc9d48683e8fc6d0387bb50b13cc5f70adbe5f28825840830303828200581c44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df3988200581c946f8c9af63a2d51552b0c899e8bb810049a1b1e4d57f59144e6b3c85b02811819038100041a05f5e1000282825820e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f4158403f38bcf15441fc97b8d278242cee50a506dff72120764fbdfb1321b3b918e232eb271905cda1ea8c5a8aede0d6f17f76812060351b88d3d212b6baee1b95f60382582084b906ccb729f1bfbd86bcce385de7449b0ee12989302a08d99aa882006378fe5840405db34dd80b24a7037a9031c10ca5c57962e6fcf6a1eeb7a7759fa911048273781266680046f6e7a5d2a03805d60170d7887fdb7bd8fb2fd9aeddd04d113203"
+      }
+    ]
+  },
+  "expect": {
+    "outcome": "invalid",
+    "reasonCode": "SCRIPT_NOT_SATISFIED",
+    "rules": [
+      "AUT-003"
+    ],
+    "record": null
+  },
+  "derivation": {
+    "base": "cip88/base/v1-native-sig",
+    "mutation": "Replace the script with atLeast 3 [sig policy-0, sig policy-1].",
+    "target": "AUT-003",
+    "resigned": true,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

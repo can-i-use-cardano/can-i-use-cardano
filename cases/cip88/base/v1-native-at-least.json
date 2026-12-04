@@ -1,0 +1,77 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/base/v1-native-at-least",
+  "feature": "cip88.native-script",
+  "kind": "validate",
+  "question": "Does the validator accept a 2-of-3 script signed by two of its keys?",
+  "questions": [
+    "verdict"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "policy-0",
+        "publicKeyHex": "e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f41",
+        "keyHashHex": "44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df398"
+      },
+      {
+        "label": "policy-1",
+        "publicKeyHex": "84b906ccb729f1bfbd86bcce385de7449b0ee12989302a08d99aa882006378fe",
+        "keyHashHex": "946f8c9af63a2d51552b0c899e8bb810049a1b1e4d57f591e6b3c85b"
+      },
+      {
+        "label": "policy-2",
+        "publicKeyHex": "06885ea4e8b34668949665c8284220a716b0780a96a628cd06f22df38d06c334",
+        "keyHashHex": "a6b56a09047d0ffe8fc6a1d43d8f0d35eb22ee04b3311ed29f8551c0"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000101a4018300581cad6c5a83a73735322b73b6b8d9936538104b808d26b93e6e364d7515825840830302838200581c44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df3988200581c946f8c9af63a2d51552b0c899e8bb810049a1b1e4d57f5915824e6b3c85b8200581ca6b56a09047d0ffe8fc6a1d43d8f0d35eb22ee04b3311ed29f8551c002811819038100041a05f5e1000282825820e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f41584043102e2357e05ef2b6fca875c9e9296f6cd73b36362fb6c344457bd469ee79e8818a09b8552d241cd3fbdd6d446a6379f6219bad20b040409bda567c5524f90d82582006885ea4e8b34668949665c8284220a716b0780a96a628cd06f22df38d06c3345840b2b4bc1dd451db6a6d5ba2f8dc13830d4c5bdf60981d57de97df6b79e0e2a5755ec5d003ef3efc5eeb489c7a603282fffbe1fc3c963de2e020f093c27b8c4605"
+      }
+    ]
+  },
+  "expect": {
+    "outcome": "valid",
+    "reasonCode": null,
+    "rules": [],
+    "record": {
+      "version": 1,
+      "scope": {
+        "type": 0,
+        "id": "ad6c5a83a73735322b73b6b8d9936538104b808d26b93e6e364d7515"
+      },
+      "method": 0,
+      "featureSet": [
+        25
+      ],
+      "nonce": 100000000,
+      "oracleUri": null,
+      "cipDetails": null,
+      "calidus": null,
+      "ignored": [],
+      "dropped": []
+    }
+  },
+  "derivation": {
+    "base": null,
+    "mutation": null,
+    "target": null,
+    "resigned": true,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

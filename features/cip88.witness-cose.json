@@ -1,0 +1,70 @@
+{
+  "formatVersion": 1,
+  "id": "cip88.witness-cose",
+  "title": "CIP-151 COSE witnesses",
+  "description": "Method-2 witnesses: the witness type, the COSE key, the Sign1 array, the protected header and its address, and the hashed flag.",
+  "spec": "https://github.com/cardano-foundation/CIPs/blob/5674581/CIP-0151/README.md",
+  "status": "Active",
+  "links": [
+    {
+      "url": "https://github.com/cardano-foundation/CIPs/blob/5674581/CIP-0008/README.md",
+      "title": "CIP-8"
+    },
+    {
+      "url": "https://github.com/cardano-foundation/CIPs/blob/5674581/CIP-0088/README.md",
+      "title": "CIP-88"
+    }
+  ],
+  "categories": [
+    "Metadata"
+  ],
+  "notes": "",
+  "questions": [
+    "verdict"
+  ],
+  "network": [
+    "preprod"
+  ],
+  "rules": [
+    "SIG-001",
+    "WIT-005",
+    "WIT-006",
+    "WIT-007",
+    "WIT-008",
+    "WIT-009",
+    "WIT-010",
+    "WIT-011",
+    "WIT-012"
+  ],
+  "cases": [
+    "cip88/witness-cose/address-of-another-key",
+    "cip88/witness-cose/extra-witness-key",
+    "cip88/witness-cose/hashed-flag-one",
+    "cip88/witness-cose/hashed-flag-text",
+    "cip88/witness-cose/key-alg-es256",
+    "cip88/witness-cose/key-curve-x25519",
+    "cip88/witness-cose/key-extra-kid",
+    "cip88/witness-cose/key-missing",
+    "cip88/witness-cose/key-missing-curve",
+    "cip88/witness-cose/key-text-label",
+    "cip88/witness-cose/key-type-ec2",
+    "cip88/witness-cose/payload-28-bytes",
+    "cip88/witness-cose/payload-hash-of-hex-text",
+    "cip88/witness-cose/payload-hash-of-reencoding",
+    "cip88/witness-cose/payload-of-earlier-payload",
+    "cip88/witness-cose/protected-42-bytes",
+    "cip88/witness-cose/protected-address-27-bytes",
+    "cip88/witness-cose/protected-address-capitalised",
+    "cip88/witness-cose/protected-alg-es256",
+    "cip88/witness-cose/protected-trailing-bytes",
+    "cip88/witness-cose/protected-truncated-map",
+    "cip88/witness-cose/sign1-as-map",
+    "cip88/witness-cose/sign1-five-elements",
+    "cip88/witness-cose/sign1-three-elements",
+    "cip88/witness-cose/signature-63-bytes",
+    "cip88/witness-cose/text-witness-keys",
+    "cip88/witness-cose/type-negative",
+    "cip88/witness-cose/type-one",
+    "cip88/witness-cose/type-text"
+  ]
+}

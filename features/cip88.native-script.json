@@ -1,0 +1,81 @@
+{
+  "formatVersion": 1,
+  "id": "cip88.native-script",
+  "title": "CIP-88 native-script scope",
+  "description": "A policy registration carrying its native script in byte-string chunks: decoding, hashing to the policy id as received, and evaluating the script against the witness keys with time locks satisfied.",
+  "spec": "https://github.com/cardano-foundation/CIPs/blob/5674581/CIP-0088/README.md",
+  "status": "Active",
+  "links": [
+    {
+      "url": "https://github.com/cardano-foundation/CIPs/blob/5674581/CIP-0029/README.md",
+      "title": "CIP-29"
+    }
+  ],
+  "categories": [
+    "Metadata"
+  ],
+  "notes": "",
+  "questions": [
+    "verdict"
+  ],
+  "network": [
+    "preprod"
+  ],
+  "rules": [
+    "AUT-002",
+    "AUT-003",
+    "SCP-003",
+    "SCP-004",
+    "SCP-005",
+    "SCP-006",
+    "SCP-007"
+  ],
+  "cases": [
+    "cip88/base/v1-feature-set-repeats",
+    "cip88/base/v1-native-all",
+    "cip88/base/v1-native-any",
+    "cip88/base/v1-native-at-least",
+    "cip88/base/v1-native-deepest-nesting",
+    "cip88/base/v1-native-hex-text",
+    "cip88/base/v1-native-indefinite-script",
+    "cip88/base/v1-native-multi-chunk",
+    "cip88/base/v1-native-nested",
+    "cip88/base/v1-native-no-version-key",
+    "cip88/base/v1-native-repeated-key",
+    "cip88/base/v1-native-sig",
+    "cip88/base/v1-native-time-locks",
+    "cip88/base/v2-native-cose",
+    "cip88/base/v2-native-cose-calidus-key",
+    "cip88/base/v2-native-cose-hex-text",
+    "cip88/base/v2-native-method-0",
+    "cip88/base/v2-negative-keys-ordered",
+    "cip88/base/v2-text-key-skipped-by-order",
+    "cip88/native-script/all-empty",
+    "cip88/native-script/all-missing-one",
+    "cip88/native-script/any-empty",
+    "cip88/native-script/any-with-time-lock",
+    "cip88/native-script/at-least-beyond-int64",
+    "cip88/native-script/at-least-exceeds-count",
+    "cip88/native-script/at-least-negative",
+    "cip88/native-script/at-least-two-with-one",
+    "cip88/native-script/at-least-zero",
+    "cip88/native-script/chunk-hex-text",
+    "cip88/native-script/empty-chunk",
+    "cip88/native-script/hash-without-prefix",
+    "cip88/native-script/no-chunks",
+    "cip88/native-script/one-key-two-witnesses",
+    "cip88/native-script/policy-id-hex-text",
+    "cip88/native-script/policy-of-another-script",
+    "cip88/native-script/reencoded-script",
+    "cip88/native-script/scope-four-elements",
+    "cip88/native-script/scope-without-chunks",
+    "cip88/native-script/script-bare-bytes",
+    "cip88/native-script/script-hex-text-bytes",
+    "cip88/native-script/script-key-hash-27-bytes",
+    "cip88/native-script/script-trailing-byte",
+    "cip88/native-script/script-unknown-type",
+    "cip88/native-script/script-with-tag",
+    "cip88/native-script/signed-by-another-key",
+    "cip88/native-script/time-lock-only"
+  ]
+}

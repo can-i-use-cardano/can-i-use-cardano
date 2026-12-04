@@ -1,0 +1,82 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/calidus/text-key-seven",
+  "feature": "cip88.envelope",
+  "kind": "validate",
+  "question": "Does the validator ignore a Calidus key under the text key \"7\", recording no Calidus key?",
+  "questions": [
+    "verdict"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "calidus-0",
+        "publicKeyHex": "1924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf605",
+        "keyHashHex": "a07abba81ce8bf543d30e230d975e2c64cc54e2ad91e11068edb53c3"
+      },
+      {
+        "label": "pool-cold-0",
+        "publicKeyHex": "3281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a0",
+        "keyHashHex": "27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000201a5018201581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e960280038102041a05f5e100613758201924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf6050281a201a40101032720062158203281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a002845829a201276761646472657373581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e960058207bd45042287b0d75af3d715e49fb451664e1ab6179be9c4394c205d35f183039584021ae34f8fe0f95dd6bec5d46d8f9f4ddd9d51b2543c99366bfd4ae9b1bec3e6405714d9d469ad877f514b35d5eb6fdd5c2aee2deaa37d5f5e57013947b608903"
+      }
+    ]
+  },
+  "expect": {
+    "outcome": "valid",
+    "reasonCode": null,
+    "rules": [
+      "PAY-008"
+    ],
+    "record": {
+      "version": 2,
+      "scope": {
+        "type": 1,
+        "id": "27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96"
+      },
+      "method": 2,
+      "featureSet": [],
+      "nonce": 100000000,
+      "oracleUri": null,
+      "cipDetails": null,
+      "calidus": null,
+      "ignored": [
+        {
+          "path": [
+            1,
+            {
+              "text": "7"
+            }
+          ],
+          "reasonCode": "UNKNOWN_PAYLOAD_KEY"
+        }
+      ],
+      "dropped": []
+    }
+  },
+  "derivation": {
+    "base": "cip88/base/v2-pool-cose",
+    "mutation": "Replace payload key 7 with the text key \"7\".",
+    "target": "PAY-008",
+    "resigned": true,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

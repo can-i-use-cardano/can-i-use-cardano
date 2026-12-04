@@ -1,0 +1,53 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/native-script/chunk-hex-text",
+  "feature": "cip88.native-script",
+  "kind": "validate",
+  "question": "Does the validator refuse a script chunk written as hexadecimal text?",
+  "questions": [
+    "verdict"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "policy-0",
+        "publicKeyHex": "e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f41",
+        "keyHashHex": "44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df398"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000101a4018300581cb631d15150f976a53e20a3b74a9bfe0e9c5e8befc08441279ed5aa908178403832303035383163343466366331613164663830633564353636376233316366323739613331636465376537363531666134353636656431353736646633393802811819038100041a05f5e1000281825820e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f4158408f525a003e14c1e6c9fc83241415eb40fbcc7997db4a23ceb04ae09fdc7717f619095d4630e14d6c0d93ad513af4ea0b3bc1b6c0ee9de2ba0ff814d9e9dcfe02"
+      }
+    ]
+  },
+  "expect": {
+    "outcome": "invalid",
+    "reasonCode": "SCRIPT_CHUNK_MALFORMED",
+    "rules": [
+      "SCP-005"
+    ],
+    "record": null
+  },
+  "derivation": {
+    "base": "cip88/base/v1-native-sig",
+    "mutation": "Replace the chunk with the hexadecimal text of the script.",
+    "target": "SCP-005",
+    "resigned": true,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

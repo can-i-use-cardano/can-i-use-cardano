@@ -1,0 +1,53 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/envelope/nonce-missing",
+  "feature": "cip88.envelope",
+  "kind": "validate",
+  "question": "Does the validator refuse a payload without a nonce?",
+  "questions": [
+    "verdict"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "policy-0",
+        "publicKeyHex": "e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f41",
+        "keyHashHex": "44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df398"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000101a3018300581cb631d15150f976a53e20a3b74a9bfe0e9c5e8befc08441279ed5aa908158208200581c44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df398028118190381000281825820e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f415840048f1f21b2069170d7837d8c092f116c48575e91c4a43abd4d09a3650c0e838e49bbaa0c701366ac0ce29b5f7bbf15ddc5b048ae1cce3f010c00c5a91285160d"
+      }
+    ]
+  },
+  "expect": {
+    "outcome": "invalid",
+    "reasonCode": "PAYLOAD_KEY_MISSING",
+    "rules": [
+      "PAY-003"
+    ],
+    "record": null
+  },
+  "derivation": {
+    "base": "cip88/base/v1-native-sig",
+    "mutation": "Remove payload key 4.",
+    "target": "PAY-003",
+    "resigned": true,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

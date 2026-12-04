@@ -1,0 +1,58 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/native-script/one-key-two-witnesses",
+  "feature": "cip88.native-script",
+  "kind": "validate",
+  "question": "Does the validator count a key that signs two witnesses once against a 2-of-2 script of two keys?",
+  "questions": [
+    "verdict"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "policy-0",
+        "publicKeyHex": "e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f41",
+        "keyHashHex": "44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df398"
+      },
+      {
+        "label": "policy-1",
+        "publicKeyHex": "84b906ccb729f1bfbd86bcce385de7449b0ee12989302a08d99aa882006378fe",
+        "keyHashHex": "946f8c9af63a2d51552b0c899e8bb810049a1b1e4d57f591e6b3c85b"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000101a4018300581c4b0f67e04c1d27a529dc4355fc46734cefbc0db0195f116c69d926ff825840830302828200581c44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df3988200581c946f8c9af63a2d51552b0c899e8bb810049a1b1e4d57f59144e6b3c85b02811819038100041a05f5e1000282825820e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f415840de64f1c77dbe037c3f41a6b27ef0582d3f58798d42be4d8db9837b46101beedb0275ee149791b42696fe2308055f734422b3898265f201391c6abcabfde8b30d825820e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f415840de64f1c77dbe037c3f41a6b27ef0582d3f58798d42be4d8db9837b46101beedb0275ee149791b42696fe2308055f734422b3898265f201391c6abcabfde8b30d"
+      }
+    ]
+  },
+  "expect": {
+    "outcome": "invalid",
+    "reasonCode": "SCRIPT_NOT_SATISFIED",
+    "rules": [
+      "AUT-003"
+    ],
+    "record": null
+  },
+  "derivation": {
+    "base": "cip88/base/v1-native-sig",
+    "mutation": "Replace the script with atLeast 2 [sig policy-0, sig policy-1], keeping two witnesses from policy-0.",
+    "target": "AUT-003",
+    "resigned": true,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

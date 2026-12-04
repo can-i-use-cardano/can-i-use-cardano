@@ -1,0 +1,58 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/witness-cose/protected-42-bytes",
+  "feature": "cip88.witness-cose",
+  "kind": "validate",
+  "question": "Does the validator refuse a protected header of 42 bytes, its algorithm written with a one-byte argument?",
+  "questions": [
+    "verdict"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "calidus-0",
+        "publicKeyHex": "1924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf605",
+        "keyHashHex": "a07abba81ce8bf543d30e230d975e2c64cc54e2ad91e11068edb53c3"
+      },
+      {
+        "label": "pool-cold-0",
+        "publicKeyHex": "3281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a0",
+        "keyHashHex": "27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000201a5018201581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e960280038102041a05f5e1000758201924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf6050281a201a40101032720062158203281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a00284582aa20138076761646472657373581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e9600582002c28d522a1c6db6e1d6893edd3e46aaae497238d9435443f95b9639b81d07d3584032acc3cd5a56007162a792c468fe255730409883ef6c4f50fd71af16ebac8f58802aa5a6e114f6c6c4d05756cc5e71ffeb323a06a6606cc00e403489f6387e0c"
+      }
+    ]
+  },
+  "expect": {
+    "outcome": "invalid",
+    "reasonCode": "COSE_SIGN1_MALFORMED",
+    "rules": [
+      "WIT-009"
+    ],
+    "record": null
+  },
+  "derivation": {
+    "base": "cip88/base/v2-pool-cose",
+    "mutation": "Write the algorithm -8 in the protected header with a one-byte argument, making it 42 bytes.",
+    "target": "WIT-009",
+    "resigned": true,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

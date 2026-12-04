@@ -1,0 +1,53 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/native-script/policy-id-hex-text",
+  "feature": "cip88.native-script",
+  "kind": "validate",
+  "question": "Does the validator refuse a policy id written as hexadecimal text?",
+  "questions": [
+    "verdict"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "policy-0",
+        "publicKeyHex": "e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f41",
+        "keyHashHex": "44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df398"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000101a4018300783862363331643135313530663937366135336532306133623734613962666530653963356538626566633038343431323739656435616139308158208200581c44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df39802811819038100041a05f5e1000281825820e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f415840b3a64b40c9d9b70a51b4de60736047905c6957a78285ad562a740fa12c95b80c4c6a0c201ebbb3f6fba5f69dd3a3634332eef97ed0a674eb55046b13975fd306"
+      }
+    ]
+  },
+  "expect": {
+    "outcome": "invalid",
+    "reasonCode": "NATIVE_SCOPE_MALFORMED",
+    "rules": [
+      "SCP-003"
+    ],
+    "record": null
+  },
+  "derivation": {
+    "base": "cip88/base/v1-native-sig",
+    "mutation": "Replace the policy id with its 56-character hexadecimal text.",
+    "target": "SCP-003",
+    "resigned": true,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

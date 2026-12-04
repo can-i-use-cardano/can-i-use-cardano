@@ -1,0 +1,65 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/base/v2-pool-cose-no-calidus",
+  "feature": "cip88.pool",
+  "kind": "validate",
+  "question": "Does the validator accept a stake-pool registration without a Calidus key?",
+  "questions": [
+    "verdict"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "pool-cold-0",
+        "publicKeyHex": "3281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a0",
+        "keyHashHex": "27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000201a4018201581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e960280038102041a05f5e1000281a201a40101032720062158203281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a002845829a201276761646472657373581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96005820749fcbd82b9096b447b772ff4d2a96ee7941e965093c0373a2463609ee52f5bb5840c82e8ab37eec06d1164ddbb434f18d03effd938e08ce738df46c5cc61ed59ab6dca7ebbe9ec1caa0ac7d349c735f7a7a295a641ee0314bb9ec87375445697203"
+      }
+    ]
+  },
+  "expect": {
+    "outcome": "valid",
+    "reasonCode": null,
+    "rules": [],
+    "record": {
+      "version": 2,
+      "scope": {
+        "type": 1,
+        "id": "27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96"
+      },
+      "method": 2,
+      "featureSet": [],
+      "nonce": 100000000,
+      "oracleUri": null,
+      "cipDetails": null,
+      "calidus": null,
+      "ignored": [],
+      "dropped": []
+    }
+  },
+  "derivation": {
+    "base": null,
+    "mutation": null,
+    "target": null,
+    "resigned": true,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

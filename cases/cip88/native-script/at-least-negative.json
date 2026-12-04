@@ -1,0 +1,53 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/native-script/at-least-negative",
+  "feature": "cip88.native-script",
+  "kind": "validate",
+  "question": "Does the validator refuse an at-least script with threshold -1, which needs no signature?",
+  "questions": [
+    "verdict"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "policy-0",
+        "publicKeyHex": "e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f41",
+        "keyHashHex": "44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df398"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000101a4018300581c8a4c3b8a5e34c2bfbbd8b2d2143657cb3e56c24622a1fc4bfa374a58815824830320818200581c44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df39802811819038100041a05f5e1000281825820e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f41584035e9571522d7f2fdab24bed8b81b4faf092b76ade96c5d9964cd9f353dc5f5557f030e68dc9238e30d520f9c44452fc9a17ba7bce3592e651bf0b84f5f558205"
+      }
+    ]
+  },
+  "expect": {
+    "outcome": "invalid",
+    "reasonCode": "SCRIPT_NEEDS_NO_SIGNATURE",
+    "rules": [
+      "AUT-002"
+    ],
+    "record": null
+  },
+  "derivation": {
+    "base": "cip88/base/v1-native-sig",
+    "mutation": "Replace the script with atLeast -1 [sig policy-0].",
+    "target": "AUT-002",
+    "resigned": true,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

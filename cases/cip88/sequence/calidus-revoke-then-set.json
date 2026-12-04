@@ -1,0 +1,161 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/sequence/calidus-revoke-then-set",
+  "feature": "cip88.calidus",
+  "kind": "sequence",
+  "question": "Does the validator make a new Calidus key active after a revocation?",
+  "questions": [
+    "verdict",
+    "state"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "calidus-0",
+        "publicKeyHex": "1924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf605",
+        "keyHashHex": "a07abba81ce8bf543d30e230d975e2c64cc54e2ad91e11068edb53c3"
+      },
+      {
+        "label": "calidus-1",
+        "publicKeyHex": "f585ae6b4d497fc550370014a055baad8839884780b18816606d1d6655d431ec",
+        "keyHashHex": "820f90929d41cc5b75a93f5b1c52cbc979856b1a08a653827fb04009"
+      },
+      {
+        "label": "pool-cold-0",
+        "publicKeyHex": "3281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a0",
+        "keyHashHex": "27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000201a5018201581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e960280038102041a05f5e1000758201924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf6050281a201a40101032720062158203281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a002845829a201276761646472657373581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e9600582002c28d522a1c6db6e1d6893edd3e46aaae497238d9435443f95b9639b81d07d358409b4f081a4a7b2d533345d8f69298de9bd0f5e154c1dcf87583fcd7ca95cdec0f0e22dad55d2a3ef3c3ee58941e11e603a782d8745ddecc842f6ed1cab3ef3804"
+      },
+      {
+        "blockHeight": 1001,
+        "blockIndex": 0,
+        "slot": 100000020,
+        "txHash": null,
+        "metadatumHex": "a3000201a5018201581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e960280038102041a05f5e11407582000000000000000000000000000000000000000000000000000000000000000000281a201a40101032720062158203281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a002845829a201276761646472657373581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e960058204965ab8cc1445ff826d4b33eeae14c251a044478c155e92270665cbfa919281c5840d0b040b6a8bf8cb04dac5b8d893ef0509ed98d37c96da6ee92593d390d02d2b5580bffb11c6a95f70498f7545b0c6ab96616b8b8e2bebc2e616e2ef190f0c807"
+      },
+      {
+        "blockHeight": 1002,
+        "blockIndex": 0,
+        "slot": 100000040,
+        "txHash": null,
+        "metadatumHex": "a3000201a5018201581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e960280038102041a05f5e128075820f585ae6b4d497fc550370014a055baad8839884780b18816606d1d6655d431ec0281a201a40101032720062158203281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a002845829a201276761646472657373581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96005820bb847955f9c816cf84a2183644f3f7f9908814bf37bb502c585e9bf4d312a4e358403ebb7b299f21c621a5f87dd41f5d3b7700d322a7d898e57c7ad4f093d65320946dbf1e52e3f53cd086e3bb55bdc94dcb109be07db6fd82a8e27a3de4caf2e408"
+      }
+    ]
+  },
+  "expect": {
+    "steps": [
+      {
+        "outcome": "valid",
+        "reasonCode": null,
+        "rules": [],
+        "record": {
+          "version": 2,
+          "scope": {
+            "type": 1,
+            "id": "27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96"
+          },
+          "method": 2,
+          "featureSet": [],
+          "nonce": 100000000,
+          "oracleUri": null,
+          "cipDetails": null,
+          "calidus": {
+            "key": "1924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf605",
+            "id": "calidus15xs84wagrn5t74paxr3rpkt4utrye32w9tv3uygx3md48sc6ae7gc",
+            "revokes": false
+          },
+          "ignored": [],
+          "dropped": []
+        }
+      },
+      {
+        "outcome": "valid",
+        "reasonCode": null,
+        "rules": [],
+        "record": {
+          "version": 2,
+          "scope": {
+            "type": 1,
+            "id": "27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96"
+          },
+          "method": 2,
+          "featureSet": [],
+          "nonce": 100000020,
+          "oracleUri": null,
+          "cipDetails": null,
+          "calidus": {
+            "key": "0000000000000000000000000000000000000000000000000000000000000000",
+            "id": null,
+            "revokes": true
+          },
+          "ignored": [],
+          "dropped": []
+        }
+      },
+      {
+        "outcome": "valid",
+        "reasonCode": null,
+        "rules": [],
+        "record": {
+          "version": 2,
+          "scope": {
+            "type": 1,
+            "id": "27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96"
+          },
+          "method": 2,
+          "featureSet": [],
+          "nonce": 100000040,
+          "oracleUri": null,
+          "cipDetails": null,
+          "calidus": {
+            "key": "f585ae6b4d497fc550370014a055baad8839884780b18816606d1d6655d431ec",
+            "id": "calidus15xpqlyyjn4quckm44yl4k8zje0yhnpttrgy2v5uz07cyqzgakmckh",
+            "revokes": false
+          },
+          "ignored": [],
+          "dropped": []
+        }
+      }
+    ],
+    "finalState": [
+      {
+        "scope": {
+          "type": 1,
+          "id": "27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96"
+        },
+        "highestNonce": 100000040,
+        "activeStep": 2,
+        "calidus": {
+          "status": "active",
+          "key": "f585ae6b4d497fc550370014a055baad8839884780b18816606d1d6655d431ec",
+          "id": "calidus15xpqlyyjn4quckm44yl4k8zje0yhnpttrgy2v5uz07cyqzgakmckh"
+        }
+      }
+    ]
+  },
+  "derivation": {
+    "base": null,
+    "mutation": null,
+    "target": "STA-007",
+    "resigned": true,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

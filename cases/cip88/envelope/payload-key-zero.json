@@ -1,0 +1,84 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/envelope/payload-key-zero",
+  "feature": "cip88.envelope",
+  "kind": "validate",
+  "question": "Does the validator ignore and report payload key 0, which the payload does not define?",
+  "questions": [
+    "verdict"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "calidus-0",
+        "publicKeyHex": "1924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf605",
+        "keyHashHex": "a07abba81ce8bf543d30e230d975e2c64cc54e2ad91e11068edb53c3"
+      },
+      {
+        "label": "pool-cold-0",
+        "publicKeyHex": "3281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a0",
+        "keyHashHex": "27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000201a60001018201581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e960280038102041a05f5e1000758201924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf6050281a201a40101032720062158203281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a002845829a201276761646472657373581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96005820b0e3bbf8cd9c062a5a3fcb2b48750d73400f9e97e55aefd7fc4da046b763337558406ff406dad5989294d13f66422373d78925f610b147c20784fd4f265b3b4e7c865c12b1e1e0ec33f223bf87b71e57433089ee138092f973e022817dde054fd30a"
+      }
+    ]
+  },
+  "expect": {
+    "outcome": "valid",
+    "reasonCode": null,
+    "rules": [
+      "PAY-008"
+    ],
+    "record": {
+      "version": 2,
+      "scope": {
+        "type": 1,
+        "id": "27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96"
+      },
+      "method": 2,
+      "featureSet": [],
+      "nonce": 100000000,
+      "oracleUri": null,
+      "cipDetails": null,
+      "calidus": {
+        "key": "1924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf605",
+        "id": "calidus15xs84wagrn5t74paxr3rpkt4utrye32w9tv3uygx3md48sc6ae7gc",
+        "revokes": false
+      },
+      "ignored": [
+        {
+          "path": [
+            1,
+            0
+          ],
+          "reasonCode": "UNKNOWN_PAYLOAD_KEY"
+        }
+      ],
+      "dropped": []
+    }
+  },
+  "derivation": {
+    "base": "cip88/base/v2-pool-cose",
+    "mutation": "Insert payload key 0 holding 1 before key 1.",
+    "target": "PAY-008",
+    "resigned": true,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

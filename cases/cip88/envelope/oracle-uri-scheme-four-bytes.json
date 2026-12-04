@@ -1,0 +1,77 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/envelope/oracle-uri-scheme-four-bytes",
+  "feature": "cip88.envelope",
+  "kind": "validate",
+  "question": "Does the validator drop an oracle URI whose scheme is 4 bytes, shorter than the CDDL allows?",
+  "questions": [
+    "verdict"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "policy-0",
+        "publicKeyHex": "e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f41",
+        "keyHashHex": "44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df398"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000201a5018300581cb631d15150f976a53e20a3b74a9bfe0e9c5e8befc08441279ed5aa908158208200581c44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df39802811819038102041a05f5e10005826469706673783b62616679626569676479727a74357366703775646d37687537367568377932366e6633656675796c71616266336f636c67747179353566627a64690281a201a4010103272006215820e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f4102845829a201276761646472657373581c44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df398005820524b30cbd14b64112ba2fc8918327f0ecd7f095dae4624a95747bf01db8bb5cd58407f562fb1a2c13189e03346909649ec6209dde5ba77c39c247cec9f04c303f8d023d962af476fd8d712cecd9b29692e23c806ed48a3a0265b84ad0dc45b179e0c"
+      }
+    ]
+  },
+  "expect": {
+    "outcome": "valid",
+    "reasonCode": null,
+    "rules": [
+      "PAY-009"
+    ],
+    "record": {
+      "version": 2,
+      "scope": {
+        "type": 0,
+        "id": "b631d15150f976a53e20a3b74a9bfe0e9c5e8befc08441279ed5aa90"
+      },
+      "method": 2,
+      "featureSet": [
+        25
+      ],
+      "nonce": 100000000,
+      "oracleUri": null,
+      "cipDetails": null,
+      "calidus": null,
+      "ignored": [],
+      "dropped": [
+        {
+          "path": [
+            1,
+            5
+          ],
+          "reasonCode": "ORACLE_URI_DROPPED"
+        }
+      ]
+    }
+  },
+  "derivation": {
+    "base": "cip88/base/v2-native-cose",
+    "mutation": "Add payload key 5 holding [\"ipfs\", \"bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi\"].",
+    "target": "PAY-009",
+    "resigned": true,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

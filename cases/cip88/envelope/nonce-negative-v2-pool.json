@@ -1,0 +1,58 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/envelope/nonce-negative-v2-pool",
+  "feature": "cip88.envelope",
+  "kind": "validate",
+  "question": "Does the validator refuse a version-2 stake-pool registration whose nonce is -5804080, the negative value mainnet pool registrations carry?",
+  "questions": [
+    "verdict"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "calidus-0",
+        "publicKeyHex": "1924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf605",
+        "keyHashHex": "a07abba81ce8bf543d30e230d975e2c64cc54e2ad91e11068edb53c3"
+      },
+      {
+        "label": "pool-cold-0",
+        "publicKeyHex": "3281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a0",
+        "keyHashHex": "27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000201a5018201581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e960280038102043a0058902f0758201924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf6050281a201a40101032720062158203281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a002845829a201276761646472657373581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e960058200602eb66ddb1c9154d8b2fa1a32839081cc711942aacf80ee062c42e550af57c584062773ae035e1c2614b80f6d1bef25c70b3421d72fa9039233073b0142b9b7bb12a7865cb09493737059eb136e5add3f70d0b4fdc2efa9d9bdbdd7a60ad30d007"
+      }
+    ]
+  },
+  "expect": {
+    "outcome": "invalid",
+    "reasonCode": "NONCE_NOT_UINT",
+    "rules": [
+      "PAY-006"
+    ],
+    "record": null
+  },
+  "derivation": {
+    "base": "cip88/base/v2-pool-cose",
+    "mutation": "Set the nonce to -5804080.",
+    "target": "PAY-006",
+    "resigned": true,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

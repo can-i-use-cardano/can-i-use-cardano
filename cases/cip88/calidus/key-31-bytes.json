@@ -1,0 +1,58 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/calidus/key-31-bytes",
+  "feature": "cip88.calidus",
+  "kind": "validate",
+  "question": "Does the validator refuse a Calidus key of 31 bytes?",
+  "questions": [
+    "verdict"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "calidus-0",
+        "publicKeyHex": "1924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf605",
+        "keyHashHex": "a07abba81ce8bf543d30e230d975e2c64cc54e2ad91e11068edb53c3"
+      },
+      {
+        "label": "pool-cold-0",
+        "publicKeyHex": "3281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a0",
+        "keyHashHex": "27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000201a5018201581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e960280038102041a05f5e10007581f1924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf60281a201a40101032720062158203281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a002845829a201276761646472657373581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96005820f4b8706b61107117375e306525fc041d0cf0d4f6b0a09ef42e47f58f4ac10b835840c70fab7f8a16b9672ea7db72ed00e7e25692d5cac5af0796cea238fa8ba162711fd668b8fb0ccbd8dd59d98726feb03c3e503dff7d95ce0a6317ef1634664d02"
+      }
+    ]
+  },
+  "expect": {
+    "outcome": "invalid",
+    "reasonCode": "CALIDUS_KEY_MALFORMED",
+    "rules": [
+      "PAY-007"
+    ],
+    "record": null
+  },
+  "derivation": {
+    "base": "cip88/base/v2-pool-cose",
+    "mutation": "Remove the last byte of the Calidus key.",
+    "target": "PAY-007",
+    "resigned": true,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

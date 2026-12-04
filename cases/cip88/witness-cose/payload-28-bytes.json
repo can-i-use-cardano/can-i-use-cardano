@@ -1,0 +1,58 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/witness-cose/payload-28-bytes",
+  "feature": "cip88.witness-cose",
+  "kind": "validate",
+  "question": "Does the validator refuse a COSE payload of 28 bytes, the blake2b-224 hash a hashed flag of 1 implies?",
+  "questions": [
+    "verdict"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "calidus-0",
+        "publicKeyHex": "1924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf605",
+        "keyHashHex": "a07abba81ce8bf543d30e230d975e2c64cc54e2ad91e11068edb53c3"
+      },
+      {
+        "label": "pool-cold-0",
+        "publicKeyHex": "3281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a0",
+        "keyHashHex": "27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000201a5018201581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e960280038102041a05f5e1000758201924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf6050281a201a40101032720062158203281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a002845829a201276761646472657373581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e9600581c8836cf3219dcb56698d7b9371d50eb50808490ed306c609f84c8868e58405176b31b488c6f6f8aa51b10bfded05877a5fa119885eb394225279d06fa6e3ff89487a8d952079f907e71b48bab953b0dd38f076f4d0db88245133522878f04"
+      }
+    ]
+  },
+  "expect": {
+    "outcome": "invalid",
+    "reasonCode": "COSE_SIGN1_MALFORMED",
+    "rules": [
+      "WIT-009"
+    ],
+    "record": null
+  },
+  "derivation": {
+    "base": "cip88/base/v2-pool-cose",
+    "mutation": "Set the COSE payload of witness 0 to blake2b-224 of the payload bytes.",
+    "target": "WIT-009",
+    "resigned": true,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

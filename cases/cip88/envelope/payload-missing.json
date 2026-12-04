@@ -1,0 +1,53 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/envelope/payload-missing",
+  "feature": "cip88.envelope",
+  "kind": "validate",
+  "question": "Does the validator refuse a registration without key 1?",
+  "questions": [
+    "verdict"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "policy-0",
+        "publicKeyHex": "e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f41",
+        "keyHashHex": "44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df398"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a200010281825820e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f415840fe92d7c4a7d3e193d7ac2424234fb170d6e928532a9bef4be4d2409687c4f88e3820b9de97e5106686b2db6b358066c1705b1bb41a127178a1c0899384145502"
+      }
+    ]
+  },
+  "expect": {
+    "outcome": "invalid",
+    "reasonCode": "PAYLOAD_MISSING",
+    "rules": [
+      "PAY-001"
+    ],
+    "record": null
+  },
+  "derivation": {
+    "base": "cip88/base/v1-native-sig",
+    "mutation": "Remove registration key 1.",
+    "target": "PAY-001",
+    "resigned": true,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

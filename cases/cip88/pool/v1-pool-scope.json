@@ -1,0 +1,58 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/pool/v1-pool-scope",
+  "feature": "cip88.envelope",
+  "kind": "validate",
+  "question": "Does the validator return unsupported for a stake-pool scope in a version-1 registration?",
+  "questions": [
+    "verdict"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "calidus-0",
+        "publicKeyHex": "1924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf605",
+        "keyHashHex": "a07abba81ce8bf543d30e230d975e2c64cc54e2ad91e11068edb53c3"
+      },
+      {
+        "label": "pool-cold-0",
+        "publicKeyHex": "3281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a0",
+        "keyHashHex": "27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000101a5018201581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e960280038100041a05f5e1000758201924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf60502818258203281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a058401ae463be3d71d48500e1f0c8ba32184f900d1b28607425427fbeaf324815c32d5033ed8b96db8c98693c994db4c0229526366e0af4655d6b865921e473c13f04"
+      }
+    ]
+  },
+  "expect": {
+    "outcome": "unsupported",
+    "reasonCode": "SCOPE_TYPE_UNSUPPORTED",
+    "rules": [
+      "SCP-002"
+    ],
+    "record": null
+  },
+  "derivation": {
+    "base": "cip88/base/v2-pool-method-0",
+    "mutation": "Set key 0 to 1.",
+    "target": "SCP-002",
+    "resigned": true,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

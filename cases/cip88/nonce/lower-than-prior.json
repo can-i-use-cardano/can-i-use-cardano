@@ -1,0 +1,75 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/nonce/lower-than-prior",
+  "feature": "cip88.nonce",
+  "kind": "validate",
+  "question": "Does the validator refuse a registration whose nonce is below the highest earlier valid nonce of its scope?",
+  "questions": [
+    "verdict"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "policy-0",
+        "publicKeyHex": "e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f41",
+        "keyHashHex": "44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df398"
+      }
+    ],
+    "priorState": [
+      {
+        "scope": {
+          "type": 0,
+          "id": "b631d15150f976a53e20a3b74a9bfe0e9c5e8befc08441279ed5aa90"
+        },
+        "highestNonce": 100000000,
+        "activeStep": 0,
+        "calidus": {
+          "status": "none",
+          "key": null,
+          "id": null
+        }
+      }
+    ],
+    "priorSteps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000101a4018300581cb631d15150f976a53e20a3b74a9bfe0e9c5e8befc08441279ed5aa908158208200581c44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df39802811819038100041a05f5e1000281825820e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f415840f958b030ca891e39417041a85711cf13dc4844a330c10dfbc947a9580721f12a8afef7e901f089a05d86c5a94948f7f4afcdfb0277c9500512a5e7ae7acc4907"
+      }
+    ]
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1001,
+        "blockIndex": 0,
+        "slot": 100000020,
+        "txHash": null,
+        "metadatumHex": "a3000101a4018300581cb631d15150f976a53e20a3b74a9bfe0e9c5e8befc08441279ed5aa908158208200581c44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df39802811819038100041a05f5e0ff0281825820e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f415840585f08dbab0631453b1cfe9399f7d0226744ae1ede6dcd90956e069b743c9c491de1715e6b71b90a88204679d118ffba521d0c6bd066dbaa670f9800e35e4c08"
+      }
+    ]
+  },
+  "expect": {
+    "outcome": "invalid",
+    "reasonCode": "NONCE_NOT_INCREASING",
+    "rules": [
+      "NON-001"
+    ],
+    "record": null
+  },
+  "derivation": {
+    "base": "cip88/base/v1-native-sig",
+    "mutation": "Set the nonce to 99999999 and judge it after a prior state in which the base is the active registration.",
+    "target": "NON-001",
+    "resigned": true,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

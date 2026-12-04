@@ -1,0 +1,58 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/witness-cose/array-witness-under-method-2",
+  "feature": "cip88.envelope",
+  "kind": "validate",
+  "question": "Does the validator refuse a version-1 array witness under method 2?",
+  "questions": [
+    "verdict"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "calidus-0",
+        "publicKeyHex": "1924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf605",
+        "keyHashHex": "a07abba81ce8bf543d30e230d975e2c64cc54e2ad91e11068edb53c3"
+      },
+      {
+        "label": "pool-cold-0",
+        "publicKeyHex": "3281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a0",
+        "keyHashHex": "27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000201a5018201581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e960280038102041a05f5e1000758201924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf60502818258203281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a058407b84d4cc37c13dc6e27d1c117f9266474e6cf5714914b1f5738958ec0378c7a81460083ffe2e18b7efab7f22b8876ba08329bde8eeaf894ddbfe645666f91804"
+      }
+    ]
+  },
+  "expect": {
+    "outcome": "invalid",
+    "reasonCode": "WITNESS_FORM_MISMATCH",
+    "rules": [
+      "WIT-003"
+    ],
+    "record": null
+  },
+  "derivation": {
+    "base": "cip88/base/v2-pool-cose",
+    "mutation": "Replace witness 0 with an array witness from the same key.",
+    "target": "WIT-003",
+    "resigned": true,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

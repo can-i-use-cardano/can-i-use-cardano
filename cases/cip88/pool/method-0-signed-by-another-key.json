@@ -1,0 +1,63 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/pool/method-0-signed-by-another-key",
+  "feature": "cip88.pool",
+  "kind": "validate",
+  "question": "Does the validator refuse a method-0 stake-pool registration signed by a key other than the cold key?",
+  "questions": [
+    "verdict"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "calidus-0",
+        "publicKeyHex": "1924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf605",
+        "keyHashHex": "a07abba81ce8bf543d30e230d975e2c64cc54e2ad91e11068edb53c3"
+      },
+      {
+        "label": "outsider-0",
+        "publicKeyHex": "3d2d70d095955e1163d12fd279c9c2e8ec54d946dfc86928a01ef4d78ac60dce",
+        "keyHashHex": "fb1eb1e49436b0a3c1e59411341935a802934e0950df0aabf69b5701"
+      },
+      {
+        "label": "pool-cold-0",
+        "publicKeyHex": "3281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a0",
+        "keyHashHex": "27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000201a5018201581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e960280038100041a05f5e1000758201924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf60502818258203d2d70d095955e1163d12fd279c9c2e8ec54d946dfc86928a01ef4d78ac60dce5840e11ec4e41db40b83a503be460f55c963823cea27692545c83f1d89a4f6260b609fe303a8e21680b854356cc722be880b2db58e7e489d5874e3b549acce131109"
+      }
+    ]
+  },
+  "expect": {
+    "outcome": "invalid",
+    "reasonCode": "POOL_COLD_KEY_MISSING",
+    "rules": [
+      "AUT-001"
+    ],
+    "record": null
+  },
+  "derivation": {
+    "base": "cip88/base/v2-pool-method-0",
+    "mutation": "Replace witness 0 with an array witness from outsider-0.",
+    "target": "AUT-001",
+    "resigned": true,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

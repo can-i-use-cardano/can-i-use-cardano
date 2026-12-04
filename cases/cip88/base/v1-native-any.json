@@ -1,0 +1,72 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/base/v1-native-any",
+  "feature": "cip88.native-script",
+  "kind": "validate",
+  "question": "Does the validator accept an any-of script signed by its second key alone?",
+  "questions": [
+    "verdict"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "policy-0",
+        "publicKeyHex": "e8bd9aeea08338dc50920d11c927d2cfa689e5f5e9d065be008353cfbee18f41",
+        "keyHashHex": "44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df398"
+      },
+      {
+        "label": "policy-1",
+        "publicKeyHex": "84b906ccb729f1bfbd86bcce385de7449b0ee12989302a08d99aa882006378fe",
+        "keyHashHex": "946f8c9af63a2d51552b0c899e8bb810049a1b1e4d57f591e6b3c85b"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000101a4018300581cf95a90a0b90be9675806a87d9914ef90007ab0973735c2d266103d2e8258408202828200581c44f6c1a1df80c5d5667b31cf279a31cde7e7651fa4566ed1576df3988200581c946f8c9af63a2d51552b0c899e8bb810049a1b1e4d57f591e643b3c85b02811819038100041a05f5e100028182582084b906ccb729f1bfbd86bcce385de7449b0ee12989302a08d99aa882006378fe5840d27b5f431833ab7e14db59880b515ce5745f58b0c3fdcd9b797002687243ddc91d061f9d1eca97e6938f0731ce27b9f0aab834bb114b7d9a6c33a8947a76050c"
+      }
+    ]
+  },
+  "expect": {
+    "outcome": "valid",
+    "reasonCode": null,
+    "rules": [],
+    "record": {
+      "version": 1,
+      "scope": {
+        "type": 0,
+        "id": "f95a90a0b90be9675806a87d9914ef90007ab0973735c2d266103d2e"
+      },
+      "method": 0,
+      "featureSet": [
+        25
+      ],
+      "nonce": 100000000,
+      "oracleUri": null,
+      "cipDetails": null,
+      "calidus": null,
+      "ignored": [],
+      "dropped": []
+    }
+  },
+  "derivation": {
+    "base": null,
+    "mutation": null,
+    "target": null,
+    "resigned": true,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

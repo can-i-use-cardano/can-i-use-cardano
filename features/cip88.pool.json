@@ -1,0 +1,45 @@
+{
+  "formatVersion": 1,
+  "id": "cip88.pool",
+  "title": "CIP-151 stake-pool scope",
+  "description": "A stake-pool registration: the pool scope shape, and authority from a witness whose key hashes to the pool id.",
+  "spec": "https://github.com/cardano-foundation/CIPs/blob/5674581/CIP-0151/README.md",
+  "status": "Active",
+  "links": [
+    {
+      "url": "https://github.com/cardano-foundation/CIPs/blob/5674581/CIP-0088/README.md",
+      "title": "CIP-88"
+    }
+  ],
+  "categories": [
+    "Metadata"
+  ],
+  "notes": "",
+  "questions": [
+    "verdict",
+    "state"
+  ],
+  "network": [
+    "preprod"
+  ],
+  "rules": [
+    "AUT-001",
+    "PAY-012",
+    "SCP-008"
+  ],
+  "cases": [
+    "cip88/base/v2-pool-cose",
+    "cip88/base/v2-pool-cose-calidus-zero-key",
+    "cip88/base/v2-pool-cose-explicit-witness-type",
+    "cip88/base/v2-pool-cose-no-calidus",
+    "cip88/base/v2-pool-cose-protected-address-first",
+    "cip88/base/v2-pool-method-0",
+    "cip88/pool/method-0-signed-by-another-key",
+    "cip88/pool/non-empty-feature-set",
+    "cip88/pool/pool-id-bech32-text",
+    "cip88/pool/pool-scope-three-elements",
+    "cip88/pool/signed-by-another-pool",
+    "cip88/pool/signed-by-calidus-key",
+    "cip88/sequence/pool-claims-policy-id"
+  ]
+}

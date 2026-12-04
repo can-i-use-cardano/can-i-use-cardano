@@ -1,0 +1,130 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/sequence/calidus-rotation",
+  "feature": "cip88.calidus",
+  "kind": "sequence",
+  "question": "Does the validator make the Calidus key of the latest valid registration the active one?",
+  "questions": [
+    "verdict",
+    "state"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "calidus-0",
+        "publicKeyHex": "1924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf605",
+        "keyHashHex": "a07abba81ce8bf543d30e230d975e2c64cc54e2ad91e11068edb53c3"
+      },
+      {
+        "label": "calidus-1",
+        "publicKeyHex": "f585ae6b4d497fc550370014a055baad8839884780b18816606d1d6655d431ec",
+        "keyHashHex": "820f90929d41cc5b75a93f5b1c52cbc979856b1a08a653827fb04009"
+      },
+      {
+        "label": "pool-cold-0",
+        "publicKeyHex": "3281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a0",
+        "keyHashHex": "27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000201a5018201581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e960280038102041a05f5e1000758201924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf6050281a201a40101032720062158203281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a002845829a201276761646472657373581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e9600582002c28d522a1c6db6e1d6893edd3e46aaae497238d9435443f95b9639b81d07d358409b4f081a4a7b2d533345d8f69298de9bd0f5e154c1dcf87583fcd7ca95cdec0f0e22dad55d2a3ef3c3ee58941e11e603a782d8745ddecc842f6ed1cab3ef3804"
+      },
+      {
+        "blockHeight": 1001,
+        "blockIndex": 0,
+        "slot": 100000020,
+        "txHash": null,
+        "metadatumHex": "a3000201a5018201581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e960280038102041a05f5e114075820f585ae6b4d497fc550370014a055baad8839884780b18816606d1d6655d431ec0281a201a40101032720062158203281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a002845829a201276761646472657373581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96005820dec2ea1d25e1f11935bf5f308ddb45feaf78226cd24915ef0f490777f67a7e2f5840b9f6cf2b2c7b68618eb2b828a779c12f6d54503ed7a6245326562bb070971b98bf4ca71dd4db951d68867bb760be2510dc70c1bd935af3e62a3619160c518d05"
+      }
+    ]
+  },
+  "expect": {
+    "steps": [
+      {
+        "outcome": "valid",
+        "reasonCode": null,
+        "rules": [],
+        "record": {
+          "version": 2,
+          "scope": {
+            "type": 1,
+            "id": "27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96"
+          },
+          "method": 2,
+          "featureSet": [],
+          "nonce": 100000000,
+          "oracleUri": null,
+          "cipDetails": null,
+          "calidus": {
+            "key": "1924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf605",
+            "id": "calidus15xs84wagrn5t74paxr3rpkt4utrye32w9tv3uygx3md48sc6ae7gc",
+            "revokes": false
+          },
+          "ignored": [],
+          "dropped": []
+        }
+      },
+      {
+        "outcome": "valid",
+        "reasonCode": null,
+        "rules": [],
+        "record": {
+          "version": 2,
+          "scope": {
+            "type": 1,
+            "id": "27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96"
+          },
+          "method": 2,
+          "featureSet": [],
+          "nonce": 100000020,
+          "oracleUri": null,
+          "cipDetails": null,
+          "calidus": {
+            "key": "f585ae6b4d497fc550370014a055baad8839884780b18816606d1d6655d431ec",
+            "id": "calidus15xpqlyyjn4quckm44yl4k8zje0yhnpttrgy2v5uz07cyqzgakmckh",
+            "revokes": false
+          },
+          "ignored": [],
+          "dropped": []
+        }
+      }
+    ],
+    "finalState": [
+      {
+        "scope": {
+          "type": 1,
+          "id": "27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96"
+        },
+        "highestNonce": 100000020,
+        "activeStep": 1,
+        "calidus": {
+          "status": "active",
+          "key": "f585ae6b4d497fc550370014a055baad8839884780b18816606d1d6655d431ec",
+          "id": "calidus15xpqlyyjn4quckm44yl4k8zje0yhnpttrgy2v5uz07cyqzgakmckh"
+        }
+      }
+    ]
+  },
+  "derivation": {
+    "base": null,
+    "mutation": null,
+    "target": "STA-005",
+    "resigned": true,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

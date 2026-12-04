@@ -1,0 +1,58 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/envelope/nonce-negative-v2-pool-method-0",
+  "feature": "cip88.envelope",
+  "kind": "validate",
+  "question": "Does the validator refuse a negative nonce in a version-2 stake-pool registration with method 0?",
+  "questions": [
+    "verdict"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "calidus-0",
+        "publicKeyHex": "1924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf605",
+        "keyHashHex": "a07abba81ce8bf543d30e230d975e2c64cc54e2ad91e11068edb53c3"
+      },
+      {
+        "label": "pool-cold-0",
+        "publicKeyHex": "3281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a0",
+        "keyHashHex": "27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a3000201a5018201581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96028003810004200758201924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf60502818258203281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a0584072d7c52e8c80918e2192d0911c1a2e7e287bd05b830cbb364ef0b5e847ac526a6b765a041b56ea7470bbf8730e0f0af2fe830e2f639b27b8b09de23aa6e36f01"
+      }
+    ]
+  },
+  "expect": {
+    "outcome": "invalid",
+    "reasonCode": "NONCE_NOT_UINT",
+    "rules": [
+      "PAY-006"
+    ],
+    "record": null
+  },
+  "derivation": {
+    "base": "cip88/base/v2-pool-method-0",
+    "mutation": "Set the nonce to -1.",
+    "target": "PAY-006",
+    "resigned": true,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

@@ -1,0 +1,58 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/envelope/payload-under-text-key",
+  "feature": "cip88.envelope",
+  "kind": "validate",
+  "question": "Does the validator refuse a registration whose payload is under the text key \"1\", as mainnet carries?",
+  "questions": [
+    "verdict"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [
+      {
+        "label": "calidus-0",
+        "publicKeyHex": "1924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf605",
+        "keyHashHex": "a07abba81ce8bf543d30e230d975e2c64cc54e2ad91e11068edb53c3"
+      },
+      {
+        "label": "pool-cold-0",
+        "publicKeyHex": "3281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a0",
+        "keyHashHex": "27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e96"
+      }
+    ],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1000,
+        "blockIndex": 0,
+        "slot": 100000000,
+        "txHash": null,
+        "metadatumHex": "a300026131a5018201581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e960280038102041a05f5e1000758201924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf6050281a201a40101032720062158203281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a002845829a201276761646472657373581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e960058200e5751c026e543b2e8ab2eb06099daa1d1e5df47778f7787faab45cdf12fe3a8584098da047c430d39d135f8444295ebd1278969fdeb7d9d77627a40d24f923085c93e4fdcdbb01e25370cf30de4da3575a56f319e190e2ad699273c0954630ff30e"
+      }
+    ]
+  },
+  "expect": {
+    "outcome": "invalid",
+    "reasonCode": "PAYLOAD_MISSING",
+    "rules": [
+      "PAY-001"
+    ],
+    "record": null
+  },
+  "derivation": {
+    "base": "cip88/base/v2-pool-cose",
+    "mutation": "Replace registration key 1 with the text key \"1\".",
+    "target": "PAY-001",
+    "resigned": true,
+    "encodingVariants": []
+  },
+  "onchain": []
+}

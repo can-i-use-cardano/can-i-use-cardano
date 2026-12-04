@@ -1,0 +1,10 @@
+{
+  "formatVersion": 1,
+  "variants": {
+    "indefinite-length-array": [],
+    "indefinite-length-map": [],
+    "chunked-byte-string": [],
+    "chunked-text-string": [],
+    "non-shortest-head": []
+  }
+}

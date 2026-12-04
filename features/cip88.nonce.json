@@ -1,0 +1,45 @@
+{
+  "formatVersion": 1,
+  "id": "cip88.nonce",
+  "title": "CIP-88 nonce and state",
+  "description": "The nonce sequence of each scope and the state valid registrations leave, in chain order.",
+  "spec": "https://github.com/cardano-foundation/CIPs/blob/5674581/CIP-0088/README.md",
+  "status": "Active",
+  "links": [
+    {
+      "url": "https://github.com/cardano-foundation/CIPs/blob/5674581/CIP-0151/README.md",
+      "title": "CIP-151"
+    }
+  ],
+  "categories": [
+    "Metadata"
+  ],
+  "notes": "",
+  "questions": [
+    "verdict",
+    "state"
+  ],
+  "network": [
+    "preprod"
+  ],
+  "rules": [
+    "NON-001",
+    "STA-001",
+    "STA-002",
+    "STA-003",
+    "STA-004"
+  ],
+  "cases": [
+    "cip88/nonce/equal-to-prior",
+    "cip88/nonce/lower-than-prior",
+    "cip88/sequence/forged-calidus-not-applied",
+    "cip88/sequence/invalid-does-not-raise-bar",
+    "cip88/sequence/nonce-equal",
+    "cip88/sequence/nonce-increasing",
+    "cip88/sequence/nonce-lower",
+    "cip88/sequence/nonce-maximal",
+    "cip88/sequence/same-block-order",
+    "cip88/sequence/scopes-are-independent",
+    "cip88/sequence/v1-then-v2"
+  ]
+}

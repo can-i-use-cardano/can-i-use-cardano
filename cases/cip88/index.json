@@ -1,0 +1,2200 @@
+{
+  "formatVersion": 1,
+  "generator": "cip88-generator@0.1.0",
+  "reference": "c7c436538df12b9ee7a8880c388ec21a5838dd18",
+  "rulesVersion": 1,
+  "caseCount": 223,
+  "byKind": {
+    "validate": 207,
+    "sequence": 16,
+    "chain": 0,
+    "produce": 0
+  },
+  "digest": "4d12df2ccc6d17d2bee556c1dfaf92a964d61650ddd4cdc612fd820c89a74911",
+  "cases": [
+    {
+      "id": "cip88/base/v1-feature-set-repeats",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/base/v1-feature-set-repeats.json",
+      "rules": [],
+      "pending": false
+    },
+    {
+      "id": "cip88/base/v1-native-all",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/base/v1-native-all.json",
+      "rules": [],
+      "pending": false
+    },
+    {
+      "id": "cip88/base/v1-native-any",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/base/v1-native-any.json",
+      "rules": [],
+      "pending": false
+    },
+    {
+      "id": "cip88/base/v1-native-at-least",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/base/v1-native-at-least.json",
+      "rules": [],
+      "pending": false
+    },
+    {
+      "id": "cip88/base/v1-native-deepest-nesting",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/base/v1-native-deepest-nesting.json",
+      "rules": [],
+      "pending": false
+    },
+    {
+      "id": "cip88/base/v1-native-hex-text",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/base/v1-native-hex-text.json",
+      "rules": [],
+      "pending": false
+    },
+    {
+      "id": "cip88/base/v1-native-indefinite-script",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/base/v1-native-indefinite-script.json",
+      "rules": [],
+      "pending": false
+    },
+    {
+      "id": "cip88/base/v1-native-multi-chunk",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/base/v1-native-multi-chunk.json",
+      "rules": [],
+      "pending": false
+    },
+    {
+      "id": "cip88/base/v1-native-nested",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/base/v1-native-nested.json",
+      "rules": [],
+      "pending": false
+    },
+    {
+      "id": "cip88/base/v1-native-no-version-key",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/base/v1-native-no-version-key.json",
+      "rules": [],
+      "pending": false
+    },
+    {
+      "id": "cip88/base/v1-native-repeated-key",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/base/v1-native-repeated-key.json",
+      "rules": [],
+      "pending": false
+    },
+    {
+      "id": "cip88/base/v1-native-sig",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/base/v1-native-sig.json",
+      "rules": [],
+      "pending": false
+    },
+    {
+      "id": "cip88/base/v1-native-time-locks",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/base/v1-native-time-locks.json",
+      "rules": [],
+      "pending": false
+    },
+    {
+      "id": "cip88/base/v2-native-cose",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/base/v2-native-cose.json",
+      "rules": [],
+      "pending": false
+    },
+    {
+      "id": "cip88/base/v2-native-cose-calidus-key",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/base/v2-native-cose-calidus-key.json",
+      "rules": [],
+      "pending": false
+    },
+    {
+      "id": "cip88/base/v2-native-cose-hex-text",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/base/v2-native-cose-hex-text.json",
+      "rules": [],
+      "pending": false
+    },
+    {
+      "id": "cip88/base/v2-native-method-0",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/base/v2-native-method-0.json",
+      "rules": [],
+      "pending": false
+    },
+    {
+      "id": "cip88/base/v2-negative-keys-ordered",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/base/v2-negative-keys-ordered.json",
+      "rules": [],
+      "pending": false
+    },
+    {
+      "id": "cip88/base/v2-pool-cose",
+      "kind": "validate",
+      "feature": "cip88.pool",
+      "path": "cases/cip88/base/v2-pool-cose.json",
+      "rules": [],
+      "pending": false
+    },
+    {
+      "id": "cip88/base/v2-pool-cose-calidus-zero-key",
+      "kind": "validate",
+      "feature": "cip88.pool",
+      "path": "cases/cip88/base/v2-pool-cose-calidus-zero-key.json",
+      "rules": [],
+      "pending": false
+    },
+    {
+      "id": "cip88/base/v2-pool-cose-explicit-witness-type",
+      "kind": "validate",
+      "feature": "cip88.pool",
+      "path": "cases/cip88/base/v2-pool-cose-explicit-witness-type.json",
+      "rules": [],
+      "pending": false
+    },
+    {
+      "id": "cip88/base/v2-pool-cose-no-calidus",
+      "kind": "validate",
+      "feature": "cip88.pool",
+      "path": "cases/cip88/base/v2-pool-cose-no-calidus.json",
+      "rules": [],
+      "pending": false
+    },
+    {
+      "id": "cip88/base/v2-pool-cose-protected-address-first",
+      "kind": "validate",
+      "feature": "cip88.pool",
+      "path": "cases/cip88/base/v2-pool-cose-protected-address-first.json",
+      "rules": [],
+      "pending": false
+    },
+    {
+      "id": "cip88/base/v2-pool-method-0",
+      "kind": "validate",
+      "feature": "cip88.pool",
+      "path": "cases/cip88/base/v2-pool-method-0.json",
+      "rules": [],
+      "pending": false
+    },
+    {
+      "id": "cip88/base/v2-text-key-skipped-by-order",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/base/v2-text-key-skipped-by-order.json",
+      "rules": [],
+      "pending": false
+    },
+    {
+      "id": "cip88/calidus/key-31-bytes",
+      "kind": "validate",
+      "feature": "cip88.calidus",
+      "path": "cases/cip88/calidus/key-31-bytes.json",
+      "rules": [
+        "PAY-007"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/calidus/key-64-bytes",
+      "kind": "validate",
+      "feature": "cip88.calidus",
+      "path": "cases/cip88/calidus/key-64-bytes.json",
+      "rules": [
+        "PAY-007"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/calidus/key-hex-text",
+      "kind": "validate",
+      "feature": "cip88.calidus",
+      "path": "cases/cip88/calidus/key-hex-text.json",
+      "rules": [
+        "PAY-007"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/calidus/text-key-seven",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/calidus/text-key-seven.json",
+      "rules": [
+        "PAY-008"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/calidus/v1-key-7-ignored",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/calidus/v1-key-7-ignored.json",
+      "rules": [
+        "PAY-008"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/calidus/v1-key-7-malformed-ignored",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/calidus/v1-key-7-malformed-ignored.json",
+      "rules": [
+        "PAY-008"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/byte-string-65-bytes",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/byte-string-65-bytes.json",
+      "rules": [
+        "DEC-002"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/bytes-key-registration",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/bytes-key-registration.json",
+      "rules": [
+        "ENV-003"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/chunked-byte-strings",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/chunked-byte-strings.json",
+      "rules": [
+        "DEC-004"
+      ],
+      "pending": true
+    },
+    {
+      "id": "cip88/envelope/cip-details-duplicate-cip-v1",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/cip-details-duplicate-cip-v1.json",
+      "rules": [
+        "PAY-010"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/cip-details-duplicate-key-v1",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/cip-details-duplicate-key-v1.json",
+      "rules": [
+        "PAY-010"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/cip-details-duplicate-text-key-v2",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/cip-details-duplicate-text-key-v2.json",
+      "rules": [
+        "PAY-010"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/cip-details-not-map",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/cip-details-not-map.json",
+      "rules": [
+        "PAY-010"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/cip-details-text-key",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/cip-details-text-key.json",
+      "rules": [
+        "PAY-010"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/duplicate-key-different-widths",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/duplicate-key-different-widths.json",
+      "rules": [
+        "DEC-003"
+      ],
+      "pending": true
+    },
+    {
+      "id": "cip88/envelope/duplicate-key-in-witness",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/duplicate-key-in-witness.json",
+      "rules": [
+        "DEC-003"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/duplicate-payload-key",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/duplicate-payload-key.json",
+      "rules": [
+        "DEC-003"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/duplicate-unknown-payload-key",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/duplicate-unknown-payload-key.json",
+      "rules": [
+        "DEC-003"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/duplicate-unknown-registration-key",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/duplicate-unknown-registration-key.json",
+      "rules": [
+        "DEC-003"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/feature-set-missing",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/feature-set-missing.json",
+      "rules": [
+        "PAY-003"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/feature-set-negative",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/feature-set-negative.json",
+      "rules": [
+        "PAY-005"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/feature-set-not-array",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/feature-set-not-array.json",
+      "rules": [
+        "PAY-005"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/feature-set-text",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/feature-set-text.json",
+      "rules": [
+        "PAY-005"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/float-in-unknown-key",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/float-in-unknown-key.json",
+      "rules": [
+        "DEC-002"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/indefinite-arrays-in-payload",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/indefinite-arrays-in-payload.json",
+      "rules": [
+        "DEC-004"
+      ],
+      "pending": true
+    },
+    {
+      "id": "cip88/envelope/indefinite-payload-map",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/indefinite-payload-map.json",
+      "rules": [
+        "DEC-004"
+      ],
+      "pending": true
+    },
+    {
+      "id": "cip88/envelope/indefinite-registration-and-witnesses",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/indefinite-registration-and-witnesses.json",
+      "rules": [
+        "DEC-004"
+      ],
+      "pending": true
+    },
+    {
+      "id": "cip88/envelope/method-beacon",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/method-beacon.json",
+      "rules": [
+        "MTH-002"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/method-empty",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/method-empty.json",
+      "rules": [
+        "MTH-001"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/method-not-array",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/method-not-array.json",
+      "rules": [
+        "MTH-001"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/method-text",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/method-text.json",
+      "rules": [
+        "MTH-001"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/method-three",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/method-three.json",
+      "rules": [
+        "MTH-002"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/method-zero-with-context",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/method-zero-with-context.json",
+      "rules": [
+        "MTH-003"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/negative-registration-key",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/negative-registration-key.json",
+      "rules": [
+        "ENV-003"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/non-shortest-nonce",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/non-shortest-nonce.json",
+      "rules": [
+        "DEC-004"
+      ],
+      "pending": true
+    },
+    {
+      "id": "cip88/envelope/non-shortest-version-key",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/non-shortest-version-key.json",
+      "rules": [
+        "DEC-004"
+      ],
+      "pending": true
+    },
+    {
+      "id": "cip88/envelope/nonce-bytes",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/nonce-bytes.json",
+      "rules": [
+        "PAY-006"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/nonce-missing",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/nonce-missing.json",
+      "rules": [
+        "PAY-003"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/nonce-negative",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/nonce-negative.json",
+      "rules": [
+        "PAY-006"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/nonce-negative-v2-pool",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/nonce-negative-v2-pool.json",
+      "rules": [
+        "PAY-006"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/nonce-negative-v2-pool-method-0",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/nonce-negative-v2-pool-method-0.json",
+      "rules": [
+        "PAY-006"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/nonce-text",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/nonce-text.json",
+      "rules": [
+        "PAY-006"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/nonce-under-text-key",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/nonce-under-text-key.json",
+      "rules": [
+        "PAY-003"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/oracle-uri-empty-array",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/oracle-uri-empty-array.json",
+      "rules": [
+        "PAY-009"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/oracle-uri-empty-text",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/oracle-uri-empty-text.json",
+      "rules": [
+        "PAY-009"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/oracle-uri-map",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/oracle-uri-map.json",
+      "rules": [
+        "PAY-009"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/oracle-uri-scheme-four-bytes",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/oracle-uri-scheme-four-bytes.json",
+      "rules": [
+        "PAY-009"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/oracle-uri-single-part",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/oracle-uri-single-part.json",
+      "rules": [
+        "PAY-009"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/payload-array",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/payload-array.json",
+      "rules": [
+        "PAY-002"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/payload-key-zero",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/payload-key-zero.json",
+      "rules": [
+        "PAY-008"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/payload-missing",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/payload-missing.json",
+      "rules": [
+        "PAY-001"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/payload-under-text-key",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/payload-under-text-key.json",
+      "rules": [
+        "PAY-001"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/registration-array",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/registration-array.json",
+      "rules": [
+        "ENV-001"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/registration-keys-reversed",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/registration-keys-reversed.json",
+      "rules": [
+        "ENV-004"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/reserved-additional-information",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/reserved-additional-information.json",
+      "rules": [
+        "DEC-001"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/scope-empty",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/scope-empty.json",
+      "rules": [
+        "SCP-001"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/scope-not-array",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/scope-not-array.json",
+      "rules": [
+        "SCP-001"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/scope-type-text",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/scope-type-text.json",
+      "rules": [
+        "SCP-001"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/scope-type-two",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/scope-type-two.json",
+      "rules": [
+        "SCP-002"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/simple-value",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/simple-value.json",
+      "rules": [
+        "DEC-002"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/tag-259-in-cip-details",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/tag-259-in-cip-details.json",
+      "rules": [
+        "DEC-002"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/tag-in-unknown-key",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/tag-in-unknown-key.json",
+      "rules": [
+        "DEC-002"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/text-65-bytes",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/text-65-bytes.json",
+      "rules": [
+        "DEC-002"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/text-chunk-splits-character",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/text-chunk-splits-character.json",
+      "rules": [
+        "DEC-002"
+      ],
+      "pending": true
+    },
+    {
+      "id": "cip88/envelope/text-invalid-utf8",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/text-invalid-utf8.json",
+      "rules": [
+        "DEC-002"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/text-key-one-registration",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/text-key-one-registration.json",
+      "rules": [
+        "ENV-003"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/text-version-key",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/text-version-key.json",
+      "rules": [
+        "ENV-003"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/trailing-byte",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/trailing-byte.json",
+      "rules": [
+        "DEC-001"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/truncated",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/truncated.json",
+      "rules": [
+        "DEC-001"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/unknown-payload-key",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/unknown-payload-key.json",
+      "rules": [
+        "PAY-008"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/unknown-registration-key",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/unknown-registration-key.json",
+      "rules": [
+        "ENV-003"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/v1-key-7-duplicate-inside",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/v1-key-7-duplicate-inside.json",
+      "rules": [
+        "DEC-003"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/v1-method-cose",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/v1-method-cose.json",
+      "rules": [
+        "MTH-002"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/v1-payload-keys-descending",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/v1-payload-keys-descending.json",
+      "rules": [
+        "PAY-011"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/v2-duplicate-key-in-cip-details",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/v2-duplicate-key-in-cip-details.json",
+      "rules": [
+        "PAY-004"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/v2-key-order-inside-cip-details",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/v2-key-order-inside-cip-details.json",
+      "rules": [
+        "PAY-004"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/v2-key-order-inside-unknown-key",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/v2-key-order-inside-unknown-key.json",
+      "rules": [
+        "PAY-004"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/v2-negative-key-after-positive",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/v2-negative-key-after-positive.json",
+      "rules": [
+        "PAY-004"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/v2-payload-keys-out-of-order",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/v2-payload-keys-out-of-order.json",
+      "rules": [
+        "PAY-004"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/version-max",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/version-max.json",
+      "rules": [
+        "VER-001"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/version-text",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/version-text.json",
+      "rules": [
+        "ENV-002"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/version-text-two",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/version-text-two.json",
+      "rules": [
+        "ENV-002"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/version-three",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/version-three.json",
+      "rules": [
+        "VER-001"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/version-zero",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/version-zero.json",
+      "rules": [
+        "VER-001"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/witnesses-empty",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/witnesses-empty.json",
+      "rules": [
+        "WIT-002"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/witnesses-map",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/witnesses-map.json",
+      "rules": [
+        "WIT-002"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/witnesses-missing",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/witnesses-missing.json",
+      "rules": [
+        "WIT-001"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/envelope/witnesses-under-text-key",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/envelope/witnesses-under-text-key.json",
+      "rules": [
+        "WIT-001"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/native-script/all-empty",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/native-script/all-empty.json",
+      "rules": [
+        "AUT-002"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/native-script/all-missing-one",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/native-script/all-missing-one.json",
+      "rules": [
+        "AUT-003"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/native-script/any-empty",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/native-script/any-empty.json",
+      "rules": [
+        "AUT-003"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/native-script/any-with-time-lock",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/native-script/any-with-time-lock.json",
+      "rules": [
+        "AUT-002"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/native-script/at-least-beyond-int64",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/native-script/at-least-beyond-int64.json",
+      "rules": [
+        "SCP-006"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/native-script/at-least-exceeds-count",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/native-script/at-least-exceeds-count.json",
+      "rules": [
+        "AUT-003"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/native-script/at-least-negative",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/native-script/at-least-negative.json",
+      "rules": [
+        "AUT-002"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/native-script/at-least-two-with-one",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/native-script/at-least-two-with-one.json",
+      "rules": [
+        "AUT-003"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/native-script/at-least-zero",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/native-script/at-least-zero.json",
+      "rules": [
+        "AUT-002"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/native-script/chunk-hex-text",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/native-script/chunk-hex-text.json",
+      "rules": [
+        "SCP-005"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/native-script/empty-chunk",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/native-script/empty-chunk.json",
+      "rules": [
+        "SCP-005"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/native-script/hash-without-prefix",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/native-script/hash-without-prefix.json",
+      "rules": [
+        "SCP-007"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/native-script/no-chunks",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/native-script/no-chunks.json",
+      "rules": [
+        "SCP-005"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/native-script/one-key-two-witnesses",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/native-script/one-key-two-witnesses.json",
+      "rules": [
+        "AUT-003"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/native-script/policy-id-hex-text",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/native-script/policy-id-hex-text.json",
+      "rules": [
+        "SCP-003"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/native-script/policy-of-another-script",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/native-script/policy-of-another-script.json",
+      "rules": [
+        "SCP-007"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/native-script/reencoded-script",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/native-script/reencoded-script.json",
+      "rules": [
+        "SCP-007"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/native-script/scope-four-elements",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/native-script/scope-four-elements.json",
+      "rules": [
+        "SCP-003"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/native-script/scope-without-chunks",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/native-script/scope-without-chunks.json",
+      "rules": [
+        "SCP-003"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/native-script/script-bare-bytes",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/native-script/script-bare-bytes.json",
+      "rules": [
+        "SCP-004"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/native-script/script-hex-text-bytes",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/native-script/script-hex-text-bytes.json",
+      "rules": [
+        "SCP-006"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/native-script/script-key-hash-27-bytes",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/native-script/script-key-hash-27-bytes.json",
+      "rules": [
+        "SCP-006"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/native-script/script-trailing-byte",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/native-script/script-trailing-byte.json",
+      "rules": [
+        "SCP-006"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/native-script/script-unknown-type",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/native-script/script-unknown-type.json",
+      "rules": [
+        "SCP-006"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/native-script/script-with-tag",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/native-script/script-with-tag.json",
+      "rules": [
+        "SCP-006"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/native-script/signed-by-another-key",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/native-script/signed-by-another-key.json",
+      "rules": [
+        "AUT-003"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/native-script/time-lock-only",
+      "kind": "validate",
+      "feature": "cip88.native-script",
+      "path": "cases/cip88/native-script/time-lock-only.json",
+      "rules": [
+        "AUT-002"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/nonce/equal-to-prior",
+      "kind": "validate",
+      "feature": "cip88.nonce",
+      "path": "cases/cip88/nonce/equal-to-prior.json",
+      "rules": [
+        "NON-001"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/nonce/lower-than-prior",
+      "kind": "validate",
+      "feature": "cip88.nonce",
+      "path": "cases/cip88/nonce/lower-than-prior.json",
+      "rules": [
+        "NON-001"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/pool/method-0-signed-by-another-key",
+      "kind": "validate",
+      "feature": "cip88.pool",
+      "path": "cases/cip88/pool/method-0-signed-by-another-key.json",
+      "rules": [
+        "AUT-001"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/pool/no-version-key",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/pool/no-version-key.json",
+      "rules": [
+        "SCP-002"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/pool/non-empty-feature-set",
+      "kind": "validate",
+      "feature": "cip88.pool",
+      "path": "cases/cip88/pool/non-empty-feature-set.json",
+      "rules": [
+        "PAY-012"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/pool/pool-id-bech32-text",
+      "kind": "validate",
+      "feature": "cip88.pool",
+      "path": "cases/cip88/pool/pool-id-bech32-text.json",
+      "rules": [
+        "SCP-008"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/pool/pool-scope-three-elements",
+      "kind": "validate",
+      "feature": "cip88.pool",
+      "path": "cases/cip88/pool/pool-scope-three-elements.json",
+      "rules": [
+        "SCP-008"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/pool/signed-by-another-pool",
+      "kind": "validate",
+      "feature": "cip88.pool",
+      "path": "cases/cip88/pool/signed-by-another-pool.json",
+      "rules": [
+        "AUT-001"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/pool/signed-by-calidus-key",
+      "kind": "validate",
+      "feature": "cip88.pool",
+      "path": "cases/cip88/pool/signed-by-calidus-key.json",
+      "rules": [
+        "AUT-001"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/pool/text-version-key",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/pool/text-version-key.json",
+      "rules": [
+        "SCP-002"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/pool/v1-pool-scope",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/pool/v1-pool-scope.json",
+      "rules": [
+        "SCP-002"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/sequence/calidus-carry-forward",
+      "kind": "sequence",
+      "feature": "cip88.calidus",
+      "path": "cases/cip88/sequence/calidus-carry-forward.json",
+      "rules": [
+        "STA-006"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/sequence/calidus-id-pool-only",
+      "kind": "sequence",
+      "feature": "cip88.calidus",
+      "path": "cases/cip88/sequence/calidus-id-pool-only.json",
+      "rules": [
+        "STA-008"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/sequence/calidus-revocation",
+      "kind": "sequence",
+      "feature": "cip88.calidus",
+      "path": "cases/cip88/sequence/calidus-revocation.json",
+      "rules": [
+        "STA-007"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/sequence/calidus-revoke-then-set",
+      "kind": "sequence",
+      "feature": "cip88.calidus",
+      "path": "cases/cip88/sequence/calidus-revoke-then-set.json",
+      "rules": [
+        "STA-007"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/sequence/calidus-rotation",
+      "kind": "sequence",
+      "feature": "cip88.calidus",
+      "path": "cases/cip88/sequence/calidus-rotation.json",
+      "rules": [
+        "STA-005"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/sequence/calidus-v1-leaves-unchanged",
+      "kind": "sequence",
+      "feature": "cip88.calidus",
+      "path": "cases/cip88/sequence/calidus-v1-leaves-unchanged.json",
+      "rules": [
+        "PAY-008",
+        "STA-006"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/sequence/forged-calidus-not-applied",
+      "kind": "sequence",
+      "feature": "cip88.nonce",
+      "path": "cases/cip88/sequence/forged-calidus-not-applied.json",
+      "rules": [
+        "AUT-001",
+        "STA-003"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/sequence/invalid-does-not-raise-bar",
+      "kind": "sequence",
+      "feature": "cip88.nonce",
+      "path": "cases/cip88/sequence/invalid-does-not-raise-bar.json",
+      "rules": [
+        "AUT-003",
+        "STA-003"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/sequence/nonce-equal",
+      "kind": "sequence",
+      "feature": "cip88.nonce",
+      "path": "cases/cip88/sequence/nonce-equal.json",
+      "rules": [
+        "NON-001"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/sequence/nonce-increasing",
+      "kind": "sequence",
+      "feature": "cip88.nonce",
+      "path": "cases/cip88/sequence/nonce-increasing.json",
+      "rules": [
+        "STA-004"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/sequence/nonce-lower",
+      "kind": "sequence",
+      "feature": "cip88.nonce",
+      "path": "cases/cip88/sequence/nonce-lower.json",
+      "rules": [
+        "NON-001"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/sequence/nonce-maximal",
+      "kind": "sequence",
+      "feature": "cip88.nonce",
+      "path": "cases/cip88/sequence/nonce-maximal.json",
+      "rules": [
+        "NON-001"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/sequence/pool-claims-policy-id",
+      "kind": "sequence",
+      "feature": "cip88.pool",
+      "path": "cases/cip88/sequence/pool-claims-policy-id.json",
+      "rules": [
+        "AUT-001"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/sequence/same-block-order",
+      "kind": "sequence",
+      "feature": "cip88.nonce",
+      "path": "cases/cip88/sequence/same-block-order.json",
+      "rules": [
+        "NON-001",
+        "STA-002"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/sequence/scopes-are-independent",
+      "kind": "sequence",
+      "feature": "cip88.nonce",
+      "path": "cases/cip88/sequence/scopes-are-independent.json",
+      "rules": [
+        "STA-001"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/sequence/v1-then-v2",
+      "kind": "sequence",
+      "feature": "cip88.nonce",
+      "path": "cases/cip88/sequence/v1-then-v2.json",
+      "rules": [
+        "NON-001"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/signature/cose-bit-flipped",
+      "kind": "validate",
+      "feature": "cip88.signature",
+      "path": "cases/cip88/signature/cose-bit-flipped.json",
+      "rules": [
+        "SIG-002"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/signature/cose-protected-reencoded",
+      "kind": "validate",
+      "feature": "cip88.signature",
+      "path": "cases/cip88/signature/cose-protected-reencoded.json",
+      "rules": [
+        "SIG-002"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/signature/cose-signed-over-payload-bytes",
+      "kind": "validate",
+      "feature": "cip88.signature",
+      "path": "cases/cip88/signature/cose-signed-over-payload-bytes.json",
+      "rules": [
+        "SIG-002"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/signature/cose-signed-over-payload-hash",
+      "kind": "validate",
+      "feature": "cip88.signature",
+      "path": "cases/cip88/signature/cose-signed-over-payload-hash.json",
+      "rules": [
+        "SIG-002"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/signature/payload-changed-after-signing",
+      "kind": "validate",
+      "feature": "cip88.signature",
+      "path": "cases/cip88/signature/payload-changed-after-signing.json",
+      "rules": [
+        "SIG-002"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/signature/second-witness-bad",
+      "kind": "validate",
+      "feature": "cip88.signature",
+      "path": "cases/cip88/signature/second-witness-bad.json",
+      "rules": [
+        "SIG-002"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/signature/signed-by-another-key",
+      "kind": "validate",
+      "feature": "cip88.signature",
+      "path": "cases/cip88/signature/signed-by-another-key.json",
+      "rules": [
+        "SIG-002"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/signature/v1-bit-flipped",
+      "kind": "validate",
+      "feature": "cip88.signature",
+      "path": "cases/cip88/signature/v1-bit-flipped.json",
+      "rules": [
+        "SIG-002"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/signature/v1-signed-over-hash",
+      "kind": "validate",
+      "feature": "cip88.signature",
+      "path": "cases/cip88/signature/v1-signed-over-hash.json",
+      "rules": [
+        "SIG-002"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/signature/v1-signed-over-hex-text",
+      "kind": "validate",
+      "feature": "cip88.signature",
+      "path": "cases/cip88/signature/v1-signed-over-hex-text.json",
+      "rules": [
+        "SIG-002"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/signature/v2-pool-signed-over-payload-bytes",
+      "kind": "validate",
+      "feature": "cip88.signature",
+      "path": "cases/cip88/signature/v2-pool-signed-over-payload-bytes.json",
+      "rules": [
+        "SIG-002"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/signature/v2-signed-over-hash-of-hex-text",
+      "kind": "validate",
+      "feature": "cip88.signature",
+      "path": "cases/cip88/signature/v2-signed-over-hash-of-hex-text.json",
+      "rules": [
+        "SIG-002"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/signature/v2-signed-over-hex-text",
+      "kind": "validate",
+      "feature": "cip88.signature",
+      "path": "cases/cip88/signature/v2-signed-over-hex-text.json",
+      "rules": [
+        "SIG-002"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/signature/v2-signed-over-payload-bytes",
+      "kind": "validate",
+      "feature": "cip88.signature",
+      "path": "cases/cip88/signature/v2-signed-over-payload-bytes.json",
+      "rules": [
+        "SIG-002"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/witness-cose/address-of-another-key",
+      "kind": "validate",
+      "feature": "cip88.witness-cose",
+      "path": "cases/cip88/witness-cose/address-of-another-key.json",
+      "rules": [
+        "WIT-012"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/witness-cose/array-witness-under-method-2",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/witness-cose/array-witness-under-method-2.json",
+      "rules": [
+        "WIT-003"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/witness-cose/extra-witness-key",
+      "kind": "validate",
+      "feature": "cip88.witness-cose",
+      "path": "cases/cip88/witness-cose/extra-witness-key.json",
+      "rules": [
+        "WIT-007"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/witness-cose/hashed-flag-one",
+      "kind": "validate",
+      "feature": "cip88.witness-cose",
+      "path": "cases/cip88/witness-cose/hashed-flag-one.json",
+      "rules": [
+        "WIT-011"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/witness-cose/hashed-flag-text",
+      "kind": "validate",
+      "feature": "cip88.witness-cose",
+      "path": "cases/cip88/witness-cose/hashed-flag-text.json",
+      "rules": [
+        "WIT-009"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/witness-cose/key-alg-es256",
+      "kind": "validate",
+      "feature": "cip88.witness-cose",
+      "path": "cases/cip88/witness-cose/key-alg-es256.json",
+      "rules": [
+        "WIT-008"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/witness-cose/key-curve-x25519",
+      "kind": "validate",
+      "feature": "cip88.witness-cose",
+      "path": "cases/cip88/witness-cose/key-curve-x25519.json",
+      "rules": [
+        "WIT-008"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/witness-cose/key-extra-kid",
+      "kind": "validate",
+      "feature": "cip88.witness-cose",
+      "path": "cases/cip88/witness-cose/key-extra-kid.json",
+      "rules": [
+        "WIT-008"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/witness-cose/key-missing",
+      "kind": "validate",
+      "feature": "cip88.witness-cose",
+      "path": "cases/cip88/witness-cose/key-missing.json",
+      "rules": [
+        "WIT-007"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/witness-cose/key-missing-curve",
+      "kind": "validate",
+      "feature": "cip88.witness-cose",
+      "path": "cases/cip88/witness-cose/key-missing-curve.json",
+      "rules": [
+        "WIT-008"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/witness-cose/key-text-label",
+      "kind": "validate",
+      "feature": "cip88.witness-cose",
+      "path": "cases/cip88/witness-cose/key-text-label.json",
+      "rules": [
+        "WIT-008"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/witness-cose/key-type-ec2",
+      "kind": "validate",
+      "feature": "cip88.witness-cose",
+      "path": "cases/cip88/witness-cose/key-type-ec2.json",
+      "rules": [
+        "WIT-008"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/witness-cose/method-two-with-context",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/witness-cose/method-two-with-context.json",
+      "rules": [
+        "MTH-003"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/witness-cose/payload-28-bytes",
+      "kind": "validate",
+      "feature": "cip88.witness-cose",
+      "path": "cases/cip88/witness-cose/payload-28-bytes.json",
+      "rules": [
+        "WIT-009"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/witness-cose/payload-hash-of-hex-text",
+      "kind": "validate",
+      "feature": "cip88.witness-cose",
+      "path": "cases/cip88/witness-cose/payload-hash-of-hex-text.json",
+      "rules": [
+        "SIG-001"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/witness-cose/payload-hash-of-reencoding",
+      "kind": "validate",
+      "feature": "cip88.witness-cose",
+      "path": "cases/cip88/witness-cose/payload-hash-of-reencoding.json",
+      "rules": [
+        "SIG-001"
+      ],
+      "pending": true
+    },
+    {
+      "id": "cip88/witness-cose/payload-of-earlier-payload",
+      "kind": "validate",
+      "feature": "cip88.witness-cose",
+      "path": "cases/cip88/witness-cose/payload-of-earlier-payload.json",
+      "rules": [
+        "SIG-001"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/witness-cose/protected-42-bytes",
+      "kind": "validate",
+      "feature": "cip88.witness-cose",
+      "path": "cases/cip88/witness-cose/protected-42-bytes.json",
+      "rules": [
+        "WIT-009"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/witness-cose/protected-address-27-bytes",
+      "kind": "validate",
+      "feature": "cip88.witness-cose",
+      "path": "cases/cip88/witness-cose/protected-address-27-bytes.json",
+      "rules": [
+        "WIT-010"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/witness-cose/protected-address-capitalised",
+      "kind": "validate",
+      "feature": "cip88.witness-cose",
+      "path": "cases/cip88/witness-cose/protected-address-capitalised.json",
+      "rules": [
+        "WIT-010"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/witness-cose/protected-alg-es256",
+      "kind": "validate",
+      "feature": "cip88.witness-cose",
+      "path": "cases/cip88/witness-cose/protected-alg-es256.json",
+      "rules": [
+        "WIT-010"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/witness-cose/protected-trailing-bytes",
+      "kind": "validate",
+      "feature": "cip88.witness-cose",
+      "path": "cases/cip88/witness-cose/protected-trailing-bytes.json",
+      "rules": [
+        "WIT-010"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/witness-cose/protected-truncated-map",
+      "kind": "validate",
+      "feature": "cip88.witness-cose",
+      "path": "cases/cip88/witness-cose/protected-truncated-map.json",
+      "rules": [
+        "WIT-010"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/witness-cose/same-key-twice",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/witness-cose/same-key-twice.json",
+      "rules": [
+        "WIT-013"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/witness-cose/sign1-as-map",
+      "kind": "validate",
+      "feature": "cip88.witness-cose",
+      "path": "cases/cip88/witness-cose/sign1-as-map.json",
+      "rules": [
+        "WIT-007"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/witness-cose/sign1-five-elements",
+      "kind": "validate",
+      "feature": "cip88.witness-cose",
+      "path": "cases/cip88/witness-cose/sign1-five-elements.json",
+      "rules": [
+        "WIT-009"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/witness-cose/sign1-three-elements",
+      "kind": "validate",
+      "feature": "cip88.witness-cose",
+      "path": "cases/cip88/witness-cose/sign1-three-elements.json",
+      "rules": [
+        "WIT-009"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/witness-cose/signature-63-bytes",
+      "kind": "validate",
+      "feature": "cip88.witness-cose",
+      "path": "cases/cip88/witness-cose/signature-63-bytes.json",
+      "rules": [
+        "WIT-009"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/witness-cose/text-witness-keys",
+      "kind": "validate",
+      "feature": "cip88.witness-cose",
+      "path": "cases/cip88/witness-cose/text-witness-keys.json",
+      "rules": [
+        "WIT-007"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/witness-cose/type-negative",
+      "kind": "validate",
+      "feature": "cip88.witness-cose",
+      "path": "cases/cip88/witness-cose/type-negative.json",
+      "rules": [
+        "WIT-005"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/witness-cose/type-one",
+      "kind": "validate",
+      "feature": "cip88.witness-cose",
+      "path": "cases/cip88/witness-cose/type-one.json",
+      "rules": [
+        "WIT-006"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/witness-cose/type-text",
+      "kind": "validate",
+      "feature": "cip88.witness-cose",
+      "path": "cases/cip88/witness-cose/type-text.json",
+      "rules": [
+        "WIT-005"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/witness-cose/unrelated-witness",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/witness-cose/unrelated-witness.json",
+      "rules": [
+        "WIT-013"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/witness-ed25519/cose-witness-under-method-0",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/witness-ed25519/cose-witness-under-method-0.json",
+      "rules": [
+        "WIT-003"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/witness-ed25519/extended-key",
+      "kind": "validate",
+      "feature": "cip88.witness-ed25519",
+      "path": "cases/cip88/witness-ed25519/extended-key.json",
+      "rules": [
+        "WIT-004"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/witness-ed25519/key-28-bytes",
+      "kind": "validate",
+      "feature": "cip88.witness-ed25519",
+      "path": "cases/cip88/witness-ed25519/key-28-bytes.json",
+      "rules": [
+        "WIT-004"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/witness-ed25519/key-hex-text",
+      "kind": "validate",
+      "feature": "cip88.witness-ed25519",
+      "path": "cases/cip88/witness-ed25519/key-hex-text.json",
+      "rules": [
+        "WIT-004"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/witness-ed25519/same-key-twice",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/witness-ed25519/same-key-twice.json",
+      "rules": [
+        "WIT-013"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/witness-ed25519/signature-63-bytes",
+      "kind": "validate",
+      "feature": "cip88.witness-ed25519",
+      "path": "cases/cip88/witness-ed25519/signature-63-bytes.json",
+      "rules": [
+        "WIT-004"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/witness-ed25519/three-elements",
+      "kind": "validate",
+      "feature": "cip88.witness-ed25519",
+      "path": "cases/cip88/witness-ed25519/three-elements.json",
+      "rules": [
+        "WIT-004"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/witness-ed25519/unrelated-witness",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/witness-ed25519/unrelated-witness.json",
+      "rules": [
+        "WIT-013"
+      ],
+      "pending": false
+    },
+    {
+      "id": "cip88/witness-ed25519/unwrapped-witness",
+      "kind": "validate",
+      "feature": "cip88.envelope",
+      "path": "cases/cip88/witness-ed25519/unwrapped-witness.json",
+      "rules": [
+        "WIT-003"
+      ],
+      "pending": false
+    }
+  ]
+}
