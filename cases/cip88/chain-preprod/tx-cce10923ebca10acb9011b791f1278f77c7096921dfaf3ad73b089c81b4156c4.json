@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/chain-preprod/tx-cce10923ebca10acb9011b791f1278f77c7096921dfaf3ad73b089c81b4156c4",
+  "feature": "cip88.envelope",
+  "kind": "chain",
+  "question": "What does the reference judge of the registration in transaction cce10923ebca10acb9011b791f1278f77c7096921dfaf3ad73b089c81b4156c4 on preprod?",
+  "questions": [
+    "verdict",
+    "state"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 5464663,
+        "blockIndex": 12,
+        "slot": 140158788,
+        "txHash": "cce10923ebca10acb9011b791f1278f77c7096921dfaf3ad73b089c81b4156c4",
+        "metadatumHex": "a46665786f67656e70646174612d66696e6765727072696e7464646174656a323032362d31312d32366a62617463685f6861736878403238343965396335613761326461616239333234633931343238353534303763666131623165666263636164306234643264323563386539306337363164613366726567696f6e626575"
+      }
+    ]
+  },
+  "expect": {
+    "steps": [
+      {
+        "outcome": "invalid",
+        "reasonCode": "PAYLOAD_MISSING",
+        "rules": [
+          "PAY-001"
+        ],
+        "record": null
+      }
+    ],
+    "finalState": []
+  },
+  "derivation": null,
+  "onchain": [
+    {
+      "network": "preprod",
+      "txHash": "cce10923ebca10acb9011b791f1278f77c7096921dfaf3ad73b089c81b4156c4",
+      "blockHeight": 5464663,
+      "blockIndex": 12,
+      "slot": 140158788,
+      "metadatumHex": "a46665786f67656e70646174612d66696e6765727072696e7464646174656a323032362d31312d32366a62617463685f6861736878403238343965396335613761326461616239333234633931343238353534303763666131623165666263636164306234643264323563386539306337363164613366726567696f6e626575",
+      "bytesFrom": "transaction",
+      "source": "cardano-db-sync tx_cbor table",
+      "collectedOn": "2026-12-04",
+      "accepted": true,
+      "nodeError": null
+    }
+  ]
+}

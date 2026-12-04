@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/chain-preprod/tx-6380d49cd99beffe7f17cf2dc7e28e06952ac41a5ef6ef78fc73a86d60843587",
+  "feature": "cip88.envelope",
+  "kind": "chain",
+  "question": "What does the reference judge of the registration in transaction 6380d49cd99beffe7f17cf2dc7e28e06952ac41a5ef6ef78fc73a86d60843587 on preprod?",
+  "questions": [
+    "verdict",
+    "state"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 5468175,
+        "blockIndex": 8,
+        "slot": 140235528,
+        "txHash": "6380d49cd99beffe7f17cf2dc7e28e06952ac41a5ef6ef78fc73a86d60843587",
+        "metadatumHex": "a46665786f67656e70646174612d66696e6765727072696e7464646174656a323032362d31312d32386a62617463685f6861736878403430356630653665663337646630343735643866623731653239393337643766383637633166326365346264643034396163383434366132653763383261396366726567696f6e626575"
+      }
+    ]
+  },
+  "expect": {
+    "steps": [
+      {
+        "outcome": "invalid",
+        "reasonCode": "PAYLOAD_MISSING",
+        "rules": [
+          "PAY-001"
+        ],
+        "record": null
+      }
+    ],
+    "finalState": []
+  },
+  "derivation": null,
+  "onchain": [
+    {
+      "network": "preprod",
+      "txHash": "6380d49cd99beffe7f17cf2dc7e28e06952ac41a5ef6ef78fc73a86d60843587",
+      "blockHeight": 5468175,
+      "blockIndex": 8,
+      "slot": 140235528,
+      "metadatumHex": "a46665786f67656e70646174612d66696e6765727072696e7464646174656a323032362d31312d32386a62617463685f6861736878403430356630653665663337646630343735643866623731653239393337643766383637633166326365346264643034396163383434366132653763383261396366726567696f6e626575",
+      "bytesFrom": "transaction",
+      "source": "cardano-db-sync tx_cbor table",
+      "collectedOn": "2026-12-04",
+      "accepted": true,
+      "nodeError": null
+    }
+  ]
+}

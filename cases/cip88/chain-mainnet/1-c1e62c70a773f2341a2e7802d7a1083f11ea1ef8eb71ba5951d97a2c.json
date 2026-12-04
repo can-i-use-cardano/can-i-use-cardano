@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/chain-mainnet/1-c1e62c70a773f2341a2e7802d7a1083f11ea1ef8eb71ba5951d97a2c",
+  "feature": "cip88.pool",
+  "kind": "chain",
+  "question": "What does the reference judge of the registrations of scope 1-c1e62c70a773f2341a2e7802d7a1083f11ea1ef8eb71ba5951d97a2c on mainnet, in chain order?",
+  "questions": [
+    "verdict",
+    "state"
+  ],
+  "fixture": {
+    "network": "mainnet",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 14248400,
+        "blockIndex": 6,
+        "slot": 204079516,
+        "txHash": "429fb72cd2c079c8e4109e926ed59dfcf050c1873d6b9002a607b179422068ab",
+        "metadatumHex": "a3000101a5018201581cc1e62c70a773f2341a2e7802d7a1083f11ea1ef8eb71ba5951d97a2c02821819181b03820182581cc1e62c70a773f2341a2e7802d7a1083f11ea1ef8eb71ba5951d97a2c40041a0c2a039f06a21819a2000101a300694d7920466f7869657301816f64736473667364202073646673646602817835697066733a2f2f516d57674145434a4a314e704162756a446f516743585250646a396538437a4d33565645334259346f4e39695779181ba2000101a20164302e30350282784061646472317138787636396e35796873716b72796b37656e7063376b6132396c6e73736e74633037666175727039673767666e797479676538366d73687078347827383670336e72396b636d636672387a6d6537613035327a37776d38686a686a6c733878397432320280"
+      }
+    ]
+  },
+  "expect": {
+    "steps": [
+      {
+        "outcome": "unsupported",
+        "reasonCode": "SCOPE_TYPE_UNSUPPORTED",
+        "rules": [
+          "SCP-002"
+        ],
+        "record": null
+      }
+    ],
+    "finalState": []
+  },
+  "derivation": null,
+  "onchain": [
+    {
+      "network": "mainnet",
+      "txHash": "429fb72cd2c079c8e4109e926ed59dfcf050c1873d6b9002a607b179422068ab",
+      "blockHeight": 14248400,
+      "blockIndex": 6,
+      "slot": 204079516,
+      "metadatumHex": "a3000101a5018201581cc1e62c70a773f2341a2e7802d7a1083f11ea1ef8eb71ba5951d97a2c02821819181b03820182581cc1e62c70a773f2341a2e7802d7a1083f11ea1ef8eb71ba5951d97a2c40041a0c2a039f06a21819a2000101a300694d7920466f7869657301816f64736473667364202073646673646602817835697066733a2f2f516d57674145434a4a314e704162756a446f516743585250646a396538437a4d33565645334259346f4e39695779181ba2000101a20164302e30350282784061646472317138787636396e35796873716b72796b37656e7063376b6132396c6e73736e74633037666175727039673767666e797479676538366d73687078347827383670336e72396b636d636672387a6d6537613035327a37776d38686a686a6c733878397432320280",
+      "bytesFrom": "transaction",
+      "source": "Koios tx_cbor",
+      "collectedOn": "2026-12-04",
+      "accepted": true,
+      "nodeError": null
+    }
+  ]
+}

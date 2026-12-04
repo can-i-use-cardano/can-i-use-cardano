@@ -1,0 +1,91 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/chain-mainnet/1-e6ac159ee8063742eadcb48be45f29d9a67b4158439070032f42d10c",
+  "feature": "cip88.pool",
+  "kind": "chain",
+  "question": "What does the reference judge of the registrations of scope 1-e6ac159ee8063742eadcb48be45f29d9a67b4158439070032f42d10c on mainnet, in chain order?",
+  "questions": [
+    "verdict",
+    "state"
+  ],
+  "fixture": {
+    "network": "mainnet",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 12456892,
+        "blockIndex": 15,
+        "slot": 167669730,
+        "txHash": "b56d8f6eab5c02ff16063a7d4cec1f85dd27eee697eabd0c706b171eba59ed18",
+        "metadatumHex": "a3000201a5018201581ce6ac159ee8063742eadcb48be45f29d9a67b4158439070032f42d10c0280038102041a09fe6b63075820f06955296d84b44181b0c7b3b6d2e62a5bce6c2dc05511d9f5d93baebc9efd560281a201a4010103272006215820798afc72cbb8f56e94231a2e2f602732c3fcd5ab6a26ff16bdb562549253226d02845829a201276761646472657373581ce6ac159ee8063742eadcb48be45f29d9a67b4158439070032f42d10c0058207d51d011cc16c09f420bf99f16e50161b558c6743ba700e11db48cdc28d28a415840c9eb4515b2ddd69cdac87d39d9a71e701936d9ba3d03cf7154d1063ddecae409b46b0eac238208c64a97914735183ac3d9386fbec98437f3b60832229b47dc08"
+      }
+    ]
+  },
+  "expect": {
+    "steps": [
+      {
+        "outcome": "valid",
+        "reasonCode": null,
+        "rules": [],
+        "record": {
+          "version": 2,
+          "scope": {
+            "type": 1,
+            "id": "e6ac159ee8063742eadcb48be45f29d9a67b4158439070032f42d10c"
+          },
+          "method": 2,
+          "featureSet": [],
+          "nonce": 167668579,
+          "oracleUri": null,
+          "cipDetails": null,
+          "calidus": {
+            "key": "f06955296d84b44181b0c7b3b6d2e62a5bce6c2dc05511d9f5d93baebc9efd56",
+            "id": "calidus15yu90rnpp6jhyj2m07kkyt3xj3u753p9krdkgygy8ut68xsamn7jt",
+            "revokes": false
+          },
+          "ignored": [],
+          "dropped": []
+        }
+      }
+    ],
+    "finalState": [
+      {
+        "scope": {
+          "type": 1,
+          "id": "e6ac159ee8063742eadcb48be45f29d9a67b4158439070032f42d10c"
+        },
+        "highestNonce": 167668579,
+        "activeStep": 0,
+        "calidus": {
+          "status": "active",
+          "key": "f06955296d84b44181b0c7b3b6d2e62a5bce6c2dc05511d9f5d93baebc9efd56",
+          "id": "calidus15yu90rnpp6jhyj2m07kkyt3xj3u753p9krdkgygy8ut68xsamn7jt"
+        }
+      }
+    ]
+  },
+  "derivation": null,
+  "onchain": [
+    {
+      "network": "mainnet",
+      "txHash": "b56d8f6eab5c02ff16063a7d4cec1f85dd27eee697eabd0c706b171eba59ed18",
+      "blockHeight": 12456892,
+      "blockIndex": 15,
+      "slot": 167669730,
+      "metadatumHex": "a3000201a5018201581ce6ac159ee8063742eadcb48be45f29d9a67b4158439070032f42d10c0280038102041a09fe6b63075820f06955296d84b44181b0c7b3b6d2e62a5bce6c2dc05511d9f5d93baebc9efd560281a201a4010103272006215820798afc72cbb8f56e94231a2e2f602732c3fcd5ab6a26ff16bdb562549253226d02845829a201276761646472657373581ce6ac159ee8063742eadcb48be45f29d9a67b4158439070032f42d10c0058207d51d011cc16c09f420bf99f16e50161b558c6743ba700e11db48cdc28d28a415840c9eb4515b2ddd69cdac87d39d9a71e701936d9ba3d03cf7154d1063ddecae409b46b0eac238208c64a97914735183ac3d9386fbec98437f3b60832229b47dc08",
+      "bytesFrom": "transaction",
+      "source": "Koios tx_cbor",
+      "collectedOn": "2026-12-04",
+      "accepted": true,
+      "nodeError": null
+    }
+  ]
+}

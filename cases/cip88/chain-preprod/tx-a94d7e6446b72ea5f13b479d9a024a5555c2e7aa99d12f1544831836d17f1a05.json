@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/chain-preprod/tx-a94d7e6446b72ea5f13b479d9a024a5555c2e7aa99d12f1544831836d17f1a05",
+  "feature": "cip88.envelope",
+  "kind": "chain",
+  "question": "What does the reference judge of the registration in transaction a94d7e6446b72ea5f13b479d9a024a5555c2e7aa99d12f1544831836d17f1a05 on preprod?",
+  "questions": [
+    "verdict",
+    "state"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 2534999,
+        "blockIndex": 2,
+        "slot": 66793726,
+        "txHash": "a94d7e6446b72ea5f13b479d9a024a5555c2e7aa99d12f1544831836d17f1a05",
+        "metadatumHex": "a3000101a601820281581cb36ee369ca0ac61899e74ec1d7ac5795a52920197ad0ee80915f598c02821844186603820182581cb36ee369ca0ac61899e74ec1d7ac5795a52920197ad0ee80915f598c4f0006f0a000436f6c6c656374696f6e041b000001910b9f267b058006a21866a200010181a200827840616464725f746573743171723934327934786e33737a353238686e683733397368737038797564637278326e3477796b6a36687465797561766132776c773732782c736830366c7735637639706c77387836307939686e34616b3776326b3432366e367a63726c73363876613279011901f41844a2000101a4007073686f756c6420776f726b6572696e6f040005a00660028180"
+      }
+    ]
+  },
+  "expect": {
+    "steps": [
+      {
+        "outcome": "unsupported",
+        "reasonCode": "SCOPE_TYPE_UNSUPPORTED",
+        "rules": [
+          "SCP-002"
+        ],
+        "record": null
+      }
+    ],
+    "finalState": []
+  },
+  "derivation": null,
+  "onchain": [
+    {
+      "network": "preprod",
+      "txHash": "a94d7e6446b72ea5f13b479d9a024a5555c2e7aa99d12f1544831836d17f1a05",
+      "blockHeight": 2534999,
+      "blockIndex": 2,
+      "slot": 66793726,
+      "metadatumHex": "a3000101a601820281581cb36ee369ca0ac61899e74ec1d7ac5795a52920197ad0ee80915f598c02821844186603820182581cb36ee369ca0ac61899e74ec1d7ac5795a52920197ad0ee80915f598c4f0006f0a000436f6c6c656374696f6e041b000001910b9f267b058006a21866a200010181a200827840616464725f746573743171723934327934786e33737a353238686e683733397368737038797564637278326e3477796b6a36687465797561766132776c773732782c736830366c7735637639706c77387836307939686e34616b3776326b3432366e367a63726c73363876613279011901f41844a2000101a4007073686f756c6420776f726b6572696e6f040005a00660028180",
+      "bytesFrom": "transaction",
+      "source": "cardano-db-sync tx_cbor table",
+      "collectedOn": "2026-12-04",
+      "accepted": true,
+      "nodeError": null
+    }
+  ]
+}

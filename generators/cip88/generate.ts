@@ -13,6 +13,7 @@ import { recordJson, scopeStateJson, type RecordJson, type ScopeStateJson } from
 import { RULES, rule } from '../../reference/cip88/rules.js';
 import { evaluateSequence, type ChainStep } from '../../reference/cip88/sequence.js';
 import type { Judgement } from '../../reference/cip88/validate.js';
+import { readEvidence, scopeOf, type Observation } from './chain-evidence.js';
 import { buildRegistration, signTree, type RegSpec } from './build.js';
 import { METADATUM_BUDGET } from './budget.js';
 import { encode, VARIANT_ORDER, type Node, type Variant } from './cbor-writer.js';
@@ -48,7 +49,7 @@ export interface CaseFile {
   formatVersion: 1;
   id: string;
   feature: string;
-  kind: 'validate' | 'sequence';
+  kind: 'validate' | 'sequence' | 'chain';
   question: string;
   questions: string[];
   fixture: {
@@ -63,14 +64,15 @@ export interface CaseFile {
   };
   intent: { steps: StepJson[] };
   expect: StepExpect | { steps: StepExpect[]; finalState: ScopeStateJson[] };
+  /** `null` in a `chain` case (case-format.md, "chain"). */
   derivation: {
     base: string | null;
     mutation: string | null;
     target: string | null;
     resigned: boolean;
     encodingVariants: Variant[];
-  };
-  onchain: unknown[];
+  } | null;
+  onchain: Observation[];
 }
 
 export interface Output {
@@ -340,12 +342,79 @@ function generateSequence(def: SequenceDef): CaseFile {
   };
 }
 
+// Chain cases (case-format.md, "chain").
+
+function chainFeature(type: bigint | null): string {
+  if (type === null) return 'cip88.envelope';
+  return type === 0n ? 'cip88.native-script' : type === 1n ? 'cip88.pool' : 'cip88.envelope';
+}
+
+/**
+ * One case per network and scope, in chain order, from the accepted
+ * observations in chain-evidence/. An observation that belongs to no scope is
+ * a case of its own.
+ */
+function generateChain(): CaseFile[] {
+  const out: CaseFile[] = [];
+  for (const file of readEvidence(ROOT)) {
+    const groups = new Map<string, { type: bigint | null; observations: Observation[] }>();
+    const observations = file.observations.filter((o) => o.accepted);
+    for (const o of observations) {
+      const scope = scopeOf(fromHex(o.metadatumHex));
+      const key = scope === null ? `tx-${o.txHash}` : `${scope.type}-${scope.id}`;
+      const group = groups.get(key) ?? { type: scope?.type ?? null, observations: [] };
+      group.observations.push(o);
+      groups.set(key, group);
+    }
+    for (const [key, group] of groups) {
+      const id = caseId(`chain-${file.network}/${key}`);
+      const steps: StepJson[] = group.observations.map((o) => ({
+        blockHeight: o.blockHeight,
+        blockIndex: o.blockIndex,
+        slot: o.slot,
+        txHash: o.txHash,
+        metadatumHex: o.metadatumHex,
+      }));
+      const result = evaluateSequence(steps.map(chainStep));
+      out.push({
+        formatVersion: 1,
+        id,
+        feature: chainFeature(group.type),
+        kind: 'chain',
+        question:
+          group.type === null
+            ? `What does the reference judge of the registration in transaction ${group.observations[0]?.txHash ?? ''} on ${file.network}?`
+            : `What does the reference judge of the registrations of scope ${key} on ${file.network}, in chain order?`,
+        questions: ['verdict', 'state'],
+        fixture: {
+          network: file.network,
+          slot: null,
+          utxo: null,
+          parameters: null,
+          ledgerState: null,
+          keys: [],
+          priorState: [],
+          priorSteps: [],
+        },
+        intent: { steps },
+        expect: {
+          steps: result.judgements.map((j) => judgementExpect(j, null)),
+          finalState: result.finalState.map(scopeStateJson),
+        },
+        derivation: null,
+        onchain: group.observations,
+      });
+    }
+  }
+  return out;
+}
+
 // The index, feature rows and the reference's tree id.
 
 /** An index entry's rules (case-format.md, "The index"): the target and every expected rule, in id order. */
 export function caseRules(c: CaseFile): string[] {
   const ids: string[] = [];
-  if (c.derivation.target !== null) ids.push(c.derivation.target);
+  if (c.derivation !== null && c.derivation.target !== null) ids.push(c.derivation.target);
   if ('steps' in c.expect) for (const s of c.expect.steps) ids.push(...s.rules);
   else ids.push(...c.expect.rules);
   return byId(ids);
@@ -518,6 +587,7 @@ export function generate(): Output {
     ...BASES.map(generateBase),
     ...MUTATIONS.map((m) => generateMutation(m, bases)),
     ...SEQUENCES.map(generateSequence),
+    ...generateChain(),
   ];
   const seen = new Set<string>();
   for (const c of cases) {
@@ -547,7 +617,7 @@ export function generate(): Output {
       feature: c.feature,
       path,
       rules: caseRules(c),
-      pending: c.derivation.encodingVariants.some((v) => !accepted.has(v)),
+      pending: c.derivation !== null && c.derivation.encodingVariants.some((v) => !accepted.has(v)),
     };
   });
   const byKind = { validate: 0, sequence: 0, chain: 0, produce: 0 };

@@ -64,7 +64,7 @@ describe('the cip88 corpus', () => {
 
   it('exercises every derive rule in a sequence case and every other rule as a target', () => {
     for (const r of RULES.rules) {
-      const targeting = first.cases.filter((c) => c.derivation.target === r.id);
+      const targeting = first.cases.filter((c) => c.derivation?.target === r.id);
       if (r.outcome === 'derive') {
         expect(targeting.some((c) => c.kind === 'sequence'), r.id).toBe(true);
       } else {
@@ -75,7 +75,7 @@ describe('the cip88 corpus', () => {
 
   it('expects the target rule of every mutation case', () => {
     for (const c of first.cases) {
-      if (c.kind !== 'validate' || c.derivation.target === null) continue;
+      if (c.kind !== 'validate' || c.derivation === null || c.derivation.target === null) continue;
       const r = rule(c.derivation.target);
       const e = c.expect as { outcome: string; reasonCode: string | null; rules: string[] };
       expect(e.rules, c.id).toEqual([r.id]);
@@ -107,7 +107,7 @@ describe('the cip88 corpus', () => {
       const c = first.cases.find((x) => x.id === e.id) as CaseFile;
       expect(e.rules, e.id).toEqual(caseRules(c));
       const accepted = acceptedVariants();
-      expect(e.pending, e.id).toBe(c.derivation.encodingVariants.some((v) => !accepted.has(v)));
+      expect(e.pending, e.id).toBe(c.derivation !== null && c.derivation.encodingVariants.some((v) => !accepted.has(v)));
     }
   });
 

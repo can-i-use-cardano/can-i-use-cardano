@@ -1,0 +1,93 @@
+{
+  "formatVersion": 1,
+  "id": "cip88/chain-preprod/0-7e45118272daec25d07395db991611d723bece256191d1926bb612f5",
+  "feature": "cip88.native-script",
+  "kind": "chain",
+  "question": "What does the reference judge of the registrations of scope 0-7e45118272daec25d07395db991611d723bece256191d1926bb612f5 on preprod, in chain order?",
+  "questions": [
+    "verdict",
+    "state"
+  ],
+  "fixture": {
+    "network": "preprod",
+    "slot": null,
+    "utxo": null,
+    "parameters": null,
+    "ledgerState": null,
+    "keys": [],
+    "priorState": [],
+    "priorSteps": []
+  },
+  "intent": {
+    "steps": [
+      {
+        "blockHeight": 1953299,
+        "blockIndex": 0,
+        "slot": 52758804,
+        "txHash": "84804de30a3500c317f7d67d8f2c2bb5dc66eabcb895aec30011ac8ca5a02c71",
+        "metadatumHex": "a3000101a5018300581c7e45118272daec25d07395db991611d723bece256191d1926bb612f581582a82018282051a0827ec088200581c8ae84b00460156f842f7353902bf5743fca2a96ca32a158c7309f67902821819181b038100040206a21819a2000101a4006a41444120537465616b7301816a4c6f6f6b73205261726503783968747470733a2f2f6275792d737465616b732e6275666679626f742e696f2f696d672f737465616b735f62672e62666166306530342e706e670581826777656273697465826868747470733a2f2f766275792d737465616b732e6275666679626f742e696f181ba2000101a20064302e303502827840616464725f74657374317171747537673365377071777439663464716c6b6d6539716a383063656a723576306a7775677468797776676a7979786e3464676367782c74763973776c6a36736e7a33636478353972753475376d6872766735726c353077756e6c6c73357a336535370281825820727fc19dd6a7312f74324f8e3af55fed932bde226f300ca03f9c6338fac6a40f58406734894060d8712684ce6b43f138609bd2e829c04817520c7c691fa18ab4d6403c69e109db9f899a3337fb98b0be76ba6274506ae5dfefb54248188b60417b01"
+      }
+    ]
+  },
+  "expect": {
+    "steps": [
+      {
+        "outcome": "valid",
+        "reasonCode": null,
+        "rules": [],
+        "record": {
+          "version": 1,
+          "scope": {
+            "type": 0,
+            "id": "7e45118272daec25d07395db991611d723bece256191d1926bb612f5"
+          },
+          "method": 0,
+          "featureSet": [
+            25,
+            27
+          ],
+          "nonce": 2,
+          "oracleUri": null,
+          "cipDetails": [
+            25,
+            27
+          ],
+          "calidus": null,
+          "ignored": [],
+          "dropped": []
+        }
+      }
+    ],
+    "finalState": [
+      {
+        "scope": {
+          "type": 0,
+          "id": "7e45118272daec25d07395db991611d723bece256191d1926bb612f5"
+        },
+        "highestNonce": 2,
+        "activeStep": 0,
+        "calidus": {
+          "status": "none",
+          "key": null,
+          "id": null
+        }
+      }
+    ]
+  },
+  "derivation": null,
+  "onchain": [
+    {
+      "network": "preprod",
+      "txHash": "84804de30a3500c317f7d67d8f2c2bb5dc66eabcb895aec30011ac8ca5a02c71",
+      "blockHeight": 1953299,
+      "blockIndex": 0,
+      "slot": 52758804,
+      "metadatumHex": "a3000101a5018300581c7e45118272daec25d07395db991611d723bece256191d1926bb612f581582a82018282051a0827ec088200581c8ae84b00460156f842f7353902bf5743fca2a96ca32a158c7309f67902821819181b038100040206a21819a2000101a4006a41444120537465616b7301816a4c6f6f6b73205261726503783968747470733a2f2f6275792d737465616b732e6275666679626f742e696f2f696d672f737465616b735f62672e62666166306530342e706e670581826777656273697465826868747470733a2f2f766275792d737465616b732e6275666679626f742e696f181ba2000101a20064302e303502827840616464725f74657374317171747537673365377071777439663464716c6b6d6539716a383063656a723576306a7775677468797776676a7979786e3464676367782c74763973776c6a36736e7a33636478353972753475376d6872766735726c353077756e6c6c73357a336535370281825820727fc19dd6a7312f74324f8e3af55fed932bde226f300ca03f9c6338fac6a40f58406734894060d8712684ce6b43f138609bd2e829c04817520c7c691fa18ab4d6403c69e109db9f899a3337fb98b0be76ba6274506ae5dfefb54248188b60417b01",
+      "bytesFrom": "transaction",
+      "source": "cardano-db-sync tx_cbor table",
+      "collectedOn": "2026-12-04",
+      "accepted": true,
+      "nodeError": null
+    }
+  ]
+}
