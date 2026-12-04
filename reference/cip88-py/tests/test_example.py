@@ -1,7 +1,6 @@
 import json
 import os
 import re
-import subprocess
 import unittest
 
 import helpers
@@ -29,13 +28,10 @@ def convert(v, is_key=False):
 
 
 def load_example():
-    try:
-        out = subprocess.run(["git", "-C", "/home/adam/crypto2099/CIPs", "show",
-                              "5674581:CIP-0088/CIPs/common/CIP88_Master_v2.example.json"],
-                             capture_output=True, check=True).stdout
-    except (OSError, subprocess.CalledProcessError):
-        return None
-    return json.loads(out)
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "test", "cip88", "fixtures",
+                        "CIP88_Master_v2.example.json")
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
 
 
 class ExampleTests(unittest.TestCase):
@@ -44,8 +40,6 @@ class ExampleTests(unittest.TestCase):
         cls.ex = load_example()
 
     def test_example_matches_worked_bytes(self):
-        if self.ex is None:
-            self.skipTest("CIPs checkout unavailable")
         meta = enc(convert(self.ex["867"]))
         self.assertEqual(meta.hex(), WORKED)
         self.assertEqual(len(meta), 276)
